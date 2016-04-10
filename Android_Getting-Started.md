@@ -55,6 +55,12 @@ I managed to fix this problem by changing the `targetSDKVersion` and `compileSdk
 
 The reason why I used the version `23` for `compile` and `target` SDK was because I'm using the `buildToolsVersion 23.0.3` by default, and the compile SDK version must match the support library's major version. Otherwise, my project wouldn't compile.
 
+After completing the final step above I finally managed to successfully compile and deploy my `hello world` app on my emulator, the result of this you can see below in the screenshot.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/hello-world-droid-avd.png|alt=Hello World]]
+
+My free estimate is that it took me around 3 hours to complete all the steps above, from installing the Android Studio and SDK, to running the app successfully on emulator. Not quite as easy and straightforward as you would expect, we'll see how Ionic will fair. I have to say the main disappointment was that the app wouldn't compile and deploy on my `AVD` after `Android Studio` generated it, and that I had to use google to figure out the issues and adjust the project's settings.
+
 ### Deploying and Running on Real Phone
 
 ### HockeyApp
