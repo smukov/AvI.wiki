@@ -1,2 +1,2 @@
-* [Android](/wiki/Android)
-* [Ionic](/wiki/Ionic)
+* [Android](/smukov/AvI/wiki/Android)
+* [Ionic](/smukov/AvI/wiki/Ionic)
