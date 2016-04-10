@@ -12,7 +12,20 @@ Now you are ready to download and start installing the Android Studio. The insta
 
 During the installation of SDK components via Android Studio, I got the following error **Unable to create a virtual device: Missing system image required for an AVD setup**.
 
-
 ## Creating a Hello World Project
 
+Open the `Android Studio` and select the `Create New Project` option.
+
 ### Deciding which version to use
+
+Before you create a new project, you should decide what is the minimal Android SDK version that you want to support with your app. The lower version you select, the greater are the platform limitations due to its age, but you also cover more of the `Android market share`. `Android Studio` gives you the option to preview this `Market Share` in percentage of devices that are running a specific version of Android, but you can also check it by following this [link] (http://developer.android.com/about/dashboards/index.html). 
+
+At the moment I'm writing this the greatest share percentage was owned by `KitKat`, which is Android version `4.4`. `Android Studio` has calculated that by selecting version `4.4` as the minimal SDK version for my project, that I would cover approximately 70.9% of the devices out there, but if I choose version `5.0` (also called `Lollipop`) I would only cover 35.4% of devices. However, when making this decision you need to take into consideration the time it would take you to develop and release the application. Since I'm estimating that it will take me around 6 months to complete these projects at the pace I'm planning to take (~ 10 h/week), I'm guessing that the amount of devices running Android 5.0 and above will be closer to 60%, so I'm going to choose this version.
+
+### Building your project
+
+### Running it on Emulator
+
+### Deploying and Running on Real Phone
+
+### HockeyApp
