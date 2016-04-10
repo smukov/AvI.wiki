@@ -26,6 +26,25 @@ At the moment I'm writing this the greatest share percentage was owned by `KitKa
 
 ### Building your project
 
+After you selected the desired Android SDK version, you are presented with an `Add an Activity to Mobile` screen, which allows you to quickly build a base functionality for your application. There are various different activities you can choose:
+* Basic 
+* Empty
+* Fullscreen
+* Google AdMob
+* Google Maps
+* Login
+* Master/Detail Flow
+* Navigation Drawer
+* Scrolling
+* Settings
+* Tabbed
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/Project_Schaffolding.png|alt=Project Schaffolding]]
+
+In my case I'm going to choose the `Navigation Drawer Activity`, because I know that my app will require it, and this activity seems to me to be the most complicated one to implement manually, but I may be wrong here. You can see the initial state of the project and the `Android Studio` once I completed the `Create New Project` wizard.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/Initial_Project_State.png|alt=Initial Project State]]
+
 ### Running it on Emulator
 
 ### Deploying and Running on Real Phone
