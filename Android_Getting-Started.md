@@ -59,7 +59,7 @@ After completing the final step above I finally managed to successfully compile 
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/hello-world-droid-avd.png|alt=Hello World]]
 
-My free estimate is that it took me around 3 hours to complete all the steps above, from installing the Android Studio and SDK, to running the app successfully on emulator. Not quite as easy and straightforward as you would expect, we'll see how Ionic will fair. I have to say the main disappointment was that the app wouldn't compile and deploy on my `AVD` after `Android Studio` generated it, and that I had to use google to figure out the issues and adjust the project's settings.
+My loose estimate is that it took me around 3 hours to complete all the steps above, from installing the Android Studio and SDK, to running the app successfully on emulator. Not quite as easy and straightforward as you would expect, we'll see how Ionic will fair. I have to say the main disappointment was that the app wouldn't compile and deploy on my `AVD` after `Android Studio` generated it, and that I had to use google to figure out the issues and adjust the project's settings.
 
 ### Deploying and Running on Real Phone
 
