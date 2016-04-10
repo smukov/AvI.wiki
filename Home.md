@@ -1,3 +1,8 @@
 Welcome to the AvI wiki!
 
-Go to [content](/smukov/AvI/wiki/_Sidebar).
+### Content
+
+* [Android](/smukov/AvI/wiki/Android)
+ * [Getting Started](/smukov/AvI/wiki/Android_Getting-Started)
+* [Ionic](/smukov/AvI/wiki/Ionic)
+ * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
