@@ -2,6 +2,14 @@
 
 ## Setting up the environment
 
+### Installing Node.js
+
+Before you start developing Ionic applications you'll have to install `Node.js` on your computer. 
+
+[Node.js](https://nodejs.org/en/) is a JavaScript runtime built on [Chrome's V8 JavaScript engine](https://developers.google.com/v8/). Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, [`npm`](https://www.npmjs.com/), is the largest ecosystem of open source libraries in the world.
+
+Official ionic 2 [documentation](http://ionicframework.com/docs/v2/getting-started/installation/) recommends using 4.x version of node for stability, since `Cordova` has some issues with 5.x. At the moment of writing the latest _Long Term Support_ (LTS) release was Node v4.4.2, so that's the one I installed. You can download Node.JS directly from its home page at the following [link](https://nodejs.org/en/), or from their [download page](https://nodejs.org/en/download/).
+
 ### Choosing the Editor (IDE)
 
 In comparison to `Android`, where you have only one real option regarding an IDE choice - which is an `Android Studio` - when you work with `ionic` you have lots of available choices. Basically, any code editor will work for `ionic ` since ionic apps are being built (packaged) via script execution. Specifically, `Ionic 2` is being built on `ES6` and `TypeScript`, so it's best that the editor or IDE of choice can support these new languages. Official `ionic 2` [documentation](http://ionicframework.com/docs/v2/resources/editors_and_ides/) recommends using `Visual Studio Code`, `Atom`, or `WebStorm`.
@@ -28,20 +36,15 @@ In comparison to `Android`, where you have only one real option regarding an IDE
 
 In the past I've worked both with `WebStorm` and `Atom`, and even though that `WebStorm` is much more powerful out of the box, I think that `Atom` can potentially be even more powerful with a combination of right plugins that are freely available - not to mention that `Atom` is completely free to use, compared to paid `WebStorm`. I haven't had a chance yet to try out `Visual Studio Code`, and since I really like `Atom` and I had great experiences with it in the past, I'm going to use it for development of `Ionic 2` applications.
 
-After I installed `Atom` I immediately installed some handy packages for it to help me with development.
+After I installed `Atom` I immediately installed some handy packages for it to help me with development:
 
-* [Atom TypeScript Plugin](https://atom.io/packages/atom-typescript) - Makes it significantly easier to develop in `TypeScript` with Atom by providing features like: Auto Complete, Type Information on Hover, Compile on save, Project Build support, and others.
-
-
-### Installing Node.js
-
-Before you start developing Ionic applications you'll have to install `Node.js` on your computer. 
-
-[Node.js](https://nodejs.org/en/) is a JavaScript runtime built on [Chrome's V8 JavaScript engine](https://developers.google.com/v8/). Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, [`npm`](https://www.npmjs.com/), is the largest ecosystem of open source libraries in the world.
-
-Official ionic 2 [documentation](http://ionicframework.com/docs/v2/getting-started/installation/) recommends using 4.x version of node for stability, since `Cordova` has some issues with 5.x. At the moment of writing the latest _Long Term Support_ (LTS) release was Node v4.4.2, so that's the one I installed. You can download Node.JS directly from its home page at the following [link](https://nodejs.org/en/), or from their [download page](https://nodejs.org/en/download/).
+* [Project Manager](https://atom.io/packages/project-manager) - Since `Atom` works on the basis of _folder_ based projects, this plugin makes it really easy to keep and manage a list of projects, saving their states and restoring them to where you left of when you open them again.
+* [TypeScript](https://atom.io/packages/atom-typescript) - Makes it significantly easier to develop in `TypeScript` with Atom by providing features like: Auto Complete, Type Information on Hover, Compile on save, Project Build support, and others.
+* [Minimap] (https://atom.io/packages/minimap) - Gives a preview of the full source code of the opened file.
+* [Docblockr] (https://atom.io/packages/docblockr) - Helps with writing JavasScript code documentation.
 
 ### Installing Ionic2
+
 
 
 ### Installing (Ionic Lab)[http://lab.ionic.io]
