@@ -42,7 +42,7 @@ After I installed `Atom` I immediately installed some handy packages for it to h
 * [TypeScript](https://atom.io/packages/atom-typescript) - Makes it significantly easier to develop in `TypeScript` with Atom by providing features like: Auto Complete, Type Information on Hover, Compile on save, Project Build support, and others.
 * [Minimap] (https://atom.io/packages/minimap) - Gives a preview of the full source code of the opened file.
 * [Docblockr] (https://atom.io/packages/docblockr) - Helps with writing JavasScript code documentation.
-* [Terminal Plus] (https://atom.io/packages/terminal-plus) - Allows you to use your default terminal within Atom
+* [Terminal Plus] (https://atom.io/packages/terminal-plus) - Allows you to use your default terminal within Atom.
 
 ### Installing Ionic2
 
