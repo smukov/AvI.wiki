@@ -45,7 +45,7 @@ After I installed `Atom` I immediately installed some handy packages for it to h
 
 ### Installing Ionic2
 
-
+http://ionicframework.com/docs/v2/getting-started/installation/
 
 ### Installing (Ionic Lab)[http://lab.ionic.io]
 
