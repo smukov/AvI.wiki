@@ -28,6 +28,11 @@ In comparison to `Android`, where you have only one real option regarding an IDE
 
 In the past I've worked both with `WebStorm` and `Atom`, and even though that `WebStorm` is much more powerful out of the box, I think that `Atom` can potentially be even more powerful with a combination of right plugins that are freely available - not to mention that `Atom` is completely free to use, compared to paid `WebStorm`. I haven't had a chance yet to try out `Visual Studio Code`, and since I really like `Atom` and I had great experiences with it in the past, I'm going to use it for development of `Ionic 2` applications.
 
+After I installed `Atom` I immediately installed some handy packages for it to help me with development.
+
+* [Atom TypeScript Plugin](https://atom.io/packages/atom-typescript) - Makes it significantly easier to develop in `TypeScript` with Atom by providing features like: Auto Complete, Type Information on Hover, Compile on save, Project Build support, and others.
+
+
 ### Installing Node.js
 
 Before you start developing Ionic applications you'll have to install `Node.js` on your computer. 
