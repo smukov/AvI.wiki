@@ -42,14 +42,18 @@ After I installed `Atom` I immediately installed some handy packages for it to h
 * [TypeScript](https://atom.io/packages/atom-typescript) - Makes it significantly easier to develop in `TypeScript` with Atom by providing features like: Auto Complete, Type Information on Hover, Compile on save, Project Build support, and others.
 * [Minimap] (https://atom.io/packages/minimap) - Gives a preview of the full source code of the opened file.
 * [Docblockr] (https://atom.io/packages/docblockr) - Helps with writing JavasScript code documentation.
-* [Terminal Plus] (https://atom.io/packages/terminal-plus) - Allows you to use your default terminal within Atom.
+* [PlatformIO IDE Terminal] (https://atom.io/packages/platformio-ide-terminal) - Allows you to use your default terminal within Atom.
 
 ### Installing Ionic2
 
-http://ionicframework.com/docs/v2/getting-started/installation/
+Following the official ionic [documentation] (http://ionicframework.com/docs/v2/getting-started/installation/), all we need to do is run `npm install -g ionic@beta` in the terminal and we'll have the latest version of `ionic2` installed - note the `@beta` part, this means that `ionic2` is still in _beta_ phase at the moment I'm writing this.
+
+After about a minute my terminal reported that `ionic@2.0.0-beta.25` was successfully installed at `C:\Users\smuko\AppData\Roaming\npm\node_modules\ionic`.
 
 ### Installing (Ionic Lab)[http://lab.ionic.io]
 
 ## Creating a Hello World Project
 
 ### Deciding which version to use
+
+### Ionic View [http://view.ionic.io/]
