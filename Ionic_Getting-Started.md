@@ -76,7 +76,7 @@ The tool is installed easily after it is downloaded from the website. Once you r
 
 After I clicked on `build` option within `Ionic Lab`, the tool built the project for `Android` platform within the `platforms\android` folder of my Ionic project, and set the default `Android` version to `4.0.2` in `platforms.json` file (which is a file where you define platforms you want your Ionic project to build for). This resulted in `Android.manifest` file being generated with `minSdkVersion` and `targetSdkVersion` to be set to 16 and 22, respectively. So now when I tried to `run` the app I got an error stating that I needed to install `android-22` on my machine.
 
-Since I already set my `Native Android` version of the app to use 21 and 23 as `minSdkVersion` and `targetSdkVersion`, I decided to do the same for my `ionic` project. Firstly, I opened the file `platforms\android\platforms.json` and set the value to `"android": "6.0.0"`, which is basically `android-23`. Then I opened the file `configs.xml` in the root of my Ionic project and added the following:
+Since I already set my `Native Android` version of the app to use 21 and 23 as `minSdkVersion` and `targetSdkVersion`, I decided to do the same for my `ionic` project. Firstly, I opened the file `platforms\android\platforms.json` and set the value to `"android": "6.0.0"`, which is basically `android-23`. Then I opened the file `config.xml` in the root of my Ionic project and added the following so it is automatically applied on each new build:
 
 ````
 <platform name="android">
