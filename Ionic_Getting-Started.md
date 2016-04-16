@@ -58,7 +58,7 @@ In my terminal I `cd` into this newly created folder and run the command `ionic 
 
 Now, after installing all of the `devDepenedencies` I can finally run the `ionic serve` command successfully, which opens the Ionic project in my browser. Below you can see both the state of my `Atom` project and the `hello world` Ionic2 app which contains 3 tabs, out of which the two are completely empty. 
 
-[[https://github.com/smukov/AvI/blob/master/Other/Imgs/Atom.png|alt=Atom]]
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/Atom_2.png|alt=Atom]]
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-hello-world.png|alt=Ionic Hello World]]
 
