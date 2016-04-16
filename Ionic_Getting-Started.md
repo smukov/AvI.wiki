@@ -60,13 +60,13 @@ Now, after installing all of the `devDepenedencies` I can finally run the `ionic
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/Atom_2.png|alt=Atom]]
 
-[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-hello-world.png|alt=Ionic Hello World]]
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-hello-world-2.png|alt=Ionic Hello World]]
 
 #### Starter Projects 
 
 If you go to [Ionic Marketplace] (https://market.ionic.io/starters) there's a _Starters_ section where you have a great deal of different _Starter Projects_ which you can download and give your project a great initial base with lots of functionality already developed. I've looked for the same for `Android` but I wasn't able to find anything. I think that this marketplace, that offers a lot of the starter projects for free, is a great tool for fast forwarding your projects.
 
-## Additional tools
+## Building your project
 
 ### Ionic Lab
 
@@ -88,9 +88,14 @@ Since I already set my `Native Android` version of the app to use 21 and 23 as `
 
 I was hoping that this will be enough, since I have `android-23` already installed on my machine, so I went back to `Ionic Lab` and pressed `build` again, but I once more got the error to install `android-22`. I decided to do the suggested and open the `Android SDK Manager` by running the following command `C:\Users\[USERNAME]\AppData\Local\Android\sdk\tools\android.BAT`, selected and installed `android-22`.
 
+After I installed the required version of `Android SDK`, I re-opened the Ionic Lab again and pressed `build` for my project, after which I got the message that my application was successfully built.
 
+## Running it the first time on Emulator
 
+Now that my project is being built successfully through `Ionic Lab` I'm ready to test it out on emulator. I tried running the `emulate` command in `Ionic Lab` however it didn't do anything. I then tried to use the `ionic emulate android -l` command, but this one failed as well. I then opened `Android Studio` and started one of my previously created AVDs, and tried running the `emulate` action again from `Ionic Lab`. This time the app successfully deployed and started on my emulator. You can see below the look of the app when run in the emulator, it is identical to the one that I emulated in the browser.
 
-### Deciding which version to use
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-emulator.png|alt=Ionic Emulator]]
+
+I believe that it took me slightly longer to run the `Ionic Hello World` project compared to running the `Native Android` project, even though I had a lot of the `Android SDK` already installed from my [Getting started with Android](https://github.com/smukov/AvI/wiki/Android_Getting-Started) tutorial. In the end I ended up with a basic app that isn't very _native looking_ at the moment, and is missing one critical functionality that I got out of the box with Android - the "Navigation Drawer" (i.e. "Burger Menu"). Granted that I didn't look too carefully in [Ionic Marketplace] (https://market.ionic.io/starters), I still think that `Native Android` gave me a much easier start to the project. After all, I'll now have to go ahead and figure out how to implement the missing "Navigation Drawer", in order to level out the two project stages.
 
 ### Ionic View [http://view.ionic.io/]
