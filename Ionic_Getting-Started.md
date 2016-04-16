@@ -48,7 +48,7 @@ After I installed `Atom` I immediately installed some handy packages for it to h
 
 Following the official ionic [documentation] (http://ionicframework.com/docs/v2/getting-started/installation/), all we need to do is run `npm install -g ionic@beta` in the terminal and we'll have the latest version of `ionic2` installed - note the `@beta` part, this means that `ionic2` is still in _beta_ phase at the moment I'm writing this.
 
-After about a minute my terminal reported that `ionic@2.0.0-beta.25` was successfully installed at `C:\Users\smuko\AppData\Roaming\npm\node_modules\ionic`.
+After about a minute my terminal reported that `ionic@2.0.0-beta.25` was successfully installed at `C:\Users\[USERNAME]\AppData\Roaming\npm\node_modules\ionic`.
 
 ## Creating a Hello World Project
 
@@ -68,7 +68,11 @@ If you go to [Ionic Marketplace] (https://market.ionic.io/starters) there's a _S
 
 ## Additional tools
 
-### Installing (Ionic Lab)[http://lab.ionic.io]
+### Ionic Lab
+
+Another useful tool for `ionic` is [Ionic Lab](http://lab.ionic.io). This tool gives you another way to build and preview your `ionic` apps, without the need to remember and type in the CLI (Command Line Interface) commands. 
+
+The tool is installed easily after it is downloaded from the website. Once you run it you simply add a root folder of your Ionic project and you are almost ready to start building and serving your app. I say _almost ready_ because when I selected `build` option within the `Ionic Lab` the tool threw me an error that it cannot find the installed `Android SDK` and that I need to built the project for `Android` platform within the `platforms\android` folder of my Ionic project, and set the default `Android` version to `4.0.2` in `platforms.json` file (which is a file where you define platforms you want your Ionic project to build for). This resulted in `Android.manifest` file being generated with `minSdkVersion` and `targetSdkVersion` to be set to 16 and 22, respectively. 
 
 ### Deciding which version to use
 
