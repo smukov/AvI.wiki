@@ -50,9 +50,19 @@ Following the official ionic [documentation] (http://ionicframework.com/docs/v2/
 
 After about a minute my terminal reported that `ionic@2.0.0-beta.25` was successfully installed at `C:\Users\smuko\AppData\Roaming\npm\node_modules\ionic`.
 
-### Installing (Ionic Lab)[http://lab.ionic.io]
-
 ## Creating a Hello World Project
+
+After the extra fast installation of `ionic2` I continued following the official [documentation] (http://ionicframework.com/docs/v2/getting-started/installation/). I run the `ionic start Ionic --v2` command, which created `Ionic` folder, downloaded and set up the ionic project. 
+
+In my terminal I `cd` into this newly created folder and run the command `ionic serve`, but I got the error that I'm missing module `gulp`. To rectify this issue I run the command `npm install gulp`, and tried to serve the app again, but now I'm missing the `gulp-watch` module. I know realized that I need to install all of the `devDependencies` from `package.json` file, which weren't installed by default, so I do this. 
+
+#### Starter Projects 
+
+If you go to [Ionic Marketplace] (https://market.ionic.io/starters) there's a _Starters_ section where you have a great deal of different _Starter Projects_ which you can download and give your project a great initial base with lots of functionality already developed. I've looked for the same for `Android` but I wasn't able to find anything. I think that this marketplace, that offers a lot of the starter projects for free, is a great tool for fast forwarding your projects.
+
+## Additional tools
+
+### Installing (Ionic Lab)[http://lab.ionic.io]
 
 ### Deciding which version to use
 
