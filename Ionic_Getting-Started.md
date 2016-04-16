@@ -52,9 +52,15 @@ After about a minute my terminal reported that `ionic@2.0.0-beta.25` was success
 
 ## Creating a Hello World Project
 
-After the extra fast installation of `ionic2` I continued following the official [documentation] (http://ionicframework.com/docs/v2/getting-started/installation/). I run the `ionic start Ionic --v2` command, which created `Ionic` folder, downloaded and set up the ionic project. 
+After the extra fast installation of `ionic2` I continued following the official [documentation] (http://ionicframework.com/docs/v2/getting-started/installation/). I run the `ionic start Ionic --v2` command, which created `Ionic` folder, downloaded and set up the ionic project.
 
 In my terminal I `cd` into this newly created folder and run the command `ionic serve`, but I got the error that I'm missing module `gulp`. To rectify this issue I run the command `npm install gulp`, and tried to serve the app again, but now I'm missing the `gulp-watch` module. I know realized that I need to install all of the `devDependencies` from `package.json` file, which weren't installed by default, so I do this. 
+
+Now, after installing all of the `devDepenedencies` I can finally run the `ionic serve` command successfully, which opens the Ionic project in my browser. Below you can see both the state of my `Atom` project and the `hello world` Ionic2 app which contains 3 tabs, out of which the two are completely empty. 
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/Atom.png|alt=Atom]]
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-hello-world.png|alt=Ionic Hello World]]
 
 #### Starter Projects 
 
