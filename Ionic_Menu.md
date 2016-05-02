@@ -6,3 +6,5 @@ Write about Burger Menu setup
 4. http://ionicframework.com/docs/v2/api/components/nav/NavController/#setRoot
 5. http://www.joshmorony.com/ionic-2-first-look-series-your-first-ionic-2-app-explained/
 6. 
+
+[[https://github.com/smukov/AvI/blob/075de809d40259107f6474ee258759d5d5f3ac8b/Ionic/app/app.html]]
