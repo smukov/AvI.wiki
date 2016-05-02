@@ -6,4 +6,5 @@
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
  * [Material Design](/smukov/AvI/wiki/Ionic_Material-Design)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
+ * [Menu](/smukov/AvI/wiki/Ionic_Menu)
 * [Other](/smukov/AvI/wiki/Ideas-to-Cover)
