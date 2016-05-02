@@ -8,3 +8,5 @@ Write about Burger Menu setup
 6. 
 
 [[https://github.com/smukov/AvI/blob/075de809d40259107f6474ee258759d5d5f3ac8b/Ionic/app/app.html]]
+
+[[https://github.com/smukov/AvI/Ionic/app/app.html]]
