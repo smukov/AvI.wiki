@@ -1,6 +1,6 @@
 # Menu
 
-In this post I'm going to write about implementing a "side menu" inside the Ionic app. My Native Android version already has this menu since it was created from a template, but for Ionic I have to implement it on my own - luckily, that's not too hard. 
+In this post I'm going to write about implementing a "side menu" inside the Ionic app. My **Native Android** version already has this menu since it was created from a template, but for **Ionic** I have to implement it on my own - luckily, that's not too hard. 
 
 ## Menu Interface Template
 
