@@ -181,6 +181,6 @@ In the end it didn't took me a long time to add the similar menu I had in out-of
 I have to mention Josh Morony and his amazing [blog post](http://www.joshmorony.com/ionic-2-first-look-series-your-first-ionic-2-app-explained/) which helped me a lot with the implementation of this menu, and not only that, it helped me quickly understand some of the Ionic2 and Angular2 key implementation details.
 
 Other references:
-http://ionicframework.com/docs/v2/components/#menus
-http://ionicframework.com/docs/v2/api/components/menu/Menu/
-http://ionicframework.com/docs/v2/api/components/nav/NavController/#setRoot
+* http://ionicframework.com/docs/v2/components/#menus
+* http://ionicframework.com/docs/v2/api/components/menu/Menu/
+* http://ionicframework.com/docs/v2/api/components/nav/NavController/#setRoot
