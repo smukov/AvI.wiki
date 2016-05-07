@@ -85,13 +85,47 @@ Finally, I played around with some buttons and text.
 
 You can see the end result of all of this at the end of this page.
 
-## Adding Icons
+## Floating Buttons and Icons
 
+From Ionic2 [official documentation](http://ionicframework.com/docs/v2/components/#floating-action-buttons):
+
+>Adding `fab` to a button will turn it into a floating action button. This is a material design styled button that is meant to draw the user to take a specific action. Fab buttons are positioned absolutely, and their placement can be controlled by adding attributes like `fab-top` and `fab-left`.
+
+I've added this floating button using the code below:
+
+[Source Code](https://github.com/smukov/AvI/blob/4206375cc1e8217092a56e34f94bda3186baeaca/Ionic/platforms/android/assets/www/build/pages/page3/page3.html)
+```html
+<button fab fab-bottom fab-right secondary>
+  <ion-icon name="add"></ion-icon>
+</button>
+```
+
+As you can see, instead of the plain text, I've added an icon to the button. In Ionic2 you can add buttons simply by using the `<ion-icon>` tag and setting the `name` attribute, which is the name of the actual icon. You can find the list of these icons that are available in Ionic by default in the [documentation](http://ionicframework.com/docs/v2/ionicons/).
 
 ## Defining Base and Contrast colors
 
+When defining a color variable inside the **app/theme/app.variables.scss** file, we could've also defined a color like so:
 
-You can learn more about the Ionic app theming in the [official Ionic documentation](http://ionicframework.com/docs/v2/theming/theming-your-app/).
+```sass
+$colors: (
+  // ...
+  twitter:(
+    base: #55acee,
+    contrast: #ffffff
+  )
+)
+```
 
+Now, if we applied this to a button `<button twitter>I'm a button</button>` both colors would be applied automatically. `Base` normally acts as the background color for elements and `contrast` acts as the text color. This provides a much more flexible control over your styles.
+
+## Conclusion
+
+Ionic2 is really designed in a way that allows you to extremely quickly apply and change a theme (branding) of your app, either by defining your own variables, or overriding the default Ionic2 sass variables. You can see the end result of the changes I described in this page in the screenshot below.
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-theme.png|alt=Ionic Theme]]
+
+## References
+
+* http://ionicframework.com/docs/v2/theming/theming-your-app/
+* http://ionicframework.com/docs/v2/components/#floating-action-buttons
+* http://ionicframework.com/docs/v2/ionicons/
