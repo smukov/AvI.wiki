@@ -16,3 +16,4 @@
 * Ionic Other
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
 * [Other](/smukov/AvI/wiki/Ideas-to-Cover)
+ * [Messaging](/smukov/AvI/wiki/Other_Messaging]
