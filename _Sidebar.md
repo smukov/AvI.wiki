@@ -2,6 +2,8 @@
 
 * [Android](/smukov/AvI/wiki/Android)
  * [Getting Started](/smukov/AvI/wiki/Android_Getting-Started)
+ * [Project Structure](/smukov/AvI/wiki/Android_Project-Structure)
+ * [App Components](/smukov/AvI/wiki/Android_App-Components)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
