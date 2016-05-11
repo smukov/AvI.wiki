@@ -1,0 +1,1 @@
+[Using Code Templates](http://developer.android.com/tools/projects/templates.html)
