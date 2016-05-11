@@ -6,7 +6,7 @@
  * [App Components](/smukov/AvI/wiki/Android_App-Components)
  * [Menu](/smukov/AvI/wiki/Android_Menu)
  * [Theming](/smukov/AvI/wiki/Android_Theming)
- * [Login Screen](/smukov/AvI/wiki/Android_Login-Screen]
+ * [Login Screen](/smukov/AvI/wiki/Android_Login-Screen)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
