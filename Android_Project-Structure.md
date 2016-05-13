@@ -88,6 +88,14 @@ For every resource that you include in your Android project, the SDK build tools
 
 Android supports many different _qualifiers_ for your alternative resources. The qualifier is a short string that you include in the name of your resource directories in order to define the device configuration for which those resources should be used (screen orientation, screen density, etc.).
 
+### Gradle
+
+There's another big part of Android Project, and that is **Gradle** , or Gradle Scripts, but we are going to cover this in another page.
+
+## Conclusion
+
+Comparing Ionic and Android project structures, although I Know I just scratched the surface, but the Ionic project structure looks much more intuitive to me and I started adding content to the Ionic app in no time. Comparing it to Android where I'm not really sure where or how to start just yet.
+
 ## References
 
 * http://developer.android.com/sdk/installing/studio-androidview.html
