@@ -3,6 +3,7 @@
 * [Android](/smukov/AvI/wiki/Android)
  * [Getting Started](/smukov/AvI/wiki/Android_Getting-Started)
  * [Project Structure](/smukov/AvI/wiki/Android_Project-Structure)
+ * [Gradle](/smukov/AvI/wiki/Android_Gradle)
  * [Menu](/smukov/AvI/wiki/Android_Menu)
  * [Theming](/smukov/AvI/wiki/Android_Theming)
  * [Login Screen](/smukov/AvI/wiki/Android_Login-Screen)
