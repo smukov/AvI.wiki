@@ -94,7 +94,7 @@ There's another big part of Android Project, and that is **Gradle** , or Gradle 
 
 ## Conclusion
 
-Comparing Ionic and Android project structures, although I Know I just scratched the surface, but the Ionic project structure looks much more intuitive to me and I started adding content to the Ionic app in no time. Comparing it to Android where I'm not really sure where or how to start just yet.
+Comparing Ionic and Android project structures, although I know I just scratched the surface, but the Ionic project structure looks much more intuitive to me and I started adding content to the Ionic app in no time. Comparing it to Android where I'm not really sure where or how to start just yet.
 
 ## References
 
