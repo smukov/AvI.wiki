@@ -88,13 +88,8 @@ For every resource that you include in your Android project, the SDK build tools
 
 Android supports many different _qualifiers_ for your alternative resources. The qualifier is a short string that you include in the name of your resource directories in order to define the device configuration for which those resources should be used (screen orientation, screen density, etc.).
 
-### Gradle Scripts
-
-http://developer.android.com/tools/building/configuring-gradle.html
-
 ## References
 
 * http://developer.android.com/sdk/installing/studio-androidview.html
 * http://developer.android.com/guide/components/fundamentals.html#Manifest
-* http://developer.android.com/tools/building/configuring-gradle.html
 * http://developer.android.com/guide/components/fundamentals.html#Resources
