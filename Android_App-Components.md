@@ -1,1 +1,0 @@
-http://developer.android.com/guide/components/fundamentals.html#Components
