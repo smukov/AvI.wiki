@@ -30,7 +30,7 @@ Below you can see the difference in normal Project View (left), and the Android 
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-studio-project-view-2.png|alt=Android Project View]]
 
-#### App Components
+### App Components
 
 App components are the essential building blocks of an Android app. Each component is a different point through which the system can enter your app. Not all components are actual entry points for the user and some depend on each other, but each one exists as its own entity and plays a specific role—each one is a unique building block that helps define your app's overall behavior.
 
@@ -45,7 +45,7 @@ Here are the four types of app components:
 
 A unique aspect of the Android system design is that any app can start another app’s component. 
 
-#### Android Manifest
+### Android Manifest
 
 Before the Android system can start an app component, the system must know that the component exists by reading the app's `AndroidManifest.xml` file (the "manifest" file). Your app must declare all its components in this file, which must be at the root of the app project directory.
 
@@ -80,11 +80,15 @@ Then, if another app creates an intent with the `ACTION_SEND` action and passes 
 
 For more about creating intent filters, see the [Intents and Intent Filters](http://developer.android.com/guide/components/intents-filters.html) document.
 
-#### Resources
+### Resources
 
-http://developer.android.com/guide/components/fundamentals.html#Resources
+An Android app is composed of more than just code—it requires resources that are separate from the source code, such as images, audio files, and anything relating to the visual presentation of the app. For example, you should define animations, menus, styles, colors, and the layout of activity user interfaces with XML files. Using app resources makes it easy to update various characteristics of your app without modifying code and—by providing sets of alternative resources—enables you to optimize your app for a variety of device configurations (such as different languages and screen sizes).
 
-#### Gradle Scripts
+For every resource that you include in your Android project, the SDK build tools define a unique integer ID, which you can use to reference the resource from your app code or from other resources defined in XML. For example, if your app contains an image file named `logo.png` (saved in the `res/drawable/` directory), the SDK tools generate a resource ID named `R.drawable.logo`, which you can use to reference the image and insert it in your user interface.
+
+Android supports many different _qualifiers_ for your alternative resources. The qualifier is a short string that you include in the name of your resource directories in order to define the device configuration for which those resources should be used (screen orientation, screen density, etc.).
+
+### Gradle Scripts
 
 http://developer.android.com/tools/building/configuring-gradle.html
 
