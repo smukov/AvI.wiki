@@ -30,19 +30,34 @@ Below you can see the difference in normal Project View (left), and the Android 
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-studio-project-view-2.png|alt=Android Project View]]
 
-## Android Manifest
+#### App Components
+
+App components are the essential building blocks of an Android app. Each component is a different point through which the system can enter your app. Not all components are actual entry points for the user and some depend on each other, but each one exists as its own entity and plays a specific role—each one is a unique building block that helps define your app's overall behavior.
+
+There are four different types of app components. Each type serves a distinct purpose and has a distinct lifecycle that defines how the component is created and destroyed.
+
+Here are the four types of app components:
+
+* **Activities** - An _activity_ represents a single screen with a user interface. The activities work together to form a cohesive user experience in an app, however each one is independent of the others. As such, a different app can start any one of these activities, if your app allows it. 
+* **Services** - A _service_ is a component that runs in the background to perform long-running operations or to perform work for remote processes. A service does not provide a user interface.
+* **Content Providers** - A _content provider_ manages a shared set of app data. You can store the data in the file system, an SQLite database, on the web, or any other persistent storage location your app can access. Through the content provider, other apps can query or even modify the data, if the content provider allows it. Content providers are also useful for reading and writing data that is private to your app and not shared. 
+* **Broadcast Receivers** - A _broadcast receiver_ is a component that responds to system-wide broadcast announcements. Many broadcasts originate from the system — for example, a broadcast announcing that the screen has turned off, the battery is low, or a picture was captured. Apps can also initiate broadcasts. Although broadcast receivers don't display a user interface, they may create a status bar notification to alert the user when a broadcast event occurs.
+
+A unique aspect of the Android system design is that any app can start another app’s component. 
+
+#### Android Manifest
+
+
 
 http://developer.android.com/guide/components/fundamentals.html#Manifest
 
-## Gradle Scripts
-
-http://developer.android.com/tools/building/configuring-gradle.html
-
-## Resources
+#### Resources
 
 http://developer.android.com/guide/components/fundamentals.html#Resources
 
-## Java Code
+#### Gradle Scripts
+
+http://developer.android.com/tools/building/configuring-gradle.html
 
 ## References
 
