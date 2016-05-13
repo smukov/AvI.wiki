@@ -41,15 +41,44 @@ Here are the four types of app components:
 * **Activities** - An _activity_ represents a single screen with a user interface. The activities work together to form a cohesive user experience in an app, however each one is independent of the others. As such, a different app can start any one of these activities, if your app allows it. 
 * **Services** - A _service_ is a component that runs in the background to perform long-running operations or to perform work for remote processes. A service does not provide a user interface.
 * **Content Providers** - A _content provider_ manages a shared set of app data. You can store the data in the file system, an SQLite database, on the web, or any other persistent storage location your app can access. Through the content provider, other apps can query or even modify the data, if the content provider allows it. Content providers are also useful for reading and writing data that is private to your app and not shared. 
-* **Broadcast Receivers** - A _broadcast receiver_ is a component that responds to system-wide broadcast announcements. Many broadcasts originate from the system — for example, a broadcast announcing that the screen has turned off, the battery is low, or a picture was captured. Apps can also initiate broadcasts. Although broadcast receivers don't display a user interface, they may create a status bar notification to alert the user when a broadcast event occurs.
+* **Broadcast Receivers** - A _broadcast receiver_ is a component that responds to system-wide broadcast announcements. Many broadcasts originate from the system — for example, a broadcast announcing that the screen has turned off, the battery is low, or a picture was captured. Apps can also initiate broadcasts. Although broadcast receivers don't display a user interface, they may create a status bar notification to alert the user when a broadcast event occurs. Broadcast receivers are designed to do a minimal amount of work, and delegate to other components when an event occurs.
 
 A unique aspect of the Android system design is that any app can start another app’s component. 
 
 #### Android Manifest
 
+Before the Android system can start an app component, the system must know that the component exists by reading the app's `AndroidManifest.xml` file (the "manifest" file). Your app must declare all its components in this file, which must be at the root of the app project directory.
 
+The manifest does a number of things in addition to declaring the app's components, such as:
 
-http://developer.android.com/guide/components/fundamentals.html#Manifest
+* Identify any user permissions the app requires, such as Internet access or read-access to the user's contacts.
+* Declare the minimum API Level required by the app, based on which APIs the app uses.
+* Declare hardware and software features used or required by the app, such as a camera, bluetooth services, or a multitouch screen.
+* API libraries the app needs to be linked against (other than the Android framework APIs), such as the Google Maps library.
+* And more
+
+When you are declaring components in your `AndroidManifest.xml`, an important thing that you can do is declare the component's capabilities, so that the system knows what the component can do. To do this you can optionally include _intent filters_ that declare the capabilities of the activity so it can respond to intents from other apps. You can declare an intent filter for your component by adding an `<intent-filter>` element as a child of the component's declaration element.
+
+For example, if you've built an email app with an activity for composing a new email, you can declare an intent filter to respond to "send" intents (in order to send a new email) like this:
+
+```xml
+<manifest ... >
+    ...
+    <application ... >
+        <activity android:name="com.example.project.ComposeEmailActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <data android:type="*/*" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+```
+
+Then, if another app creates an intent with the `ACTION_SEND` action and passes it to `startActivity()`, the system may start your activity so the user can draft and send an email.
+
+For more about creating intent filters, see the [Intents and Intent Filters](http://developer.android.com/guide/components/intents-filters.html) document.
 
 #### Resources
 
