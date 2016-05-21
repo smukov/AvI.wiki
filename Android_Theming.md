@@ -36,6 +36,38 @@ The `parent` attribute in the `<style>` element is optional and specifies the re
 
 To inherit Android Platform's default styles you should use this `parent` attribute like this: `parent="@android:style/TextAppearance"`. However, if you want to inherit from a custom style that you've created yourself, you don't have to use this attribute, instead, you can just prefix the name of the style you want to inherit to the name of your new style, separated by a period, like this: `name="CodeFont.Red"`.
 
+## Applying a Theme to the App
+
+To apply a style definition as a theme, you must apply the style to an `Activity` or application in the Android manifest. When you do so, every `View` within the `Activity` or application will apply each property that it supports, and ignore the ones that it doesn't. To only apply a style to a single `View`, use the `style` attribute on that particular `View`.
+
+By default, in our Android project, the `AppTheme` theme has been applied to our application and activity.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.thesis.smukov.anative">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"> <!-- Theme Applied here -->
+        <activity
+            android:name=".NavigationActivity"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme.NoActionBar"> <!-- Theme Applied here -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
+```
+
 ## Editing the Theme
 
 When we generated the Android project using Android Studio, some of the resources, styles and themes were created by default for us. One of these resources is a theme called `AppTheme` that is actually used by default on our app. The settings for this theme are located in **res/values/styles.xml/styles.xml** file, in our Android Project view hierarchy.
@@ -98,13 +130,19 @@ Here you can easily select some of the available, pre-defined colors, or create 
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-theme-editor.png|alt=Theme Editor]]
 
-## Applying a Theme to the App
+### Menu Header
 
-To apply a style definition as a theme, you must apply the style to an `Activity` or application in the Android manifest. When you do so, every `View` within the `Activity` or application will apply each property that it supports, and ignore the ones that it doesn't. To only apply a style to a single `View`, use the `style` attribute on that particular `View`.
+Finally, I wanted to change the Menu Header's color to also use the `primary` color, same as in my Ionic app version. To do this I opened up the `nav_header_navigation.xml` file, which opened up a layout editor. There, instead of editing the source code, I clicked on the *background* property in the *Properties* menu, and changed from the default green drawable, to my `colorPrimary`.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-menu-header-style.png|alt=Android Menu Header Style]]
 
 ## Conclusion
 
+After all the above changes my Native app ended up looking much more similar to the Ionic app version that I themed earlier. 
 
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-theme.png|alt=Android Theme]]
+
+It took me some time to get going, but I can definitely see how defining the colors and themes in different resources can help with reusability along the way. I'm still struggling to get to grips with layout files, and the xml syntax, but hopefully I'll get more used to it later on, and the Layout Editor should help in the mean time, especially the *Properties* panel. I guess, as a web developer, I feel much more comfortable with Ionic's html and css syntax for now.
 
 ## References
 
