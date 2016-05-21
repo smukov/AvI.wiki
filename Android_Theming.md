@@ -40,7 +40,26 @@ To inherit Android Platform's default styles you should use this `parent` attrib
 
 When we generated the Android project using Android Studio, some of the resources, styles and themes were created by default for us. One of these resources is a theme called `AppTheme` that is actually used by default on our app. The settings for this theme are located in **res/values/styles.xml/styles.xml** file, in our Android Project view hierarchy.
 
-If you open the above mentioned file, you'll see that it uses 3 different colors, `colorPrimary`, `colorPrimaryDark`, and `colorAccent`, that are defined in **colors.xml** file. If we open up this colors.xml file we can change these colors, and create some new ones, to make our Native Android app, look similar to our Ionic app. 
+If you open the above mentioned file, you'll see that it uses 3 different colors, `colorPrimary`, `colorPrimaryDark`, and `colorAccent`, that are defined in **colors.xml** file. If we open up this file we can change these colors, and create some new ones, to make our Native Android app look similar to our Ionic app. 
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#2196F3</color>
+    <color name="colorPrimaryDark">#1976D2</color>
+    <color name="colorAccent">#FFC107</color><!--colorSecondary in Ionic -->
+    <color name="colorLight">#BBDEFB</color>
+    <color name="colorTextIcons">#FFFFFF</color>
+    <color name="colorPrimaryText">#212121</color>
+    <color name="colorSecondaryText">#727272</color>
+    <color name="colorDivider">#B6B6B6</color>
+    <color name="colorBackground">#FAFAFA</color>
+
+    <color name="colorDanger">#f53d3d</color>
+    <color name="colorDark">#222</color>
+    <color name="colorFavorite">#69BB7B</color>
+</resources>
+```
 
 #### Using Theme Editor
 
