@@ -40,7 +40,7 @@ To inherit Android Platform's default styles you should use this `parent` attrib
 
 When we generated the Android project using Android Studio, some of the resources, styles and themes were created by default for us. One of these resources is a theme called `AppTheme` that is actually used by default on our app. The settings for this theme are located in **res/values/styles.xml/styles.xml** file, in our Android Project view hierarchy.
 
-If you open the above mentioned file, you'll see that it uses 3 different colors, `colorPrimary`, `colorPrimaryDark`, and `colorAccent`, that are defined in **colors.xml** file. If we open up this file we can change these colors, and create some new ones, to make our Native Android app look similar to our Ionic app. 
+If you open the above mentioned file, you'll see that it uses 3 different colors, `colorPrimary`, `colorPrimaryDark`, and `colorAccent`, that are defined in `colors.xml` file. If we open up this file we can change these colors, and create some new ones, to make our Native Android app look similar to our Ionic app. 
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -58,6 +58,35 @@ If you open the above mentioned file, you'll see that it uses 3 different colors
     <color name="colorDanger">#f53d3d</color>
     <color name="colorDark">#222</color>
     <color name="colorFavorite">#69BB7B</color>
+</resources>
+```
+
+After I defined the new colors, I opened up the `style.xml` file again, and in Theme Editor (more about this below) I applied these colors, so I ended up with the following `style.xml` file:
+
+```xml
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="android:textColorPrimary">@color/colorPrimaryText</item>
+        <item name="android:textColorSecondary">@color/colorSecondaryText</item>
+        <item name="android:windowBackground">@color/colorBackground</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
 </resources>
 ```
 
