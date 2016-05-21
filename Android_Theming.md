@@ -10,8 +10,6 @@ I've already covered this topic when I did **Theming for Ionic**, so you can rea
 
 A **theme** is a *style* that is applied to the entire `Activity`, or the entire application. *Styles*, on the other hand, are applied to an individual view. So when you apply a **theme** to your `Activity`, you can make everything within that `Activity` follow the specific set of styles contained within that theme (e.g. - use a specific font for the entire content).
 
-## Out of the Box 
-
 ## Creating Custom Themes
 
 To create a set of styles, save an XML file in the **res/values/** directory of your project. The name of the XML file is arbitrary, but it must use the .xml extension and be saved in the **res/values/** folder.
@@ -40,9 +38,13 @@ To inherit Android Platform's default styles you should use this `parent` attrib
 
 ## Editing the Theme
 
-##### Using Theme Editor
+#### Using Theme Editor
 
- 
+When you open up a `style.xml` in your Android Studio, in the top right corner you'll find an **Open Editor** link. If you click it, the Android Studio will open up a **Theme Editor** where you'll get a preview of the styles you apply to your theme, mainly the colors. 
+
+Here you can easily select some of the available, pre-defined colors, or create new ones within your resources. Below is the screenshot of the **Theme Editor**.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-theme-editor.png|alt=Theme Editor]]
 
 ## Applying a Theme to the App
 
