@@ -74,6 +74,7 @@ When we generated the Android project using Android Studio, some of the resource
 
 If you open the above mentioned file, you'll see that it uses 3 different colors, `colorPrimary`, `colorPrimaryDark`, and `colorAccent`, that are defined in `colors.xml` file. If we open up this file we can change these colors, and create some new ones, to make our Native Android app look similar to our Ionic app. 
 
+[Source Code](https://github.com/smukov/AvI/blob/f2588604fb6531da1205b12ab792c86258f36135/Android/app/src/main/res/values/colors.xml)
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
@@ -95,6 +96,8 @@ If you open the above mentioned file, you'll see that it uses 3 different colors
 
 After I defined the new colors, I opened up the `style.xml` file again, and in Theme Editor (more about this below) I applied these colors, so I ended up with the following `style.xml` file:
 
+[Source Code]
+(https://github.com/smukov/AvI/blob/09b5f19ae22ffbc80067d0c81a3d2dd678e50664/Android/app/src/main/res/values/styles.xml)
 ```xml
 <resources>
 
