@@ -38,11 +38,15 @@ To inherit Android Platform's default styles you should use this `parent` attrib
 
 ## Editing the Theme
 
+When we generated the Android project using Android Studio, some of the resources, styles and themes were created by default for us. One of these resources is a theme called `AppTheme` that is actually used by default on our app. The settings for this theme are located in **res/values/styles.xml/styles.xml** file, in our Android Project view hierarchy.
+
+If you open the above mentioned file, you'll see that it uses 3 different colors, `colorPrimary`, `colorPrimaryDark`, and `colorAccent`, that are defined in **colors.xml** file. If we open up this colors.xml file we can change these colors, and create some new ones, to make our Native Android app, look similar to our Ionic app. 
+
 #### Using Theme Editor
 
 When you open up a `style.xml` in your Android Studio, in the top right corner you'll find an **Open Editor** link. If you click it, the Android Studio will open up a **Theme Editor** where you'll get a preview of the styles you apply to your theme, mainly the colors. 
 
-Here you can easily select some of the available, pre-defined colors, or create new ones within your resources. Below is the screenshot of the **Theme Editor**.
+Here you can easily select some of the available, pre-defined colors, or create new ones within your resources. Below is a screenshot of the **Theme Editor**.
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-theme-editor.png|alt=Theme Editor]]
 
