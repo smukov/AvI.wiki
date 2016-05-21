@@ -12,9 +12,41 @@ A **theme** is a *style* that is applied to the entire `Activity`, or the entire
 
 ## Out of the Box 
 
-## Custom Themes
+## Creating Custom Themes
+
+To create a set of styles, save an XML file in the **res/values/** directory of your project. The name of the XML file is arbitrary, but it must use the .xml extension and be saved in the **res/values/** folder.
+
+The root node of the XML file must be `<resources>`.
+
+For each style you want to create, add a `<style>` element to the file with a name that uniquely identifies the style. Then add an `<item>` element for each property of that style, with a name that declares the style property and a value to go with it. The value for the `<item>` can be a keyword string, a hex color, a reference to another resource type, or other value depending on the style property. Here's an example file with a single style:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CodeFont" parent="@android:style/TextAppearance.Medium">
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#00FF00</item>
+        <item name="android:typeface">monospace</item>
+    </style>
+</resources>
+```
+
+This example style can be referenced from an XML layout as `@style/CodeFont`.
+
+The `parent` attribute in the `<style>` element is optional and specifies the resource ID of another style from which this style should inherit properties. You can then override the inherited style properties if you want to. 
+
+To inherit Android Platform's default styles you should use this `parent` attribute like this: `parent="@android:style/TextAppearance"`. However, if you want to inherit from a custom style that you've created yourself, you don't have to use this attribute, instead, you can just prefix the name of the style you want to inherit to the name of your new style, separated by a period, like this: `name="CodeFont.Red"`.
+
+## Editing the Theme
+
+##### Using Theme Editor
+
+ 
 
 ## Applying a Theme to the App
+
+To apply a style definition as a theme, you must apply the style to an `Activity` or application in the Android manifest. When you do so, every `View` within the `Activity` or application will apply each property that it supports, and ignore the ones that it doesn't. To only apply a style to a single `View`, use the `style` attribute on that particular `View`.
 
 ## Conclusion
 
