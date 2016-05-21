@@ -14,6 +14,7 @@
  * [Menu](/smukov/AvI/wiki/Ionic_Menu)
  * [Theming](/smukov/AvI/wiki/Ionic_Theming)
 * Ionic Other
+ * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
 * [Other](/smukov/AvI/wiki/Ideas-to-Cover)
  * [Messaging](/smukov/AvI/wiki/Other_Messaging)
