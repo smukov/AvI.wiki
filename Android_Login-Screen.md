@@ -56,6 +56,15 @@ Once you click *Finish* on the dialog above, the Android Studio will create `Log
     android:label="@string/title_activity_login"></activity>
 ```
 
+However, when you run the app the `LoginActivity` won't be the first activity that will open, that will still be the old activity. In order to change this and make the new activity to open first, in the `AndroidManifest.xml` you need to find the `<intent-filter>` code that was within the `NavigationActivity`, cut it, and paste it inside the new activity's node. This is the `<intent-filter>` code:
+
+```xml
+<intent-filter>
+   <action android:name="android.intent.action.MAIN" />
+   <category android:name="android.intent.category.LAUNCHER" />
+</intent-filter>
+```
+
 ## Adding Buttons for Different Accounts
 
 ## Conclusion
