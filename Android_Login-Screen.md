@@ -65,6 +65,8 @@ However, when you run the app the `LoginActivity` won't be the first activity th
 </intent-filter>
 ```
 
+> Note to myself: Should I show the main launcher, and then if it's not login, show the sign in page, or other way around?
+
 ## Adding Buttons for Different Accounts
 
 ## Conclusion
