@@ -11,12 +11,12 @@ Android Studio provides us with many different application templates that we can
 * Folder
 * Fragment
 * Google
-* Other
 * Service
 * UI Component
 * Wear
 * Widget
 * XML
+* Other
 
 ### Login Activity Template
 
@@ -31,6 +31,30 @@ This template includes:
 We'll use this template to get started and then we'll customize it and extend it further to eventually provide options to log in with Facebook, LinkedIn or Google accounts. You can read more about Android Templates on [Using Code Templates](http://developer.android.com/tools/projects/templates.html) official documentation page.
 
 ### Creating Login Activity from Template
+
+To create a new activity from a template, while in Android Studio go to **File > New > Activity > Login Activity**. 
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-new-activity.png|alt=Android New Activity]]
+
+Which will then show you a new dialog where you can edit the basic settings for the new activity.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-new-login-activity.png|alt=Android New Login Activity]]
+
+Once you click *Finish* on the dialog above, the Android Studio will create `LoginActivity.java` and `activity_login.xml`, which are the logic and the layout for this new activity. Android studio will also add some new strings to `strings.xml` and will edit the `AndroidManifest.xml` file to include the new activity by adding the code below:
+
+```xml
+<!-- To auto-complete the email text field in the login form with the user's emails -->
+<uses-permission android:name="android.permission.GET_ACCOUNTS" />
+<uses-permission android:name="android.permission.READ_PROFILE" />
+<uses-permission android:name="android.permission.READ_CONTACTS" />
+
+<!-- code omitted for brevity -->
+
+<!-- the new LoginActivity we just created -->
+<activity
+    android:name=".LoginActivity"
+    android:label="@string/title_activity_login"></activity>
+```
 
 ## Adding Buttons for Different Accounts
 
