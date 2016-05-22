@@ -56,16 +56,54 @@ Once you click *Finish* on the dialog above, the Android Studio will create `Log
     android:label="@string/title_activity_login"></activity>
 ```
 
-However, when you run the app the `LoginActivity` won't be the first activity that will open, that will still be the old activity. In order to change this and make the new activity to open first, in the `AndroidManifest.xml` you need to find the `<intent-filter>` code that was within the `NavigationActivity`, cut it, and paste it inside the new activity's node. This is the `<intent-filter>` code:
+However, when you run the app the `LoginActivity` won't be the first activity that will open, that will still be the old activity. In order to change this and make the new activity to open first, in the `AndroidManifest.xml` you need to set the appropriate `<intent-filter>`:
 
 ```xml
-<intent-filter>
-   <action android:name="android.intent.action.MAIN" />
-   <category android:name="android.intent.category.LAUNCHER" />
-</intent-filter>
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.thesis.smukov.anative">
+
+    <!-- To auto-complete the email text field in the login form with the user's emails -->
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.READ_PROFILE" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".NavigationActivity"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="com.thesis.smukov.MAINACTIVITY" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".LoginActivity"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
 ```
 
+* `ACTION_MAIN` action indicates this is the main entry point and does not expect any intent data.
+* `CATEGORY_LAUNCHER` category indicates that this activity's icon should be placed in the system's app launcher.
+
 > Note to myself: Should I show the main launcher, and then if it's not login, show the sign in page, or other way around?
+http://stackoverflow.com/questions/10042702/which-activity-should-come-up-first-defined-as-launcher
+http://stackoverflow.com/questions/32937898/trouble-understanding-how-to-set-my-login-activity-to-the-launcher-activity-in-t
 
 ## Adding Buttons for Different Accounts
 
