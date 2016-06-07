@@ -101,11 +101,86 @@ However, when you run the app the `LoginActivity` won't be the first activity th
 * `ACTION_MAIN` action indicates this is the main entry point and does not expect any intent data.
 * `CATEGORY_LAUNCHER` category indicates that this activity's icon should be placed in the system's app launcher.
 
-> Note to myself: Should I show the main launcher, and then if it's not login, show the sign in page, or other way around?
-http://stackoverflow.com/questions/10042702/which-activity-should-come-up-first-defined-as-launcher
-http://stackoverflow.com/questions/32937898/trouble-understanding-how-to-set-my-login-activity-to-the-launcher-activity-in-t
-
 ## Adding Buttons for Different Accounts
+
+The provided template is fine, but it's not something I had really envisioned. I want to provide users with the ability to log in through their social accounts, and I don't want to worry about their email/password combinations, so I'm going to change the layout and the logic of this screen quite a bit.
+
+Firstly, I need to change the layout to add the social account buttons for Facebook, Google and LinkedIn. I'm going to start by adding the brand colors of those websites to my **colors.xml**:
+
+[Source Code](https://github.com/smukov/AvI/blob/ee4cfb04742a2c9479b7054fcb141ace3268a37d/Android/app/src/main/res/values/colors.xml)
+```xml
+    <color name="facebook">#3b5998</color>
+    <color name="googleplus">#dc4e41</color>
+    <color name="linkedin">#0077b5</color>
+```
+
+Next, I'll add 3 new buttons to the activity layout. The code for all of them will be pretty much the same, except for the `android:text` and `android:background` attributes. Here's a sample for the Facebook login button, and the link to the source code for the complete file.
+
+[Source Code](https://github.com/smukov/AvI/blob/ee4cfb04742a2c9479b7054fcb141ace3268a37d/Android/app/src/main/res/layout/activity_login.xml)
+```xml
+<Button
+        android:id="@+id/btnFacebookLogin"
+        style="?android:textAppearanceInverse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/sign_in_facebook"
+        android:textStyle="bold"
+        android:background="@color/facebook"
+        />
+```
+
+That's it regarding the layout. However, if I try to compile this to see the end result inside the emulator, I can't. That's because the code behind of my activity was generated from a template, and is referencing some layout parts that I deleted, so I need to clean up that code, big time.
+
+Basically, as I'm going to be implementing the `oAuth` login later on, I'll be happy if all 3 buttons navigate directly to my `NavigationActivity` at this time. That's why I'm removing everything from `LoginActiviy.java` file, and I'm just using the below code to add the `onClick` handler that will open up a new activity.
+
+[Source Code](https://github.com/smukov/AvI/blob/ee4cfb04742a2c9479b7054fcb141ace3268a37d/Android/app/src/main/java/com/thesis/smukov/anative/LoginActivity.java)
+```java
+public class LoginActivity extends AppCompatActivity {
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+        // Set up the login form.
+
+        Button mBtnFacebook = (Button) findViewById(R.id.btnFacebookLogin);
+        mBtnFacebook.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                attemptLogin();
+            }
+        });
+
+        Button mBtnGooglePlus = (Button) findViewById(R.id.btnGooglePlusLogin);
+        mBtnGooglePlus.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                attemptLogin();
+            }
+        });
+
+        Button mBtnLinkedIn = (Button) findViewById(R.id.btnLinkedInLogin);
+        mBtnLinkedIn.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                attemptLogin();
+            }
+        });
+    }
+
+    private void attemptLogin() {
+        Intent intent = new Intent(this, NavigationActivity.class);
+        startActivity(intent);
+        finish();
+    }
+}
+```
+
+Now that I've altered the code behind I can compile my app and send it to emulator. Below you can see the end result.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-login-2.png|alt=Android Login Screen]]
 
 ## Conclusion
 
