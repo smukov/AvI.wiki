@@ -184,6 +184,13 @@ Now that I've altered the code behind I can compile my app and send it to emulat
 
 ## Conclusion
 
+As I'm an Android Developer beginner the Login Activity template didn't really helped me that much. I got plenty of code and I had no clue what it did, nor how to alter it. Luckily, I wouldn't be needing this logic at the moment as I have different plans for my login process, so I could scrap it all together and come up with something much simpler, which is good enough for now.
+
+I got a few new surprises during the development of this activity, and they were all bad. Firstly, the `android:textColor` wasn't getting applied because, in my best guess, the `style` attribute was overriding it. That's something I didn't thought would happen, I was sure that attribute would trump the `style`, similarly to style > class relation in HTML. I ended up ditching the `android:textColor` and just using the `style="?android:textAppearanceInverse"` attribute.
+
+Next, I learned that I couldn't apply multiple styles to the same view, but instead I need to join those styles by creating a new one in the resources. That seemed to me like a lot of work for no apparent reason, so I didn't yet tried it.
+
+Finally, the Android Studio's layout preview wasn't showing me the accurate representation of the layout, which I noticed only when I deployed the app to the emulator (the button text color was wrong). I tried changing the Android version for the preview to match the one on the emulator, but it didn't help. 
 ## References
 
 * [Using Code Templates](http://developer.android.com/tools/projects/templates.html)
