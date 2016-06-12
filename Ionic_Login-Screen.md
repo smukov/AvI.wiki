@@ -129,7 +129,7 @@ I must admit that I'm still new to `flexbox` and that I'll give it some more res
 
 Here's the end result of the code so far:
 
-[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-login-2.png|alt=Ionic Login Screen]]
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-login.png|alt=Ionic Login Screen]]
 
 ## Navigation
 
