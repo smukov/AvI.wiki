@@ -37,7 +37,19 @@ export class LoginPage {
 }
 ```
 
-In future, we'll pretty much always add the same code initially for every page that we want to add, just changing the title of the page. Soon, we'll start customizing this code, but first we want to make this page be the first page that shows up when we open the application. We'll make this happen by importing the page to the **app.js** file with
+In future, we'll pretty much always add the same code initially for every page that we want to add, just changing the title of the page. 
+
+##### loginPage.scss pitfall
+
+One more thing regarding the last file we added called **loginPage.scss**. Before we can use this file in the app, we need to import it to **app.core.scss** in order for it to get compiled correctly and for the changes in the **loginPage.scss** to affect the app. This is something I forgot to do initially, which made me run in circles for over an hour, not understanding why the changes to the **loginPage.scss** weren't affecting the actual Login Page. 
+
+We import the **loginPage.scss** to the **app.core.scss** with the following line:
+
+```scss
+@import "../pages/loginPage/loginPage";
+```
+
+Ok, so we are getting ready to start customizing this code, but first we want to make this Login Page be the first page that shows up when we open the application. We'll make this happen by importing the page to the **app.js** file with
 
 ```javascript
 import {LoginPage} from './pages/loginPage/loginPage';
