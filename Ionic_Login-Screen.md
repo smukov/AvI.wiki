@@ -159,7 +159,7 @@ export class LoginPage {
 }
 ```
 
-So, we need to import the `Page1` so that we have the reference to navigate to. We are also importing the `NavController` component, and are injecting it inside the constructor with the `static get parameters()` function. We don't need to instantiate the `NavController` since it has already been instantiated in the **app.hmtl** with the following line of code:
+We needed to import the `Page1` so that we have the reference to navigate to. We are also importing the `NavController` component, and are injecting it inside the constructor with the `static get parameters()` function. We don't need to instantiate the `NavController` since it has already been instantiated in the **app.hmtl** with the following line of code:
 
 ```html
 <ion-nav id="nav" #content [root]="rootPage" ></ion-nav>
@@ -175,6 +175,8 @@ Adding the Login Page in Ionic2 was again simpler, faster, and required less cod
 
 In the end, here's how the two screens look like (left:Android Native, right:Android Ionic2):
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/both-login.png|alt=Android vs Ionic Login Screen]]
+
+They are similar, but not quite the same out of the box. However, only a minimal effort would be required to make one look the same as the other one, if you really wanted to be nitpicky.
 
 ## References
 
