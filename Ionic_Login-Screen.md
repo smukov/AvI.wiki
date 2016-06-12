@@ -93,7 +93,7 @@ A few interesting things in this code, let's go one by one.
 
 ###### vh css
 
-Firstly, the `margin-bottom:15vh;`. I don't know about you, but I didn't know about the `vh` and `vw` units of measurements in `before` today. I checked if these measurements are [supported](http://caniuse.com/#feat=viewport-units) across different browsers, and they are for all except for Opera Mini, which is fine by me. 
+Firstly, the `margin-bottom:15vh;`. I don't know about you, but I didn't know about the `vh` and `vw` units of measurements in `css` before today. I checked if these measurements are [supported](http://caniuse.com/#feat=viewport-units) across different browsers, and they are for all except for Opera Mini, which is fine by me. 
 
 Now, what do these measurements mean? They are short for `viewport height` and `viewport width`. So, when I set my `margin-bottom` at `15vh`, this actually means that the margin should be 15% of the viewport's height. Handy.
 
@@ -127,5 +127,10 @@ I needed a way to vertically align all those labels and buttons at the center of
 
 I must admit that I'm still new to `flexbox` and that I'll give it some more research in the coming days, but for now, this code does the job for me. Also, by adding these classes within the `.loginPage` css class, I can be sure that it will be contained within my **loginPage.html**, since this means that the `.Aligner` css class will only be applied if it's added to an element, that is a child of another element that has the `.loginPage` css class applied to it.
 
+Here's the end result of the code so far:
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-login-2.png|alt=Ionic Login Screen]]
+
 ## Navigation
 
+Now that 
