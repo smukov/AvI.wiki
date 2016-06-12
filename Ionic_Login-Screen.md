@@ -135,6 +135,7 @@ Here's the end result of the code so far:
 
 Alright, so now that the layout is in place, let's make the 3 buttons navigate to the other pages we had implemented before. Here's the updated code for the **loginPage.js**:
 
+[Source Code](https://github.com/smukov/AvI/blob/651d849300a911a38248644f6c27299097d73434/Ionic/app/pages/loginPage/loginPage.js)
 ```javascript
 import {Component} from '@angular/core';
 import {NavController} from 'ionic-angular';
