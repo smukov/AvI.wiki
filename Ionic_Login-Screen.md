@@ -133,4 +133,49 @@ Here's the end result of the code so far:
 
 ## Navigation
 
-Now that 
+Alright, so now that the layout is in place, let's make the 3 buttons navigate to the other pages we had implemented before. Here's the updated code for the **loginPage.js**:
+
+```javascript
+import {Component} from '@angular/core';
+import {NavController} from 'ionic-angular';
+import {Page1} from '../page1/page1';
+
+@Component({
+  templateUrl: 'build/pages/loginPage/loginPage.html'
+})
+export class LoginPage {
+  static get parameters() {
+    return [[NavController]];
+  }
+
+  constructor(nav) {
+    this.nav = nav;
+    this.nextPage = Page1;
+  }
+
+  login(){
+    this.nav.setRoot(Page1);
+  }
+}
+```
+
+So, we need to import the `Page1` so that we have the reference to navigate to. We are also importing the `NavController` component, and are injecting it inside the constructor with the `static get parameters()` function. We don't need to instantiate the `NavController` since it has already been instantiated in the **app.hmtl** with the following line of code:
+
+```html
+<ion-nav id="nav" #content [root]="rootPage" ></ion-nav>
+```
+
+In order to navigate to the `Page1`, we are adding the following line of code to the `login()` function: `this.nav.setRoot(Page1);'. This will set the `Page1` as the root page of the `NavController`, making the `LoginPage` fall outside of the navigation loop, so the user cannot use the back button to access the `LoginPage` again, which is how we intended it to be.
+
+Usually, with `NavController`, you don't want to lose the ability to go back to the previous page with the back button, so you usually do not use the above syntax to handle navigation. Instead, you should use the `this.nav.push(NextPage)` and `this.nav.pop(PreviousPage)` to navigate forward and backwards between pages respectively. `NavController` maintains a page stack that you `push` to when you want to go to next (child) page, and `pop` from if you want to go back to the parent page.
+
+## Conclusion
+
+Adding the Login Page in Ionic2 was again simpler, faster, and required less code than with native Android approach. The only problem I had, and I already mentioned this, was the issue with me forgetting to import the **loginPage.scss** to the **app.core.scss**, which ended up costing me over an hour. You can go back to the description of the Native Android implementation of the [Login Page](https://github.com/smukov/AvI/wiki/Android_Login-Screen) and compare the source codes, and you'll realize that Ionic2 looks much cleaner, and easier to read.
+
+In the end, here's how the two screens look like (left:Android Native, right:Android Ionic2):
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/both-login.png|alt=Android vs Ionic Login Screen]]
+
+## References
+
+* [Navigation](http://ionicframework.com/docs/v2/components/#navigation)
