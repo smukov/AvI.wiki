@@ -145,6 +145,12 @@ After all the above changes my Native app ended up looking much more similar to 
 
 It took me some time to get going, but I can definitely see how defining the colors and themes in different resources can help with reusability along the way. I'm still struggling to get to grips with layout files, and the xml syntax, but hopefully I'll get more used to it later on, and the Layout Editor should help in the mean time, especially the *Properties* panel. I guess, as a web developer, I feel much more comfortable with Ionic's html and css syntax for now.
 
+## Addendum
+
+After some additional work with the application I decided to change the `colorAccent` to value `#FF5722` in order to make the text and components more readable.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-theme-new.png|alt=New Android Theme]]
+
 ## References
 
 * http://developer.android.com/tools/help/theme-editor.html
