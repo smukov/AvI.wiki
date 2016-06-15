@@ -124,6 +124,12 @@ Ionic2 is really designed in a way that allows you to extremely quickly apply an
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-theme.png|alt=Ionic Theme]]
 
+## Addendum
+
+After some additional work with the application I decided to change the `secondary` color to value `#FF5722` in order to make the text and components more readable.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-theme-new.png|alt=Ionic Theme]]
+
 ## References
 
 * http://ionicframework.com/docs/v2/theming/theming-your-app/
