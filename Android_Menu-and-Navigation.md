@@ -77,9 +77,80 @@ Interaction with fragments is done through `FragmentManager`, which can be obtai
 
 ## Clear up the Menu options
 
-### Describe how sections work
+Now I need to remove the unnecessary menu options that were generated with the project, and define the appropriate `IDs` so I can handle the navigation correctly. The menu options are defined inside the **res/menu/activity_navigation_drawer.xml** file. I'm going to remove all of the options and change the code to the one below:
+
+[Source Code](https://github.com/smukov/AvI/blob/70cbf575e0bebfe3a492615bdae4a5defdf4537f/Android/app/src/main/res/menu/activity_navigation_drawer.xml)
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group
+        android:id="@+id/menu_top"
+        android:checkableBehavior="single">
+        <item
+            android:checked="true"
+            android:id="@+id/nav_my_profile"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="My Profile" />
+    </group>
+
+    <group
+        android:id="@+id/menu_bottom"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@drawable/ic_menu_manage"
+            android:title="Settings" />
+        <item
+            android:id="@+id/nav_send_feedback"
+            android:icon="@drawable/ic_menu_send"
+            android:title="Send Feedback" />
+    </group>
+
+</menu>
+```
+
+Over time I'll add more options, but for now the ones I have will be enough. 
+
+Also, a useful thing to know is that by default, these `group` elements don't have an `id` assigned to them. But if you want to have a separator in the UI between different groups (sections) of your menu options, you need to add those `id` fields and make them unique between all of the `group` elements. You'll see the separator I'm talking about below in the screenshot between the first, and the last two buttons.
 
 ## Show the navigation implementation in NavigationActivity
+
+Finally, we need to implement the navigation logic. 
+
+We'll do this in `NavigationActivity` by firstly importing the `android.app.FragmentManager` package. Next, we'll define a class wide variable `FragmentManager fragmentManager` at the start of the class definition, so we can access it from anywhere within our activity.
+
+There is already a generated method `onNavigationItemSelected` that is called whenever a user clicks on the Navigation Item (Menu Item), but the navigation logic wasn't implemented, so we are going to add it now, and remove the extra `if` statements that we aren't going to use:
+
+```java
+    @Override
+    public boolean onNavigationItemSelected(MenuItem item) {
+        // Handle navigation view item clicks here.
+        int id = item.getItemId();
+
+        if (id == R.id.nav_my_profile) {
+            fragmentManager.beginTransaction()
+                    .replace(R.id.content_frame, new ProfileFragment())
+                    .commit();
+        } else if (id == R.id.nav_settings) {
+            fragmentManager.beginTransaction()
+                    .replace(R.id.content_frame, new SettingsFragment())
+                    .commit();
+        } else if (id == R.id.nav_send_feedback) {
+
+        }
+
+        DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
+        drawer.closeDrawer(GravityCompat.START);
+        return true;
+    }
+```
+
+So, whenever a user clicks on the *My Profile* menu option, the `MenuItem` will have an `id` of value `nav_my_profile` and the corresponding `if` statement logic will be triggered. Same goes for *Settings* `MenuItem`. The logic within those `if` statements replaces the content of the `FrameLayout` we defined in the **content_navigation.xml** file with one of the fragments, using the `fragmentManager` object. 
+
+
+
+You can see the full source code of the `NavigationActivity` class [here](https://github.com/smukov/AvI/blob/70cbf575e0bebfe3a492615bdae4a5defdf4537f/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java).
 
 ## End Result
 img of menu, and one page
