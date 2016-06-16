@@ -148,14 +148,27 @@ There is already a generated method `onNavigationItemSelected` that is called wh
 
 So, whenever a user clicks on the *My Profile* menu option, the `MenuItem` will have an `id` of value `nav_my_profile` and the corresponding `if` statement logic will be triggered. Same goes for *Settings* `MenuItem`. The logic within those `if` statements replaces the content of the `FrameLayout` we defined in the **content_navigation.xml** file with one of the fragments, using the `fragmentManager` object. 
 
+Finally, we need to make the "My Profile" view (fragment) as the default one when the user opens the application, before he even selects any of the options in the Navigation Drawer. We are going to do that by adding the code below at the end of the `onCreate` method in `NavigationActivity`.
 
+```java
+//instantiate the fragmentManager and set the default view to profile
+fragmentManager = getFragmentManager();
+fragmentManager.beginTransaction()
+    .replace(R.id.content_frame ,new ProfileFragment())
+    .commit();
+```
 
-You can see the full source code of the `NavigationActivity` class [here](https://github.com/smukov/AvI/blob/70cbf575e0bebfe3a492615bdae4a5defdf4537f/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java).
+You can see the full source code of the `NavigationActivity` class [here](https://github.com/smukov/AvI/blob/70cbf575e0bebfe3a492615bdae4a5defdf4537f/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java)
 
 ## End Result
-img of menu, and one page
+
+In the image below you can see the end results. There are the 3 menu options we defined, and the separator between the first and second option, which are contained in different `groups`.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-theme-new.png|alt=Navigation Drawer]]
 
 ## Conclusion
+
+Implementing this navigation was pretty straightforward was I found the correct documentation and knew what to change.
 
 ## Resources
 
