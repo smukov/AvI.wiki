@@ -4,6 +4,8 @@ http://stackoverflow.com/questions/28684759/import-material-design-icons-into-an
 
 https://github.com/google/material-design-icons
 
+changing the color - http://stackoverflow.com/questions/32924986/change-fill-color-on-vector-asset-in-android-studio
+
 Follow these steps to start Vector Asset Studio:
 
 In Android Studio, open an Android app project.
