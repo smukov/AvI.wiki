@@ -59,7 +59,7 @@ That's all it takes. A single line with `include` tag can replace many lines tha
 
 ## Accessing the included layout from code
 
-Now we want to access the views inside our reusable layouts that are being inflated within our **profile_layout.xml**. Since the layout that is hosting the resuable layout is a `Fragment`, a perfect place to access these views would be a `onViewCreated` method, that is called mmediately after `onCreateView` has returned, but before any saved state has been restored in to the view.
+Now we want to access the views inside our reusable layouts that are being inflated within our **profile_layout.xml**. Since the layout that is hosting the resuable layout is a `Fragment`, a perfect place to access these views would be a `onViewCreated` method, that is called immediately after `onCreateView` has returned, but before any saved state has been restored in to the view.
 
 [Source Code](https://github.com/smukov/AvI/blob/61175a3d79e1ad0f9903f02bf581839e51546c72/Android/app/src/main/java/com/thesis/smukov/anative/ProfileFragment.java)
 ```java
@@ -71,6 +71,12 @@ public void onViewCreated(View view, Bundle savedInstanceState) {
     profileName.setText("Dr. Gregory House");
 }
 ```
+
+## Conclusion
+
+That's how you create pieces of layouts that you can reuse throughout the app. It's a pretty cool feature that can help and make the development process faster, and the whole project more maintainable. Below you can see the reusable layout being rendered in *My Profile* page.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-profile-header.png|alt=Reusable Layout]]
 
 ## References
 
