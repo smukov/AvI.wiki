@@ -10,6 +10,7 @@
  * [Menu & Navigation](/smukov/AvI/wiki/Android_Menu-and-Navigation)
  * [Importing Library From GitHub](/smukov/AvI/wiki/Android_Importing-library-from-GitHub)
  * [Creating Reusable Layouts](/smukov/AvI/wiki/Android_Creating-Reusable-Layouts)
+ * [Adding New Icons](/smukov/AvI/wiki/Android_Adding-New-Icons)
  * [Profile Screen](/smukov/AvI/wiki/Android_Profile-Screen)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
