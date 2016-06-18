@@ -1,0 +1,1 @@
+Create a profile title view with a circular image, and a textview next to it to the right, bolded maybe.
