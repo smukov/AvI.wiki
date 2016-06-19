@@ -1,3 +1,14 @@
+# Creating Reusable Component
+
+Similarly as we did with [Android Native](https://github.com/smukov/AvI/wiki/Android_Creating-Reusable-Layouts), we are going to create a reusable component in Ionic2 as well called `ProfileHeader`. We are going to use this component in *My Profile* and *Contact* screens.
+
+## Creating the Component
+
+Our plan is to actually create an Angular2 directive, that we'll be able to use in our pages, and it would output for us a circular image of the user, and the user's name. 
+
+We'll start by adding the **components** directory inside the **app/pages** directory. Why inside the **app/pages**? Simply because I'm not yet sure how to add new directory outside of **pages**, that will contain JavaScript, and that will properly be compiled by gulp.
+
+
 
 
 For round image, just `border-radius:50%;`
@@ -27,3 +38,7 @@ https://angular.io/docs/ts/latest/cookbook/component-communication.html
 * http://ionicframework.com/docs/v2/faq/
 
 ## Commits
+
+* https://github.com/smukov/AvI/commit/66477c0f9a3342f823f70972be56e762b1f7ca52
+* https://github.com/smukov/AvI/commit/386f638c57bb7e5fe4adff2d476d11b7b6342c76
+* https://github.com/smukov/AvI/commit/022b85ed27885935bf12e4bdd716db77e1de6bd6
