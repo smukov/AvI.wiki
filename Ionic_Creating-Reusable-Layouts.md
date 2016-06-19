@@ -45,9 +45,90 @@ If you remember when we had to create an image with rounded border in Native And
 
 With ionic, creating a rounded image is pretty straightforward - all you need to do is set `style="border-radius:50%;"` on the `img` element.
 
-## Referencing the Component
+## Adding the Component to a Page
 
+We'll add the component to a page:
 
+[Source Code](https://github.com/smukov/AvI/blob/022b85ed27885935bf12e4bdd716db77e1de6bd6/Ionic/app/pages/profilePage/profilePage.htmll)
+```html
+<!-- code omitted for brevity -->
+
+<ion-content padding class="profilePage">
+  <profile-header></profile-header>
+</ion-content>
+```
+
+However, this won't be enough to render properly the component within a page. We need to do a few more things in the page's controller:
+
+[Source Code](https://github.com/smukov/AvI/blob/386f638c57bb7e5fe4adff2d476d11b7b6342c76/Ionic/app/pages/profilePage/profilePage.js)
+```javascript
+import {Component} from '@angular/core';
+import {ProfileHeader} from '../components/profileHeader';
+
+@Component({
+  templateUrl: 'build/pages/profilePage/profilePage.html',
+  directives: [ProfileHeader]
+})
+export class ProfilePage {
+  constructor() {
+
+  }
+}
+```
+
+We had to import the `ProfileHeader` component explicitly, and add it to the `directives` array for this page, in order for the `<profile-header></profile-header>` code to be properly complied and rendered out.
+
+## Obtaining a reference to the Component
+
+We often want to obtain a reference to the component in order to be able to customize it further, and perform some actions on it. We'll obtain a reference to our `profile-header` component in this section.
+
+Firstly, we need to add a unique identifier to the component
+
+[Source Code](https://github.com/smukov/AvI/blob/022b85ed27885935bf12e4bdd716db77e1de6bd6/Ionic/app/pages/profilePage/profilePage.htmll)
+```html
+<!-- code omitted for brevity -->
+
+<ion-content padding class="profilePage">
+  <profile-header #header></profile-header>
+</ion-content>
+```
+
+By adding the `#header` to the directive, `header` is now the `id` of this component within the current page. We need to update our page controller and obtain the reference using this `id`.
+
+[Source Code](https://github.com/smukov/AvI/blob/022b85ed27885935bf12e4bdd716db77e1de6bd6/Ionic/app/pages/profilePage/profilePage.js)
+```javascript
+import {Component, ViewChild} from '@angular/core';
+import {ProfileHeader} from '../components/profileHeader';
+
+@Component({
+  templateUrl: 'build/pages/profilePage/profilePage.html',
+  directives: [ProfileHeader],
+  queries: {
+    header: new ViewChild('header')
+  }
+})
+export class ProfilePage {
+  constructor() {
+
+  }
+
+  ionViewWillEnter(){
+    this.header.setFullName("Dr. Gregory House");
+  }
+}
+```
+
+We are using the AngularJS 2 way to obtain a child of the component using the `ViewChild`. The `header` that we are providing the `ViewChild` is the `id` that we previously assigned to the component. 
+
+##### Alternative ViewChild Usages
+
+We could as well call `ViewChild` as `ViewChild(ProfileHeader)` and not use the `id` at all.
+
+Or, we can obtain an array of children by calling the `ViewChildren(ProfileHeader)`.
+
+##### ViewChild undefined in constructor
+
+ 
 
 header: new ViewChild('header') - undefined in constructor.
 
