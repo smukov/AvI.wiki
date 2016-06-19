@@ -4,7 +4,7 @@ Similarly as we did with [Android Native](https://github.com/smukov/AvI/wiki/And
 
 ## Creating the Component
 
-Our plan is to actually create an Angular2 directive, that we'll be able to use in our pages, and it would output for us a circular image of the user, and the user's name. 
+Our plan is to actually create an Angular2 directive, that we'll be able to use in our pages. This directive would output for us a circular image of the user, and the user's name. 
 
 We'll start by adding the **components** directory inside the **app/pages** directory. Why inside the **app/pages**? Simply because I'm not yet sure how to add new directory outside of **pages**, that will contain JavaScript, and that will be properly compiled by gulp.
 
@@ -80,7 +80,7 @@ We had to import the `ProfileHeader` component explicitly, and add it to the `di
 
 ## Obtaining a reference to the Component
 
-We often want to obtain a reference to the component in order to be able to customize it further, and perform some actions on it. We'll obtain a reference to our `profile-header` component in this section.
+We often want to obtain a reference to the component in order to be able to customize it further, maybe perform some actions on it. We'll obtain a reference to our `profile-header` component in this section.
 
 Firstly, we need to add a unique identifier to the component
 
@@ -118,25 +118,33 @@ export class ProfilePage {
 }
 ```
 
-We are using the AngularJS 2 way to obtain a child of the component using the `ViewChild`. The `header` that we are providing the `ViewChild` is the `id` that we previously assigned to the component. 
+We are using the AngularJS 2 way to obtain a child of the component using the `ViewChild`. The `header` that we are providing to `ViewChild` is the `id` that we previously assigned to the component. 
 
 ##### Alternative ViewChild Usages
 
 We could as well call `ViewChild` as `ViewChild(ProfileHeader)` and not use the `id` at all.
 
-Or, we can obtain an array of children by calling the `ViewChildren(ProfileHeader)`.
+Or, we can obtain an array of multiple children by calling the `ViewChildren(ProfileHeader)`.
 
 ##### ViewChild undefined in constructor
 
- 
+One pitfall that I encounter while using the `ViewChild` is that the component that is being obtained is not available within the component's host constructor - i.e. it is `undefined`. 
 
-header: new ViewChild('header') - undefined in constructor.
+The best place to start working with a child component is inside the `ionViewWillEnter` event. This is an Ionic2 lifecycle event. We could also use it in `ionViewLoaded` event that fires before `ionViewWillEnter`, however, the loaded event doesn't fire every time - for example if the page is cached, then this even't won't get fired when it is opened again. This doesn't mean that `ionViewLoaded` event should never be used for this, but you just need to be careful with it, and know what you want to achieve.
 
-Use lifecycle events: http://ionicframework.com/docs/v2/api/components/nav/NavController/
+##### Lifecycle events
 
-ViewChild(ren): 
-http://stackoverflow.com/questions/36345618/angular-2-get-reference-to-a-directive-used-in-a-component
-https://angular.io/docs/ts/latest/cookbook/component-communication.html
+Lifecycle events are fired during various stages of navigation. They can be defined in any component type which is pushed/popped from a `NavController`.
+
+* `ionViewLoaded` - Runs when the page has loaded. This event only happens once per page being created and added to the DOM. If a page leaves but is cached, then this event will not fire again on a subsequent viewing. The `ionViewLoaded` event is good place to put your setup code for the page.
+* `ionViewWillEnter` - Runs when the page is about to enter and become the active page.
+* `ionViewDidEnter` - Runs when the page has fully entered and is now the active page. This event will fire, whether it was the first load or a cached page.
+* `ionViewWillLeave` - Runs when the page is about to leave and no longer be the active page.
+* `ionViewDidLeave` - Runs when the page has finished leaving and is no longer the active page.
+* `ionViewWillUnload` - Runs when the page is about to be destroyed and have its elements removed.
+* `ionViewDidUnload` - Runs after the page has been destroyed and its elements have been removed.
+
+## Conclusion
 
 ## References
 
