@@ -35,24 +35,19 @@ export class ProfileHeader {
 }
 ```
 
-Here we are defining a new Angular 2 directive. We are have to 
+Here we are defining a new Angular 2 directive. It's all pretty intuitive here, except maybe for the `selector` property in `@Component` decorator. This property is very important as it is used to identify this component's name. This basically means that when we set `selector: 'profile-header'`, that we are going to use this component in our code like this `<profile-header></profile-header>`.
 
+If the component was intended to be an attribute we would define it like `selector: [profile-header]`. And if it was to be used as a class, its definition would be `selector: .profile-header`.
 
 ##### Making the Image Rounded
 
 If you remember when we had to create an image with rounded border in Native Android, it was so complicated that we had to import a 3rd party library to our project. 
 
-With ionic, creating a rounded image is pretty straightforward - all you need to do is set `style="border-radius:50%;"`.
+With ionic, creating a rounded image is pretty straightforward - all you need to do is set `style="border-radius:50%;"` on the `img` element.
+
+## Referencing the Component
 
 
-
-
-
-
- selector: '[my-dir]' // <-- [my-dir] because it's an attribute
-})                     // Could be my-dir, [my-dir], .my-dir
-
-http://blog.appweplay.com/2016/01/creating-custom-components-in-ionic2.html
 
 header: new ViewChild('header') - undefined in constructor.
 
