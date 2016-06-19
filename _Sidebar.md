@@ -19,6 +19,9 @@
  * [Menu](/smukov/AvI/wiki/Ionic_Menu)
  * [Theming](/smukov/AvI/wiki/Ionic_Theming)
  * [Login Screen](/smukov/AvI/wiki/Ionic_Login-Screen)
+ * [Creating Reusable Layouts](/smukov/AvI/wiki/Ionic_Creating-Reusable-Layouts)
+ * [Adding New Icons](/smukov/AvI/wiki/Ionic_Adding-New-Icons)
+ * [Profile Screen](/smukov/AvI/wiki/Ionic_Profile-Screen)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
