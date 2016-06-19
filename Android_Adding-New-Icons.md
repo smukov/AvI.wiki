@@ -66,4 +66,4 @@ Google has really helped us by providing ready made set of icons that we can use
 ## References
 
 * https://design.google.com/icons/
-* 
+* https://google.github.io/material-design-icons/
