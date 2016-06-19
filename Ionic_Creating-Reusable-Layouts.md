@@ -1,0 +1,1 @@
+For round image, just `border-radius:50%;`
