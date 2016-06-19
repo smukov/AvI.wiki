@@ -6,9 +6,36 @@ Similarly as we did with [Android Native](https://github.com/smukov/AvI/wiki/And
 
 Our plan is to actually create an Angular2 directive, that we'll be able to use in our pages, and it would output for us a circular image of the user, and the user's name. 
 
-We'll start by adding the **components** directory inside the **app/pages** directory. Why inside the **app/pages**? Simply because I'm not yet sure how to add new directory outside of **pages**, that will contain JavaScript, and that will properly be compiled by gulp.
+We'll start by adding the **components** directory inside the **app/pages** directory. Why inside the **app/pages**? Simply because I'm not yet sure how to add new directory outside of **pages**, that will contain JavaScript, and that will be properly compiled by gulp.
 
+Inside the **components** directory we'll create a new file **profileHeader.js** with the following content:
 
+[Source Code](https://github.com/smukov/AvI/blob/022b85ed27885935bf12e4bdd716db77e1de6bd6/Ionic/app/pages/components/profileHeader.js)
+```javascript
+import {Component} from '@angular/core';
+import {IONIC_DIRECTIVES} from 'ionic-angular';
+
+@Component({
+  selector: 'profile-header',
+  template:
+  `
+  <div class="content-center-left">
+    <img src="build/img/hugh.png" style="border-radius: 50%; width: 60px; height: 60px;">
+    <span class="profile-header">{{fullName}}</span>
+  </div>
+  `,
+  directives: [IONIC_DIRECTIVES]
+})
+export class ProfileHeader {
+  constructor() {
+    this.fullName = 'Dr. House';
+  }
+
+  setFullName(fullName){
+    this.fullName = fullName;
+  }
+}
+```
 
 
 For round image, just `border-radius:50%;`
