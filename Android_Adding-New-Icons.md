@@ -60,8 +60,7 @@ All the icons that you can import are black, but you shouldn't be worried. All y
 
 Google has really helped us by providing ready made set of icons that we can use in our Android application. Importing and using the icons couldn't be simpler. Below are the end result of the changes I made to the app:
 
-
-
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-new-icons.png|alt=New Icons]]
 
 ## References
 
