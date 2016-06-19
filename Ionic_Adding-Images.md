@@ -9,7 +9,7 @@ First we need to add an image to the project. For this, and all future images, w
 ## Compile the Image
 
 [Source Code](https://github.com/smukov/AvI/blob/de89893064303b0c5e68599ca1b18131c5311448/Ionic/gulpfile.js)
-```gulp
+```javascript
 //code omitted for brevity
 
 gulp.task('watch', ['clean'], function(done){
