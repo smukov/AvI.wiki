@@ -146,6 +146,14 @@ Lifecycle events are fired during various stages of navigation. They can be defi
 
 ## Conclusion
 
+To me, creating a reusable component in Native Android was a little more intuitive and a simpler process. I had some pitfalls with ionic, especially with trying to understand how the `ViewChild` works, as I'm still very new to both Ionic2 and Angular2. We'll see how the two approaches will compare over time, when I start creating and using new components for some real work (e.g. - inside `ngFor`).
+
+Below you can see how the reusable component looks like inside *My Profile* page.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-profile-header.png|alt=Reusable Component]]
+
+
+
 ## References
 
 * https://angular.io/docs/ts/latest/cookbook/component-communication.html
