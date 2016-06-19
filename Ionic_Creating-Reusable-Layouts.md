@@ -13,7 +13,6 @@ Inside the **components** directory we'll create a new file **profileHeader.js**
 [Source Code](https://github.com/smukov/AvI/blob/022b85ed27885935bf12e4bdd716db77e1de6bd6/Ionic/app/pages/components/profileHeader.js)
 ```javascript
 import {Component} from '@angular/core';
-import {IONIC_DIRECTIVES} from 'ionic-angular';
 
 @Component({
   selector: 'profile-header',
@@ -23,8 +22,7 @@ import {IONIC_DIRECTIVES} from 'ionic-angular';
     <img src="build/img/hugh.png" style="border-radius: 50%; width: 60px; height: 60px;">
     <span class="profile-header">{{fullName}}</span>
   </div>
-  `,
-  directives: [IONIC_DIRECTIVES]
+  `
 })
 export class ProfileHeader {
   constructor() {
@@ -37,8 +35,14 @@ export class ProfileHeader {
 }
 ```
 
+Here we are defining a new Angular 2 directive. We are have to 
 
-For round image, just `border-radius:50%;`
+
+##### Making the Image Rounded
+
+If you remember when we had to create an image with rounded border in Native Android, it was so complicated that we had to import a 3rd party library to our project. 
+
+With ionic, creating a rounded image is pretty straightforward - all you need to do is set `style="border-radius:50%;"`.
 
 
 
