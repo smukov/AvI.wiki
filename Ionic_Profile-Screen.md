@@ -1,7 +1,8 @@
 ## References
 
 * https://angular.io/docs/js/latest/guide/forms-deprecated.html#!#sts=Two-way%20data%20binding%20with%20*ngModel
->Inside [(ngModel)]
+
+### Inside [(ngModel)]
 
 This section is an optional deep dive into [(ngModel)]. Not interested? Skip ahead!
 
