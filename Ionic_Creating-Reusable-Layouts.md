@@ -45,6 +45,14 @@ If you remember when we had to create an image with rounded border in Native And
 
 With ionic, creating a rounded image is pretty straightforward - all you need to do is set `style="border-radius:50%;"` on the `img` element.
 
+An alternative approach would be to use `<ion-avatar>` tag like below, that automatically sets the image to be round, however, it requires some additional styling to make it the size we want it to be:
+
+```html
+<ion-avatar style="min-width:6rem; min-height: 6rem;">
+   <img src="build/img/hugh.png" style="max-width:6rem; max-height: 6rem; border-radius: 4rem;">
+</ion-avatar>
+```
+
 ## Adding the Component to a Page
 
 We'll add the component to a page:
