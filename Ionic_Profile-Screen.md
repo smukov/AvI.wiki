@@ -1,3 +1,7 @@
+## References
+
+* https://docs.angularjs.org/api/ng/directive/ngModel
+
 ## Commits
 
 * https://github.com/smukov/AvI/commit/66477c0f9a3342f823f70972be56e762b1f7ca52
