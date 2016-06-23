@@ -1,3 +1,7 @@
+## Problems
+
+* Textarea won't resize dynamically.
+
 ## References
 
 * https://angular.io/docs/js/latest/guide/forms-deprecated.html#!#sts=Two-way%20data%20binding%20with%20*ngModel
