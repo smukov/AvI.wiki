@@ -1,6 +1,8 @@
 ## Problems
 
 * Textarea won't resize dynamically.
+* Spacing between inputs (might be fixable via styling, so maybe don't mention, or try to fix)
+* Weird text rendering on Emulator
 
 ## References
 
