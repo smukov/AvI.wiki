@@ -1,6 +1,6 @@
 ## References
 
-* https://docs.angularjs.org/api/ng/directive/ngModel
+* https://angular.io/docs/js/latest/guide/forms-deprecated.html#!#sts=Two-way%20data%20binding%20with%20*ngModel
 
 ## Commits
 
