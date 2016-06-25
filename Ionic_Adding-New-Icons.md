@@ -28,7 +28,22 @@ The full list of available icons can be found at this [link](http://ionicframewo
 
 Now that we know where to find the icons, and how to use them, let's update our menu a little bit.
 
-Firstly, let's break down the menu options into two sections: `primaryPages` and `settingsPages`.
+Firstly, let's break down the menu options into two sections: `primaryPages` and `settingsPages`. We'll do this in our **app.js** file.
+
+[Source Code](https://github.com/smukov/AvI/blob/7adea586535efe9c84f6655b33ecbf54a662449e/Ionic/app/app.js)
+```javascript
+this.primaryPages = [
+  { title: 'My Profile', component: ProfilePage, icon: 'person' },
+  { title: 'Contact', component: ContactPage, icon: 'people' }
+];
+
+this.settingsPages = [
+  { title: 'Settings', component: Page1, icon: 'settings' },
+  { title: 'Send Feedback', component: Page3, icon: 'send'}
+];
+```
+
+We'll also add another property to our menu option objects called `icon`, in which we'll define the icons that our menu options are going to have.
 
 ## References
 
