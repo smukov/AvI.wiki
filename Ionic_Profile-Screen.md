@@ -103,12 +103,12 @@ We are using an `ion-item` to group together the `ion-label` and `ion-textarea`,
 
 ##### Binding our View to Controller
 
-You probably noticed the `[(ngModel)]` attribute on all of our input components. Those attributes are binding to corresponding properties that we defined earlier inside the constructor of our controller. 
+You probably noticed the `[(ngModel)]` attribute on all of our input components. Those attributes are binding to corresponding properties that we defined earlier inside the constructor of our controller. The usage of both the parentheses and brackets **[()]** tells Angular2 that we want to have a **two-way** binding on this component.
 
-There are three types of binding:
-* [] - one-way - from the model to the view (aka Property Binding)
-* () - one-way - from the view to the model (aka Event Bindnig)
-* [()] - two-way - data flows in both directions
+In total, there are three types of binding:
+* **[ ]** - **one-way** from the model to the view (aka Property Binding)
+* **( )** - **one-way** from the view to the model (aka Event Bindnig)
+* **[()]** - **two-way** where data flows in both directions
 
 ## Problems
 
