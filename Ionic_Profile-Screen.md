@@ -92,6 +92,11 @@ Similarily, `<ion-textarea>` should be used in place of `<textarea>`
 
 Labels are placed inside of an `ion-item` element and can be used to describe an `ion-input`, `ion-toggle`, `ion-checkbox`, and more.
 
+Label accepts different attributes that makes them behave differently. Here we are using the `stacked` attribute. Here's the full list:
+* **fixed** - A persistent label that sits next the input.
+* **floating** - A label that will float about the input if the input is empty or loses focus.
+* **stacked** - A stacked label will always appear on top of the input.
+
 ##### ion-item
 
 We are using an `ion-item` to group together the `ion-label` and `ion-textarea`, so that our label correctly reacts to user inputs on its corresponding input component.
