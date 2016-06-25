@@ -88,6 +88,8 @@ Now we are going to design our *View*. We'll add the code below to the **profile
 
 Similarily, `<ion-textarea>` should be used in place of `<textarea>`
 
+`placeholder` attribute serves the same purpose as `android:hint`on the `EditText` view in Android.  This is used to specify a text value that will be displayed in an empty `input` component, and will disappear after you start typing. This is a pretty useful feature that can help users understand what is expected of them, and what's the purpose of a specific `input`.
+
 ##### ion-label
 
 Labels are placed inside of an `ion-item` element and can be used to describe an `ion-input`, `ion-toggle`, `ion-checkbox`, and more.
@@ -108,7 +110,7 @@ You probably noticed the `[(ngModel)]` attribute on all of our input components.
 In total, there are three types of binding:
 * **[ ]** - **one-way** from the model to the view (aka Property Binding)
 * **( )** - **one-way** from the view to the model (aka Event Bindnig)
-* **[()]** - **two-way** where data flows in both directions
+* **[( )]** - **two-way** where data flows in both directions
 
 ## Problems
 
