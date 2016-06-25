@@ -101,6 +101,15 @@ Label accepts different attributes that makes them behave differently. Here we a
 
 We are using an `ion-item` to group together the `ion-label` and `ion-textarea`, so that our label correctly reacts to user inputs on its corresponding input component.
 
+##### Binding our View to Controller
+
+You probably noticed the `[(ngModel)]` attribute on all of our input components. Those attributes are binding to corresponding properties that we defined earlier inside the constructor of our controller. 
+
+There are three types of binding:
+* one-way - from the model to the view
+* one way - from the view to the model, and
+* two-way - data flows in both directions
+
 ## Problems
 
 * Textarea won't resize dynamically.
@@ -117,7 +126,6 @@ We are using an `ion-item` to group together the `ion-label` and `ion-textarea`,
 
 ### Inside [(ngModel)]
 
-This section is an optional deep dive into [(ngModel)]. Not interested? Skip ahead!
 
 The punctuation in the binding syntax, [()], is a good clue to what's going on.
 
