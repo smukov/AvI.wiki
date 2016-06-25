@@ -28,3 +28,4 @@ No wonder Angular chose to combine the punctuation as [()] to signify a two-way 
 * https://github.com/smukov/AvI/commit/39423d6c1dda1a1b5014c1cdb10dc72ebec7d56d
 * https://github.com/smukov/AvI/commit/fd4220e1d42dc6aa431f3aefe1f4a446dc484573
 * https://github.com/smukov/AvI/commit/c7a5ef6da62b4008e7dee7bd6b7a4d8ab63b144b
+* https://github.com/smukov/AvI/commit/5e68521f8a3d7ceda6bcb7904e58643bdf27795d
