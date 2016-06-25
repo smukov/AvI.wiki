@@ -45,6 +45,57 @@ this.settingsPages = [
 
 We'll also add another property to our menu option objects called `icon`, in which we'll define the icons that our menu options are going to have.
 
+Next, we'll update the **app.html** page, which is our template that contains the code for menu rendering.
+
+[Source Code](https://github.com/smukov/AvI/blob/48c9aaa19f60bc16285b9d0572dedd2a42e94d21/Ionic/app/app.html)
+```html
+<ion-list no-lines>
+ <button ion-item *ngFor="let p of primaryPages" (click)="openPage(p)">
+   <ion-icon name="{{p.icon}}"></ion-icon>
+   {{p.title}}
+ </button>
+ <ion-item-divider style="min-height: 0px; padding:0px;"></ion-item-divider>
+ <button ion-item *ngFor="let p of settingsPages" (click)="openPage(p)">
+   <ion-icon name="{{p.icon}}"></ion-icon>
+   {{p.title}}
+ </button>
+</ion-list>
+```
+
+We added the `no-lines` attribute to the `ion-list`, because we don't want to show the separator lines between menu options. However, we do want to add a line that separates our `primaryPages` and our `settingsPages`. We do this with the `ion-item-divider` component. We also adjusted the styling of this divider component to end up with a horizontal line only.
+
+Finally, inside our `button` component we are adding the `ion-icon` component, that uses the `icon` property to assign its `name` property, that specifies which icon to render for each menu option.
+
+##### ion-item
+
+An `item` can contain text, images, and anything else. Generally it is placed in a list with other items. It can easily be swiped, deleted, reordered, edited, and more. An item is only required to be in a List if manipulating the item via gestures is required.
+
+Setting the `ion-item` as an attribute to the `button` gives us the clickable item.
+
+There is a lot of different usage variations for `ion-item`. The full documentation can be found [here](http://ionicframework.com/docs/v2/api/components/item/Item/).
+
+Finally, we need to update our application css to style our menu items a little bit. We are using the below code to give some separation between an icon and the label inside our menu items. We are also setting the icon color.
+
+[Source Code](https://github.com/smukov/AvI/blob/48c9aaa19f60bc16285b9d0572dedd2a42e94d21/Ionic/app/theme/app.core.scss)
+```scss
+ion-menu{
+  ion-content{
+    ion-list{
+      ion-icon{
+        margin-right: 20px;
+        color: #595959;
+      }
+    }
+  }
+}
+```
+
+## Conclusion
+
+That's it. Finding and using icons inside ionic2 is very easy. Ionic Platform gives us a really large amount of ready made icons to use, and this list will probably grow further during the life and evolution of this platform.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-menu-icons.png|alt=New Icons]]
+
 ## References
 
 * http://ionicframework.com/docs/v2/api/components/item/Item/
