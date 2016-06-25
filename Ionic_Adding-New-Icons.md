@@ -77,7 +77,7 @@ There is a lot of different usage variations for `ion-item`. The full documentat
 Finally, we need to update our application css to style our menu items a little bit. We are using the below code to give some separation between an icon and the label inside our menu items. We are also setting the icon color.
 
 [Source Code](https://github.com/smukov/AvI/blob/48c9aaa19f60bc16285b9d0572dedd2a42e94d21/Ionic/app/theme/app.core.scss)
-```css
+```sass
 ion-menu{
   ion-content{
     ion-list{
