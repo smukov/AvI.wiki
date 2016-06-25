@@ -12,6 +12,7 @@
  * [Creating Reusable Layouts](/smukov/AvI/wiki/Android_Creating-Reusable-Layouts)
  * [Adding New Icons](/smukov/AvI/wiki/Android_Adding-New-Icons)
  * [Profile Screen](/smukov/AvI/wiki/Android_Profile-Screen)
+ * [Chat Screen](/smukov/AvI/wiki/Android-Chat-Screen)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -24,6 +25,7 @@
  * [Adding New Icons](/smukov/AvI/wiki/Ionic_Adding-New-Icons)
  * [Profile Screen](/smukov/AvI/wiki/Ionic_Profile-Screen)
  * [Contact Screen](/smukov/AvI/wiki/Ionic_Contact-Screen)
+ * [Chat Screen](/smukov/AvI/wiki/Ionic-Chat-Screen)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
