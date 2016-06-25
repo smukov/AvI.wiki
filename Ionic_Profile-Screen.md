@@ -54,12 +54,16 @@ Now we are going to design our *View*. We'll add the code below to the **profile
 <ion-content padding class="profilePage">
   <profile-header #header></profile-header>
 
-  <ion-input type="text" style="margin-top:10px"
-    placeholder="Head of Diagnostic @ PPT Hospital"
-    [(ngModel)]="employment"></ion-input>
-  <ion-input type="text"
-    placeholder="Attended Hopkins University 1979-1984"
-    [(ngModel)]="education"></ion-input>
+  <ion-item>
+    <ion-input type="text" style="margin-top:10px"
+      placeholder="Head of Diagnostic @ PPT Hospital"
+      [(ngModel)]="employment"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input type="text"
+      placeholder="Attended Hopkins University 1979-1984"
+      [(ngModel)]="education"></ion-input>
+  </ion-item>
 
   <ion-item>
     <ion-label stacked>Interests</ion-label>
@@ -112,11 +116,43 @@ In total, there are three types of binding:
 * **( )** - **one-way** from the view to the model (aka Event Bindnig)
 * **[( )]** - **two-way** where data flows in both directions
 
-## Problems
+## Styling 
 
-* Textarea won't resize dynamically.
-* Spacing between inputs (might be fixable via styling, so maybe don't mention, or try to fix)
-* Weird text rendering on Emulator
+I also applied some styling to the inputs and labels. 
+
+##### profilePage.scss
+[Source Code](https://github.com/smukov/AvI/blob/fd4220e1d42dc6aa431f3aefe1f4a446dc484573/Ionic/app/pages/profilePage/profilePage.scss)
+```scss
+.profilePage {
+  ion-label{
+    font-weight: bold;
+    font-size: medium;
+  }
+  ion-input {
+    input {
+      margin-left: 0px;
+    }
+  }
+}
+```
+
+##### app.core.scss
+[Source Code](https://github.com/smukov/AvI/blob/5014dbd8d8af34312cf59e2334cd31e8f9a42fd0/Ionic/app/theme/app.core.scss)
+```scss
+ion-item{
+  .text-input {
+    font-size: large;
+  }
+}
+```
+
+## Conclusion
+
+Creating the My Profile page wasn't too hard. It was pretty much as straightforward as with Android Native approach, however, I did noticed some limitations. One of them is that the `ion-textarea` isn't dynamically adjusting the height as new lines are added to it, which is not the case in Android Native approach. I've read about some third party components that can enable such a feature in Ionic 1, but I haven't yet found anything for Ionic 2.
+
+Below you can see a screenshot of the implemented My Profile page (left), and the Contact page (right) that we'll implement next.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ion-profile-contact-page-layout.png|alt=Profile and Contact Layout]]
 
 ## References
 
@@ -125,16 +161,6 @@ In total, there are three types of binding:
 * http://ionicframework.com/docs/v2/api/components/input/Input/
 * http://ionicframework.com/docs/v2/api/components/input/TextArea/
 * http://ionicframework.com/docs/v2/api/components/item/Item/
-
-### Inside [(ngModel)]
-
-
-
-In a Property Binding, a value flows from the model to a target property on screen. We identify that target property by surrounding its name in brackets, []. This is a one-way data binding from the model to the view.
-
-In an Event Binding, we flow the value from the target property on screen to the model. We identify that target property by surrounding its name in parentheses, (). This is a one-way data binding in the opposite direction from the view to the model.
-
-No wonder Angular chose to combine the punctuation as [()] to signify a two-way data binding and a flow of data in both directions.
 
 ## Commits
 
