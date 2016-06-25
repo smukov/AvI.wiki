@@ -23,6 +23,7 @@
  * [Creating Reusable Layouts](/smukov/AvI/wiki/Ionic_Creating-Reusable-Layouts)
  * [Adding New Icons](/smukov/AvI/wiki/Ionic_Adding-New-Icons)
  * [Profile Screen](/smukov/AvI/wiki/Ionic_Profile-Screen)
+ * [Contact Screen](/smukov/AvI/wiki/Ionic_Contact-Screen)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
