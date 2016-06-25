@@ -1,6 +1,6 @@
 ## Adding My Profile Screen
 
-Now that we have the *Profile Header* reusable component ready, it's time to start working on the implementation of *My Profile* screen.
+Now that we have the Profile Header reusable component ready, it's time to start working on the implementation of My Profile screen.
 
 ## My Profile Screen Layout
 
@@ -146,6 +146,20 @@ ion-item{
 }
 ```
 
+##### app.variables.scss
+[Source Code](https://github.com/smukov/AvI/blob/39423d6c1dda1a1b5014c1cdb10dc72ebec7d56d/Ionic/app/theme/app.variables.scss)
+```scss
+$label-ios-text-color-focused: map-get($colors, secondary);
+$label-md-text-color-focused: map-get($colors, secondary);
+$label-wp-text-color-focused: map-get($colors, secondary);
+
+$text-input-ios-highlight-color: map-get($colors, secondary);
+$text-input-md-highlight-color: map-get($colors, secondary);
+$text-input-wp-highlight-color: map-get($colors, secondary);
+```
+
+Ionic2 by default highlights the label and input's border in `primary` color. I wanted to change this behavior and use the `secondary` color instead, and the above is how I achieved this. The `map-get($colors, secondary)` is a *sass* way of accessing the map `$colors` and getting the value for the key `secondary`, which basically returns our `secondary` color in this case.
+
 ## Conclusion
 
 Creating the My Profile page wasn't too hard. It was pretty much as straightforward as with Android Native approach, however, I did noticed some limitations. One of them is that the `ion-textarea` isn't dynamically adjusting the height as new lines are added to it, which is not the case in Android Native approach. I've read about some third party components that can enable such a feature in Ionic 1, but I haven't yet found anything for Ionic 2.
@@ -161,6 +175,7 @@ Below you can see a screenshot of the implemented My Profile page (left), and th
 * http://ionicframework.com/docs/v2/api/components/input/Input/
 * http://ionicframework.com/docs/v2/api/components/input/TextArea/
 * http://ionicframework.com/docs/v2/api/components/item/Item/
+* http://sass-lang.com/documentation/Sass/Script/Functions.html#map_get-instance_method
 
 ## Commits
 
