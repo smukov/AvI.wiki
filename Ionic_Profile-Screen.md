@@ -116,7 +116,7 @@ In total, there are three types of binding:
 * **( )** - **one-way** from the view to the model (aka Event Bindnig)
 * **[( )]** - **two-way** where data flows in both directions
 
-## Styling 
+#### Styling 
 
 I also applied some styling to the inputs and labels. 
 
