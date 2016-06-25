@@ -44,6 +44,8 @@ The view is pretty straightforward as well. The main difference between this vie
 </ion-content>
 ```
 
+I'm also using the `no-line` attribute on my `ion-list` component, so that no lines are drawn between the list elements.
+
 #### Styling
 
 ##### contactPage.scss
@@ -85,6 +87,7 @@ As you've seen, creating the Contact page was pretty straightforward. Below you 
 
 ## References
 
+* http://ionicframework.com/docs/v2/components/#list-lines
 
 ## Commits
 
