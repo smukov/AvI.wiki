@@ -106,9 +106,9 @@ We are using an `ion-item` to group together the `ion-label` and `ion-textarea`,
 You probably noticed the `[(ngModel)]` attribute on all of our input components. Those attributes are binding to corresponding properties that we defined earlier inside the constructor of our controller. 
 
 There are three types of binding:
-* one-way - from the model to the view
-* one way - from the view to the model, and
-* two-way - data flows in both directions
+* [] - one-way - from the model to the view (aka Property Binding)
+* () - one-way - from the view to the model (aka Event Bindnig)
+* [()] - two-way - data flows in both directions
 
 ## Problems
 
@@ -127,7 +127,6 @@ There are three types of binding:
 ### Inside [(ngModel)]
 
 
-The punctuation in the binding syntax, [()], is a good clue to what's going on.
 
 In a Property Binding, a value flows from the model to a target property on screen. We identify that target property by surrounding its name in brackets, []. This is a one-way data binding from the model to the view.
 
