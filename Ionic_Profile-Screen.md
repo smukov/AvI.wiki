@@ -1,3 +1,90 @@
+## Adding My Profile Screen
+
+Now that we have the *Profile Header* reusable component ready, it's time to start working on the implementation of *My Profile* screen.
+
+## My Profile Screen Layout
+
+On My Profile Screen I want to add a picture of the user, his name, occupation, education, interests, what the user is knowledgeable in, and what are his current goals. I want to show the same information both in My Profile Screen and in Contact Screen, with only difference that the Contact Screen is not editable, since it's showing information of other users.
+
+## Implementation
+
+As always, I'm going to start by adding a new folder called **profilePage** and creating the 3 usual files inside it. This initial process has already been covered on [Login Screen page](https://github.com/smukov/AvI/wiki/Ionic_Login-Screen).
+
+#### Controller
+
+We are going to start with the page logic, which will be rather simple (or non-existing) at this point. For now, we'll just obtain a reference to the *Profile Header* component using `ViewChild`, and will add the 5 properties to which our UI components will bind to.
+
+[Source Code](https://github.com/smukov/AvI/blob/5e68521f8a3d7ceda6bcb7904e58643bdf27795d/Ionic/app/pages/profilePage/profilePage.js)
+```javascript
+import {Component} from '@angular/core';
+import {ProfileHeader} from '../components/profileHeader';
+import {ViewChild} from '@angular/core';
+
+
+@Component({
+  templateUrl: 'build/pages/profilePage/profilePage.html',
+  directives: [ProfileHeader],
+  queries: {
+    header: new ViewChild('header')
+  }
+})
+export class ProfilePage {
+  constructor() {
+    this.employment = '';
+    this.education = '';
+    this.interests = '';
+    this.knowledgeable = '';
+    this.currentGoals = '';
+  }
+
+  ionViewWillEnter(){
+    this.header.setFullName("Dr. Gregory House");
+  }
+}
+```
+
+#### View
+
+Now we are going to design our *View*. We'll add the code below to the **profilePage.html** file.
+
+[Source Code](https://github.com/smukov/AvI/blob/5e68521f8a3d7ceda6bcb7904e58643bdf27795d/Ionic/app/pages/profilePage/profilePage.html)
+```html
+<ion-content padding class="profilePage">
+  <profile-header #header></profile-header>
+
+  <ion-list no-lines style="margin-top:10px">
+    <ion-item>
+      <ion-input type="text"
+        placeholder="Head of Diagnostic @ PPT Hospital"
+        [(ngModel)]="employment"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input type="text"
+        placeholder="Attended Hopkins University 1979-1984"
+        [(ngModel)]="education"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label stacked>Interests</ion-label>
+      <ion-textarea rows="3"
+        placeholder="Chemistry,  Piano , Guitar, Android, Economy, Football..."
+        [(ngModel)]="interests"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-label stacked>Knowledgeable In</ion-label>
+      <ion-textarea rows="3"
+        placeholder="Classical Music,  Fitness, Movie Trivia, HTML5, Android, JavaScript..."
+        [(ngModel)]="knowledgeable"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-label stacked>Goals</ion-label>
+      <ion-textarea rows="3"
+        placeholder="Learn Ionic2, Find a team for basketball..."
+        [(ngModel)]="currentGoals"></ion-textarea>
+    </ion-item>
+  </ion-list>
+</ion-content>
+```
+
 ## Problems
 
 * Textarea won't resize dynamically.
