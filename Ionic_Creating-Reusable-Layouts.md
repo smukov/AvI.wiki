@@ -39,6 +39,8 @@ Here we are defining a new Angular 2 directive. It's all pretty intuitive here, 
 
 If the component was intended to be an attribute we would define it like `selector: [profile-header]`. And if it was to be used as a class, its definition would be `selector: .profile-header`.
 
+The `{{fullName}}` tells Angular where to render the `this.fullName` property that we defined in component's constructor.
+
 ##### Making the Image Rounded
 
 If you remember when we had to create an image with rounded border in Native Android, it was so complicated that we had to import a 3rd party library to our project. 
