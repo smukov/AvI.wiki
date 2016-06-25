@@ -1,6 +1,6 @@
 # Android vs Ionic2
 
-## Disclaimer
+### Disclaimer
 
 This is a work in progress and is not intended to be a blog (at least not yet). I'm a beginner in mobile development on both Android Native and Ionic frameworks, so my solutions are probably going to be far from perfect. 
 
