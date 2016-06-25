@@ -152,7 +152,7 @@ Creating the My Profile page wasn't too hard. It was pretty much as straightforw
 
 Below you can see a screenshot of the implemented My Profile page (left), and the Contact page (right) that we'll implement next.
 
-[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ion-profile-contact-page-layout.png|alt=Profile and Contact Layout]]
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-profile-contact-page-layout.png|alt=Profile and Contact Layout]]
 
 ## References
 
