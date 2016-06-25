@@ -87,7 +87,7 @@ As you've seen, creating the Contact page was pretty straightforward. Below you 
 
 ## References
 
-* http://ionicframework.com/docs/v2/components/#list-lines
+* http://ionicframework.com/docs/v2/components/#list-no-lines
 
 ## Commits
 
