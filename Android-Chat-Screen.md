@@ -1,10 +1,20 @@
 # Chat Activity
 
+Now that we have the Contact screen ready, it's only natural to continue with a Chat screen that we'll use to communicate with our contacts.
+
 ## Implementing the chat
+
+We'll 
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-chat-activity-1.png|alt=Create Chat Activity]]
 
 ## Customizing it
 
 ## Enabling the Action Bar
+
+## Conclusion
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-chat-activity-2.png|alt=Chat Activity]]
 
 ## References
 
