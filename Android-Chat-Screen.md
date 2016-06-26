@@ -77,7 +77,7 @@ As this application continues to grow I'll certainly make a lot of changes to th
 
 The key thing inside this new layout file is the grouping of `EditText` and `ImageButton` inside a single `LinearLayout` parent, which allowed me to grow the height of my button as new lines of text are added to `EditText`. I also used the `android:layout_weight` attribute to set the `EditText` to 80%, and the `ImageButton` to 20% of the full layout width.
 
-Finally, I made some minimal changes to the [`ChatAdapter`](https://github.com/smukov/AvI/blob/76da9279b1bb45729b7fe47f33581644d4281934/Android/app/src/main/java/com/thesis/smukov/anative/Chat/ChatAdapter.java) as I wanted my chat bubbles to be on the right, and my correspondents on the left side. All the changes made were inside the `setAlignment` method, where I swapped the two drawables for chat bubbles, and switched the `Gravity` and RelativeLayout alignment.
+Finally, I made some minimal changes to the [`ChatAdapter`](https://github.com/smukov/AvI/blob/76da9279b1bb45729b7fe47f33581644d4281934/Android/app/src/main/java/com/thesis/smukov/anative/Chat/ChatAdapter.java) as I wanted my chat bubbles to be on the right, and my correspondent's on the left side. All the changes made were inside the `setAlignment` method, where I swapped the two drawables for chat bubbles, and switched the `Gravity` and RelativeLayout alignment.
 
 #### Nine-patch
 
@@ -97,6 +97,8 @@ fab.setOnClickListener(new View.OnClickListener() {
 ## Enabling the Action Bar
 
 ## Conclusion
+
+It took me less than 2 hours to implement all of this. I was very lucky that I found [this](http://www.codeproject.com/Tips/897826/Designing-Android-Chat-Bubble-Chat-UI) great CodeProject post which got me started fast. However, that's the benefit of working on a pretty mature platform that is Android. There are lots of resources online, and you don't have to reinvent the wheel every time. We'll see how the Ionic2 Chat implementation will compare.
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-chat-activity-2.png|alt=Chat Activity]]
 
