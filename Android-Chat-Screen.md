@@ -85,7 +85,7 @@ Finally, I made some minimal changes to the [`ChatAdapter`](https://github.com/s
 
 Now let's implement a way for our users to navigate to this Chat activity. 
 
-We implemented a [`BaseNavigationFragment`](https://github.com/smukov/AvI/blob/a17ef95c9acc34d91f965df5ab21412e5a391ef2/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/BaseNavigationFragment.java) class that is a base class for all of our fragments that should appear inside the main `NavigationActivity`. This `BaseNavigationFragment` has an abstract method called `prepareFloatingActionButton` that all extending classes must implement. Inside this method we are changing the icon and the function of `FloatingActionButton` inside the `NavigationActivity`, so that it matches the context of the displayed fragment. We are using this method to handle the navigation from Contact to Chat screen. Below you can see the implementation of this method for `ContactFragment` class:
+We implemented a [`BaseNavigationFragment`](https://github.com/smukov/AvI/blob/a17ef95c9acc34d91f965df5ab21412e5a391ef2/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/BaseNavigationFragment.java) class that is a base class for all of our fragments that should appear inside the main `NavigationActivity`. This `BaseNavigationFragment` has an abstract method called `prepareFloatingActionButton()` that all extending classes must implement. Inside this method we are changing the icon and the function of the `FloatingActionButton` inside the `NavigationActivity`, so that it matches the context of the displayed fragment. We are using this method to handle the navigation from Contact to Chat screen. Below you can see the implementation of this method for `ContactFragment` class:
 
 [Source Code](https://github.com/smukov/AvI/blob/963428361aef82262728f116f294733a4761e38a/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactFragment.java)
 ```java
@@ -108,6 +108,23 @@ protected void prepareFloatingActionButton(){
 ```
 
 ## Enabling the Action Bar
+
+To complete the Chat screen we will enable the Action Bar that was hidden by default by Android Studio when it generated the initial Activity classes. We will also set the title of the activity dynamically to the name of the contact that we are chatting with.
+
+If we delete the following `android:theme="@style/AppTheme.NoActionBar"` line from our `ChatActivity` in [**AndroidManifest.xml**](https://github.com/smukov/AvI/blob/511024cd3b1a60bf04fb3361dbb0a3a59c9bb88c/Android/app/src/main/AndroidManifest.xml) the Action Bar will appear.
+
+Now we just need to set the appropriate title for the `ChatActivity`. For this we'll use the `setTitle(..)` method that we'll add to `onCreate(..)` inside the `ChatActivity` class.
+
+[Source Code](https://github.com/smukov/AvI/blob/511024cd3b1a60bf04fb3361dbb0a3a59c9bb88c/Android/app/src/main/java/com/thesis/smukov/anative/ChatActivity.java)
+```java
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_chat);
+    setTitle("Dr. Gregory House");//hard-coded for now
+    initControls();
+}
+```
 
 ## Conclusion
 
