@@ -1,6 +1,10 @@
 # Chat Activity
 
-## 
+## Implementing the chat
+
+## Customizing it
+
+## Enabling the Action Bar
 
 ## References
 
