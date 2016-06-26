@@ -83,15 +83,28 @@ Finally, I made some minimal changes to the [`ChatAdapter`](https://github.com/s
 
 ## Navigating to Chat
 
+Now let's implement a way for our users to navigate to this Chat activity. 
+
+We implemented a [`BaseNavigationFragment`](https://github.com/smukov/AvI/blob/a17ef95c9acc34d91f965df5ab21412e5a391ef2/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/BaseNavigationFragment.java) class that is a base class for all of our fragments that should appear inside the main `NavigationActivity`. This `BaseNavigationFragment` has an abstract method called `prepareFloatingActionButton` that all extending classes must implement. Inside this method we are changing the icon and the function of `FloatingActionButton` inside the `NavigationActivity`, so that it matches the context of the displayed fragment. We are using this method to handle the navigation from Contact to Chat screen. Below you can see the implementation of this method for `ContactFragment` class:
+
 [Source Code](https://github.com/smukov/AvI/blob/963428361aef82262728f116f294733a4761e38a/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactFragment.java)
 ```java
-fab.setOnClickListener(new View.OnClickListener() {
-  @Override
-   public void onClick(View view) {
-      Intent intent = new Intent(getActivity(), ChatActivity.class);
-      startActivity(intent);
-   }
-});
+@Override
+protected void prepareFloatingActionButton(){
+    if(fab == null){
+        fab = (FloatingActionButton) getActivity().findViewById(R.id.fab);
+    }
+
+    fab.show();
+    fab.setImageDrawable(ContextCompat.getDrawable(getActivity(), R.drawable.ic_forum_black_24dp));
+    fab.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View view) {
+            Intent intent = new Intent(getActivity(), ChatActivity.class);
+            startActivity(intent);
+        }
+    });
+}
 ```
 
 ## Enabling the Action Bar
@@ -109,7 +122,12 @@ It took me less than 2 hours to implement all of this. I was very lucky that I f
 
 ## Commits
 
+Direct:
 * https://github.com/smukov/AvI/commit/963428361aef82262728f116f294733a4761e38a
 * https://github.com/smukov/AvI/commit/76da9279b1bb45729b7fe47f33581644d4281934
 * https://github.com/smukov/AvI/commit/511024cd3b1a60bf04fb3361dbb0a3a59c9bb88c
 * https://github.com/smukov/AvI/commit/aaaf3167f7d1b58c532a5dbec629eeeae0c60689
+
+Related:
+* https://github.com/smukov/AvI/commit/51d5e9879629093251515ebb11f150cff1445e72
+* https://github.com/smukov/AvI/commit/a17ef95c9acc34d91f965df5ab21412e5a391ef2
