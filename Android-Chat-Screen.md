@@ -4,9 +4,11 @@ Now that we have the Contact screen ready, it's only natural to continue with a 
 
 ## Implementing the chat
 
-We'll 
+We'll start by creating a basica activity using the Android Studio's wizard. If we go to ** File > New > Activity > Basic Activity** we'll be presented with a screen similar to the one below.
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-chat-activity-1.png|alt=Create Chat Activity]]
+
+After we specify the name of the new activity, we can also specify something called a *Hierarchical Parent*. This will tell Android Studio to automatically provide the default implementation for the "Up" button for this activity. We are setting this value to our `NavigationActivity`, which means that when a users presses the "Up" or "Back" button, he'll be taken to `NavigationActivity` screen.
 
 ## Customizing it
 
