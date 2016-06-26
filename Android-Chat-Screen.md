@@ -22,7 +22,60 @@ All that this feature really does is adding the below meta-data to the new activ
 
 As I usually do with everything I need to implement for the first time, I searched the web a little bit for existing ideas and solutions on how to create the Chat Activity in Android. After going through a few resources, I got really lucky by finding the [following post](http://www.codeproject.com/Tips/897826/Designing-Android-Chat-Bubble-Chat-UI) created by JoCodes on CodeProject. His sample code gave me a great start for this activity, and he has provided everything you might need, even the **Nine-patch** resources for the chat bubbles.
 
-As this application continues to grow I'll certainly make a lot of changes to the code provided in the CodeProject's post that I mentioned, but for now, I'll use a lot of the code as is. Firstly, I added the two nine-patch images (`in_message_bg` and `out_message_bg`) to my **drawable** folder. I added the `[ChatMessage.java](https://github.com/smukov/AvI/blob/963428361aef82262728f116f294733a4761e38a/Android/app/src/main/java/com/thesis/smukov/anative/Chat/ChatMessage.java)`, and `[list_item_chat_message.xml](https://github.com/smukov/AvI/blob/963428361aef82262728f116f294733a4761e38a/Android/app/src/main/res/layout/list_item_chat_message.xml)` code without making any changes to them.
+As this application continues to grow I'll certainly make a lot of changes to the code provided in the CodeProject's post that I mentioned, but for now, I'll use a lot of the code as is. Firstly, I added the two nine-patch images (`in_message_bg` and `out_message_bg`) to my **drawable** folder. Then I added the [`ChatMessage.java`](https://github.com/smukov/AvI/blob/963428361aef82262728f116f294733a4761e38a/Android/app/src/main/java/com/thesis/smukov/anative/Chat/ChatMessage.java), and [`list_item_chat_message.xml`](https://github.com/smukov/AvI/blob/963428361aef82262728f116f294733a4761e38a/Android/app/src/main/res/layout/list_item_chat_message.xml) code without making any changes to them. To the [`ChatActivity`](https://github.com/smukov/AvI/blob/76da9279b1bb45729b7fe47f33581644d4281934/Android/app/src/main/java/com/thesis/smukov/anative/ChatActivity.java) I made minimal changes, only changing the extended class from the deprecated `ActionBarActivity` to the `AppCompatActivity`, and changing the type of `sendBtn` from `Button` to `ImageButton`, as I also changed the chat layout quite a bit. Below you can see the new version of the **activity_chat.xml** file:
+
+[Source Code]()
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:id="@+id/chatControls"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+
+        <EditText
+            android:id="@+id/messageEdit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:inputType="textMultiLine"
+            android:hint="@string/typeMessage"
+            android:layout_weight="0.8"/>
+
+        <ImageButton
+            android:id="@+id/chatSendButton"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_menu_send"
+            android:background="@android:color/transparent"
+            android:layout_weight="0.2"/>
+
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/messagesContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="false"
+        android:layout_alignParentTop="false"
+        android:layout_marginBottom="20dp"
+        android:layout_above="@+id/chatControls"
+        android:layout_marginTop="10dp"
+        android:listSelector="@android:color/transparent"
+        android:transcriptMode="alwaysScroll"
+        android:divider="@null" />
+
+</RelativeLayout>
+```
+
+
 
 #### Nine-patch
 
