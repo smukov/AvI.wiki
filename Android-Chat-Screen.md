@@ -75,11 +75,22 @@ As this application continues to grow I'll certainly make a lot of changes to th
 </RelativeLayout>
 ```
 
-
+Finally, I made some minimal changes to the [`ChatAdapter`](https://github.com/smukov/AvI/blob/76da9279b1bb45729b7fe47f33581644d4281934/Android/app/src/main/java/com/thesis/smukov/anative/Chat/ChatAdapter.java) as I wanted my chat bubbles to be on the right, and my correspondents on the left side.
 
 #### Nine-patch
 
-## Customizing it
+## Navigating to Chat
+
+[Source Code](https://github.com/smukov/AvI/blob/963428361aef82262728f116f294733a4761e38a/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactFragment.java)
+```java
+fab.setOnClickListener(new View.OnClickListener() {
+  @Override
+   public void onClick(View view) {
+      Intent intent = new Intent(getActivity(), ChatActivity.class);
+      startActivity(intent);
+   }
+});
+```
 
 ## Enabling the Action Bar
 
