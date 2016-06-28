@@ -2,7 +2,7 @@ Mention how you sent parameters from ContactPage.js
 
 http://ionicframework.com/docs/v2/api/components/nav/Nav/ -> Back Navigation -> Mention how it was automatically added
 
-Angular @Inputs, what they are, how you used them to send a paramater to directive
+Angular @Inputs, what they are, how you used them to send a paramater to directive. How i can define inside and outside values "msg: message"
 
 ## References
 
