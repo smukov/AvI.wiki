@@ -11,5 +11,6 @@ Angular @Inputs, what they are, how you used them to send a paramater to directi
 * https://codepen.io/rossmartin/pen/XJmpQr <- i shamelessly ripped the css (don't go into details as it is css)
 * https://forum.ionicframework.com/t/ionic-elastichat-chat-demo-w-auto-resizing-textarea/13562
 * http://stackoverflow.com/questions/34832799/angular2-how-to-define-input-property-in-plain-js
+* http://ionicframework.com/docs/v2/api/components/toolbar/Toolbar/
 
 ## Commits
