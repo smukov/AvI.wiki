@@ -4,6 +4,10 @@ http://ionicframework.com/docs/v2/api/components/nav/Nav/ -> Back Navigation -> 
 
 Angular @Inputs, what they are, how you used them to send a paramater to directive. How i can define inside and outside values "msg: message"
 
+## Adding the Input area
+
+* http://ionicframework.com/docs/v2/api/components/toolbar/Toolbar/
+
 ## References
 
 * http://ionicframework.com/docs/v2/api/components/nav/Nav/
