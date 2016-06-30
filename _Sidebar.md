@@ -26,6 +26,7 @@
  * [Profile Screen](/smukov/AvI/wiki/Ionic_Profile-Screen)
  * [Contact Screen](/smukov/AvI/wiki/Ionic_Contact-Screen)
  * [Elastic Textarea](/smukov/AvI/wiki/Ionic-Elastic-Textarea)
+ * [Chat Bubble](/smukov/AvI/wiki/Ionic-Chat-Bubble)
  * [Chat Screen](/smukov/AvI/wiki/Ionic-Chat-Screen)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
