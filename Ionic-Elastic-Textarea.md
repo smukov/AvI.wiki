@@ -40,6 +40,9 @@ export class ElasticTextarea {
 }
 ```
 
+## @Inputs
+
+Explain also the "msg: message" meaning
 
 ## References
 
