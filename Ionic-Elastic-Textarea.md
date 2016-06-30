@@ -1,5 +1,6 @@
 # Elastic Textarea
 
+[Source Code](https://github.com/smukov/AvI/blob/d45845a242b03d16d42d6ae221360a678da184ae/Ionic/app/pages/components/elasticTextarea.js)
 ```javascript
 import {Component, ViewChild} from '@angular/core';
 
@@ -51,3 +52,7 @@ Explain also the "msg: message" meaning
 * https://angular.io/docs/ts/latest/api/core/index/Input-var.html
 
 ## Commits
+
+* https://github.com/smukov/AvI/commit/3da81aab07c123efa1709bf5c156fc349e1a820c
+* https://github.com/smukov/AvI/commit/28aea168aa0cec2b15f182ad23726134dc73b84c
+* https://github.com/smukov/AvI/commit/d45845a242b03d16d42d6ae221360a678da184ae
