@@ -18,7 +18,7 @@ import {Component, ViewChild} from '@angular/core';
 
 @Component({
   selector: 'elastic-textarea',
-  inputs: ['placeholder', 'lineHeight', 'content'],
+  inputs: ['placeholder', 'lineHeight'],
   template:
   `
   <ion-textarea #ionTxtArea
@@ -53,7 +53,25 @@ export class ElasticTextarea {
 }
 ```
 
-## @Inputs
+I wanted to reuse the `ion-textarea` functionality as much as possible, and only extend it by making it resize automatically. Because of this I decided to wrap the `ion-textarea` inside my directive. 
+
+I'm using a two way binding for my `ngModel`, and I'm binding it to `content` property. This basically means that if I change the text of my `ion-textarea`, the `content` property will get updated, and vice versa. 
+
+I've also attached an `ngModelChanged` event listener, that gets triggered every time the model of `ion-textarea` changes, which basically means any time its text is updated. The `$event` that I'm passing to the `onChange(..)` method will actually be the new text value inside the `ion-textarea`, however, I won't be using this information at the moment.
+
+##### The nested `textarea`
+
+Before I continue, I want to point out that with `this.ionTxtArea._elementRef.nativeElement.children[0]` I'm obtaining the native HTML `textarea` input element that will get generated inside the `ion-textarea` once the angular resolves our code. `ion-textarea` is basically only extending the `textarea` with additional styling and event handling, similarly to what I'm doing by wrapping the `ion-textarea` in my `elastic-textarea`. This is a dirty way to obtain this `textarea` element, but I don't know any alternative approach.
+
+Moving on, the `onChange(..)` method, which gets triggered on `ngModelChanged` event, will handle the automatic resizing of the nested `textarea`, which will also resize the `ion-textarea`. The logic behind the automatic resize is quite simple. Firstly, I'm setting the height of `textarea` to the height of the single line of text. At this point, the framework will automatically calculate the required `scrollHeight` that is required to scroll through all the lines of text inside the `textarea` element. Then, I'm simply using this calculated `scrollHeight` and I'm just setting the height of the element to this height.
+
+That's it, those are the key parts of my `elastic-textarea` component. It can be used in code like this:
+
+```javascript
+<elastic-textarea placeholder="Type to compose" lineHeight="22"></elastic-textarea>
+```
+
+#### Inputs
 
 Explain also the "msg: message" meaning
 
