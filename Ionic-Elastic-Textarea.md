@@ -71,9 +71,21 @@ That's it, those are the key parts of my `elastic-textarea` component. It can be
 <elastic-textarea placeholder="Type to compose" lineHeight="22"></elastic-textarea>
 ```
 
-#### Inputs
+#### Inputs and Outputs
 
-Explain also the "msg: message" meaning
+You've probably noticed the `inputs` property that I'm setting in my component's decorator. These are Angular2 properties and there are two types of them: `@Input` and `@Output`. In ionic2 framework, they are marked simply as `inputs`, and `outputs` inside the decorator, and then the names of these bindable properties are added to the array.
+
+* **@Input** - Declares a data-bound input property. Angular automatically updates data-bound properties during change detection.
+* **@Output** - Declares an event-bound output property. When an output property emits an event, an event handler attached to that event is invoked.
+
+I'm using the `inputs` to mark the `placeholder` and `lineHeight` as the input properties, and then I'm using them inside my component. You can see how I'm using these properties with my component:
+`<elastic-textarea `**`placeholder`**`="Type to compose" `**`lineHeight`**`="22"></elastic-textarea>`
+
+The aliasing of the properties is also available. For example, if I declared the inputs as: `inputs: ['msg: message']`. This would mean that inside my component I would use the variable called `msg`, but outside I would bind to it using the full name `message`. For example: `<my-directive message='hey!'></my-directive>`. 
+
+## Conclusion
+
+It was fun creating this custom component, but it was also a disappointment that ionic2 didn't support this feature out of the box, like Android Native did.
 
 ## References
 
