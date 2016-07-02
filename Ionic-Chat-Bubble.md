@@ -164,7 +164,15 @@ And then you can use the `chat-bubble` in a list:
 </ion-list>
 ```
 
-The full source code
+For the full example on how I'm using the `chat-bubble` component, checkout my source code in [chatPage.js](https://github.com/smukov/AvI/blob/d45845a242b03d16d42d6ae221360a678da184ae/Ionic/app/pages/chatPage/chatPage.js) and [chatPage.html](https://github.com/smukov/AvI/blob/d45845a242b03d16d42d6ae221360a678da184ae/Ionic/app/pages/chatPage/chatPage.html).
+
+## Conclusion
+
+I like the flexibility that I have with ionic2, compared to Native Android. Being a pure software developer, I would have no clue on how to properly design and create the nine-patch images for chat bubbles. Ionic2 allows me to use pure CSS to achieve the same effect. 
+
+Below you can see the final look of my Chat Page when I added my chat bubbles to it. I know the styling could use some more love, but I'm happy with what I got so far. Important thing is that it's all HTML5 and CSS, so you have the freedom to improve it.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-chat-bubble.png|alt=Ionic2 Chat Bubbles]]
 
 ## References
 
