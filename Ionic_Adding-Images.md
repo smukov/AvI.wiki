@@ -10,7 +10,7 @@ First we need to add an image to the project. For this, and all future images, w
 
 In order for our new **img** directory, and all images inside it, to compile, we need to update the our `gulp` script inside the **gulpfile.js**.
 
-[Source Code](https://github.com/smukov/AvI/blob/de89893064303b0c5e68599ca1b18131c5311448/Ionic/gulpfile.js)
+[Source Code](https://github.com/smukov/AvI/blob/224f551526f86c7a938430c8131060be3199f33e/Ionic/gulpfile.js)
 ```javascript
 //code omitted for brevity
 
@@ -21,6 +21,15 @@ gulp.task('watch', ['clean'], function(done){
       gulpWatch('app/**/*.scss', function(){ gulp.start('sass'); });
       gulpWatch('app/**/*.html', function(){ gulp.start('html'); });
       buildBrowserify({ watch: true }).on('end', done);
+    }
+  );
+});
+
+gulp.task('build', ['clean'], function(done){
+  runSequence(
+    ['sass', 'html', 'fonts', 'scripts', 'images'],
+    function(){
+      buildBrowserify().on('end', done);
     }
   );
 });
@@ -55,3 +64,4 @@ I'm a little bit wary of gulp, as I'm not really sure how it compiles all the cl
 
 * https://github.com/smukov/AvI/commit/66477c0f9a3342f823f70972be56e762b1f7ca52
 * https://github.com/smukov/AvI/commit/de89893064303b0c5e68599ca1b18131c5311448
+* https://github.com/smukov/AvI/commit/224f551526f86c7a938430c8131060be3199f33e
