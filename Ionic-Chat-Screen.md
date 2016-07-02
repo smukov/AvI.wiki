@@ -51,7 +51,7 @@ Important things to point out in this view is that we are marking the `<ion-cont
 
 Inside the `ion-list` we are rendering a list of our [`chat-bubble`](https://github.com/smukov/AvI/wiki/Ionic-Chat-Bubble) components that we previously defined.
 
-We are using the `ion-footer` to stick the input part of the page - the [`elastic-textarea`](https://github.com/smukov/AvI/wiki/Ionic-Elastic-Textarea) and the button to the bottom of the screen.
+We are using the `ion-footer` to stick the input part of the page - the [`elastic-textarea`](https://github.com/smukov/AvI/wiki/Ionic-Elastic-Textarea) and the button - to the bottom of the screen.
 
 #### `ion-toolbar`
 
@@ -59,7 +59,7 @@ A Toolbar is a generic bar that is positioned above or below content. Unlike a N
 
 #### `ion-navbar`
 
-Using the `ion-navbar` at the top of the page, we automatically get the `back` button, which is added by the `ion-nav` component that we already instantiated in our **app.html**. The `back` button gets added if there is a page before the one you are navigating to in the navigation stack.
+Using the `ion-navbar` at the top of the page, we automatically get the `back` button in our navigation bar, which is added by the `ion-nav` component that we already instantiated in our **app.html**. The `back` button gets added if there is a page before the one you are navigating to in the navigation stack.
 
 ### Styling
 
@@ -157,11 +157,15 @@ export class ChatPage {
 }
 ```
 
-#### NavParameters
+#### `NavParameters`
 
-An interesting thing to point out here is our first use of `NavParameters`. We are importing `NavParameters` and are then using it in the component's constructor to obtain the `contactName`: `this.navParams.get('contactName')`. 
+An interesting thing to point out here is our first use of `NavParameters`. We are injecting `NavParameters` and are then using it in the component's constructor to obtain the `contactName`: 
 
-This code works because we have set this parameter with this exact key when we were navigating to the `ChatPage` using the following code:
+```javascript
+this.navParams.get('contactName')
+```
+
+This code works because we have set this parameter with this exact key when we were navigating to the `ChatPage` from our [`ContactPage`](https://github.com/smukov/AvI/blob/9eca804c894244f47fe07277586d65f434e4df9e/Ionic/app/pages/contactPage/contactPage.js) using the following code:
 
 ```javascript
 this.nav.push(ChatPage, {contactName: "Dr. Gregory House"});
@@ -179,7 +183,13 @@ setTimeout(() => {
 
 We had to use `setTimout(..)` in this case because without it our view would only scroll to the second to last element in the view. Seems like the issue was that the scrolling was occurring prior to the new chat message being added to the view. `setTimout(..)` solved this issue
  
+## Conclusion
 
+It definitely seemed simpler and quicker to create the Chat Screen in Android Native then it was in Ionic2. However, I'm contributing that to the maturity of Android platform, and the pure amount of ready made examples that are available for it. I did managed to find some good resources for Ionic implementation of the same screen, however, they were for the version 1 of the Ionic, and I had to put in some good work to adjust them so I would be able to use them.
+
+After all was said and done, I would give a small advantage to Android Native in this particular scenario, but I also love the fact that I'm able to design this screen with pure code (HTML5, CSS, and Javascript) in Ionic2, without having to worry about creating custom images and resources like I did in Android Native.
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-chat-bubble.png|alt=Ionic2 Chat Bubbles]]
 
 ## References
 
