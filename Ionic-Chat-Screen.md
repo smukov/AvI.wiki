@@ -8,6 +8,8 @@ As always, we'll create a **chatPage** directory in our **app/pages** project fo
 
 ### View
 
+Below you can see the content of the **chatPage.html**
+
 [Source Code](https://github.com/smukov/AvI/blob/d45845a242b03d16d42d6ae221360a678da184ae/Ionic/app/pages/chatPage/chatPage.html)
 ```html
 <ion-navbar *navbar primary>
@@ -44,6 +46,20 @@ As always, we'll create a **chatPage** directory in our **app/pages** project fo
   </ion-toolbar>
 </ion-footer>
 ```
+
+Important things to point out in this view is that we are marking the `<ion-content>` component with an id `#content` because we want to reference it later on in the controller. 
+
+Inside the `ion-list` we are rendering a list of our [`chat-bubble`](https://github.com/smukov/AvI/wiki/Ionic-Chat-Bubble) components that we previously defined.
+
+We are using the `ion-footer` to stick the input part of the page - the [`elastic-textarea`](https://github.com/smukov/AvI/wiki/Ionic-Elastic-Textarea) and the button to the bottom of the screen.
+
+#### `ion-toolbar`
+
+A Toolbar is a generic bar that is positioned above or below content. Unlike a Navbar, a toolbar can be used as a subheader. When toolbars are placed within an `<ion-header>` or `<ion-footer>`, the toolbars stay fixed in their respective location. When placed within `<ion-content>`, toolbars will scroll with the content. More on toolbars in [official ionic2 documentation](http://ionicframework.com/docs/v2/api/components/toolbar/Toolbar/).
+
+#### `ion-navbar`
+
+Using the `ion-navbar` at the top of the page, we automatically get the `back` button, which is added by the `ion-nav` component that we already instantiated in our **app.html**. The `back` button gets added if there is a page before the one you are navigating to in the navigation stack.
 
 ### Styling
 
@@ -141,20 +157,29 @@ export class ChatPage {
 }
 ```
 
-We are importing the `NavParameters` 
+#### NavParameters
 
+An interesting thing to point out here is our first use of `NavParameters`. We are importing `NavParameters` and are then using it in the component's constructor to obtain the `contactName`: `this.navParams.get('contactName')`. 
+
+This code works because we have set this parameter with this exact key when we were navigating to the `ChatPage` using the following code:
+
+```javascript
+this.nav.push(ChatPage, {contactName: "Dr. Gregory House"});
+```
+
+#### `scrollToBottom(..)`
+
+In our `sendMessage()` method we are pushing the new message to the `messages` array, we are also clearing the input with `this.txtChat.clearInput()`, but we are also scrolling our view to the last message (chat bubble) that was added to it. Here's the code for that bit:
+
+```javascript
+setTimeout(() => {
+   this.content.scrollToBottom(300);//300ms animation speed
+});
+```
+
+We had to use `setTimout(..)` in this case because without it our view would only scroll to the second to last element in the view. Seems like the issue was that the scrolling was occurring prior to the new chat message being added to the view. `setTimout(..)` solved this issue
  
 
-## Page Navigation
-
-Mention how you sent parameters from ContactPage.js
-
-http://ionicframework.com/docs/v2/api/components/nav/Nav/ -> Back Navigation -> Mention how it was automatically added
-
-
-## Adding the Input area
-
-* http://ionicframework.com/docs/v2/api/components/toolbar/Toolbar/
 
 ## References
 
