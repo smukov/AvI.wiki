@@ -1,3 +1,7 @@
+# Chat Screen
+
+After we've implemented the `[elastic-textarea](https://github.com/smukov/AvI/wiki/Ionic-Elastic-Textarea)` and `[chat-bubble](https://github.com/smukov/AvI/wiki/Ionic-Chat-Bubble)` components, it's time to used those new components and create our ionic2 Chat page.
+
 ## Page Navigation
 
 Mention how you sent parameters from ContactPage.js
