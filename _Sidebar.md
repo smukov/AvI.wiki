@@ -13,6 +13,7 @@
  * [Adding New Icons](/smukov/AvI/wiki/Android_Adding-New-Icons)
  * [Profile Screen](/smukov/AvI/wiki/Android_Profile-Screen)
  * [Chat Screen](/smukov/AvI/wiki/Android-Chat-Screen)
+ * [Contacts Screen](/smukov/AvI/wiki/Android-Contacts-Screen)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -28,6 +29,7 @@
  * [Elastic Textarea](/smukov/AvI/wiki/Ionic-Elastic-Textarea)
  * [Chat Bubble](/smukov/AvI/wiki/Ionic-Chat-Bubble)
  * [Chat Screen](/smukov/AvI/wiki/Ionic-Chat-Screen)
+ * [Contacts Screen](/smukov/AvI/wiki/Ionic-Contacts-Screen)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
