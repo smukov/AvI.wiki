@@ -1,4 +1,4 @@
-https://developer.android.com/reference/android/app/ListFragment.html
+
 
 #### Changing the Page Title
 
@@ -9,6 +9,10 @@ Explain quickly how you did it. It's very simple.
 Since I already implemented the [Chat Screen](https://github.com/smukov/AvI/wiki/Android-Chat-Screen), which is also a `ListActivity`, I was able to apply a very similar solution in this case as well. I created this code in about 30 minutes.
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/droid-contacts-list.png|alt=Contacts List]]
+
+## References
+
+* https://developer.android.com/reference/android/app/ListFragment.html
 
 ## Commits
 
