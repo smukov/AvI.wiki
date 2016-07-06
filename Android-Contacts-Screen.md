@@ -56,7 +56,7 @@ You can specify the layout of individual rows in the list. You do this by specif
 Below you can see my implementation of the row layout:
 
 [Source Code](https://github.com/smukov/AvI/blob/05bd632db186ad93875544dd47f960474b684276/Android/app/src/main/res/layout/list_item_contact.xml)
-```java
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -109,7 +109,11 @@ The model for our `ChatAdapter` will be a [`Contact`](https://github.com/smukov/
 
 I added this class to new **Models** folder inside the base *anative* package, and I plan to add here additional models over time.
 
+### The hosting fragment
 
+Now we finally came to the actual `ListFragment` that is going to host the `ListView`. 
+
+For this I created the [`ContactsFragment`](https://github.com/smukov/AvI/blob/05bd632db186ad93875544dd47f960474b684276/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactsFragment.java) class, that is extending the [`BaseNavigationListFragment`](https://github.com/smukov/AvI/blob/05bd632db186ad93875544dd47f960474b684276/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/BaseNavigationListFragment.java), which is my own base `ListFragment` implementation that I'm using to store the code that is in common across all my `ListFragments` hosted in the `NavigationActivity` - I'm expecting to be at least one more `BaseNavigationListFragment ` implementation.
 
 
 
