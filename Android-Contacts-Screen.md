@@ -115,7 +115,7 @@ Now we finally came to the actual `ListFragment` that is going to host the `List
 
 For this I created the [`ContactsFragment`](https://github.com/smukov/AvI/blob/05bd632db186ad93875544dd47f960474b684276/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactsFragment.java) class, that is extending the [`BaseNavigationListFragment`](https://github.com/smukov/AvI/blob/05bd632db186ad93875544dd47f960474b684276/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/BaseNavigationListFragment.java), which is my own base `ListFragment` implementation that I'm using to store the code that is in common across all my `ListFragments` hosted in the `NavigationActivity` - I'm expecting to be at least one more `BaseNavigationListFragment ` implementation.
 
-
+Then for the users to be able to open my new screen, I changed the `onNavigationItemSelected(..)` method of the [`NavigationActivity`](https://github.com/smukov/AvI/blob/05bd632db186ad93875544dd47f960474b684276/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java) to create the `ContactsFragment` object instead of `ContactFragment` when a user clicks on *My Contacts* in the navigation drawer.
 
 ## Conclusion
 
