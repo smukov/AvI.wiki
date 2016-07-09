@@ -1,3 +1,8 @@
+## Explain basic implementation (very briefly)
+
+## Explain the `ContactModel`
+
+## Explain the `ContactsService`
 
 ## Conclusion
 
