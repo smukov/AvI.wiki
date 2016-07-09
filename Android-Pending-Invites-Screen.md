@@ -1,6 +1,12 @@
 # Pending Invites Screen
 
+Now that we have the [My Contacts screen](https://github.com/smukov/AvI/wiki/Android-Contacts-Screen) implemented, it's a good time to implement another, very similar screen, called Pending Invites. 
+
+On this screen users will see all the invitations to connect that he received from other users of the app. Here the user will be able to tap on `ListView` rows to see details of the contacts (like in [My Contacts screen](https://github.com/smukov/AvI/wiki/Android-Contacts-Screen)). However, we'll also give the user a cool functionality to quickly swipe left or right to dismiss or accept the invitation on the fly.
+
 ## Implementing the basics
+
+The initial process for adding this screen is almost exact to the [My Contacts screen](https://github.com/smukov/AvI/wiki/Android-Contacts-Screen) implementation, so I won't be repeating it here. The change set with exact code changes can be found [here](https://github.com/smukov/AvI/commit/3fd869ae3ef9e0cd5d3bd4132216c93f3de71112).
 
 ## Row Swipe Functionality
 
