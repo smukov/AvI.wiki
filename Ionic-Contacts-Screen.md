@@ -1,8 +1,43 @@
-## Explain basic implementation (very briefly)
+# My Contacts Screen
 
-## Explain the `ContactModel`
+My Contacts screen will contain the list of all our contacts that we added through our application.
 
-## Explain the `ContactsService`
+## Getting Started
+
+Compared to Native Android where we had to implement `ListFragment` instead of a `Fragment` when we created the [My Contacts](https://github.com/smukov/AvI/wiki/Android-Contacts-Screen) screen, and also create an `Adapter` implementation and some specific layout resources, in ionic2 there's really no difference if we are creating a screen with a list, or a normal screen. Because of this, I won't go through the process again, as I'll again create the 3 required files in **app/pages/contactsPage** directory and wire it up like with other pages I implemented before.
+
+## `ContactModel`
+
+Instead of hard-coding the model again, and again, in every page that is displaying a Contact, we are now going to create a model with a standard set of properties to hold the Contact data. We'll start by creating an **app/models** directory where we'll store all our future model classes. To this new directory, we'll add the `ContactModel` class below.
+
+[Source Code](https://github.com/smukov/AvI/blob/8b9bb565302e9c66aefb9dddd590880da7eae316/Ionic/app/models/contactModel.js)
+```javascript
+export class ContactModel {
+
+    constructor(firstName, lastName, employment, education, knowledgeableIn, interests, currentGoals){
+
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.employment = employment || '';
+        this.education = education || '';
+        this.employment = employment || '';
+        this.knowledgeableIn = knowledgeableIn || '';
+        this.interests = interests || '';
+        this.currentGoals = currentGoals || '';
+        this.profileImage = '';
+    }
+
+    getFullName(){
+      return this.firstName + ' ' + this.lastName;
+    }
+}
+```
+
+Now that we have a model class for contact data, we can define any type of helper functions we might need to help us when working with this data - in this case I created the `getFullName()` function. Also, if I need to pass the contact information to some other page, I can pass a single object instance that will contain all the required information, instead of handling each bit of information one by one.
+
+## `ContactsService`
+
+
 
 ## Conclusion
 
