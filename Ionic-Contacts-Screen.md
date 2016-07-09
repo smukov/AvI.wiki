@@ -1,4 +1,7 @@
 
+## Conclusion
+
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-contacts-list.png|alt=Ionic Contacts List]]
 
 ## References
 
