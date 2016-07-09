@@ -117,6 +117,39 @@ For this I created the [`ContactsFragment`](https://github.com/smukov/AvI/blob/0
 
 Then for the users to be able to open my new screen, I changed the `onNavigationItemSelected(..)` method of the [`NavigationActivity`](https://github.com/smukov/AvI/blob/05bd632db186ad93875544dd47f960474b684276/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java) to create the `ContactsFragment` object instead of `ContactFragment` when a user clicks on *My Contacts* in the navigation drawer.
 
+### Clickable Rows
+
+The final piece of the puzzle is allowing our users to navigate to individual contact screen by clicking on a row. To do this, we'll add the `OnItemClickListener` to our `ListView`. We will do it with the following code that is executing inside `onViewCreated(..)` method in `ContactsFragment` class:
+
+[Source Code](https://github.com/smukov/AvI/blob/5244bee64c5c102fbf9fa00726db33392a19d972/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactsFragment.java)
+```java
+listView = getListView();
+listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+   @Override
+   public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+       ContactFragment contactFragment = new ContactFragment();
+       contactFragment.setContact(adapter.getItem(position));
+
+       ((NavigationActivity)getActivity()).openNewFragment(contactFragment);
+   }
+});
+```
+
+Since our Contact Screen is already implemented as a `Fragment`, we have to rely on our hosting `NavigationActivity` to show it. This why we exposed the `openNewFragment(INavigationFragment)` method in our `NavigationActivity`:
+
+[Source Code](https://github.com/smukov/AvI/blob/5244bee64c5c102fbf9fa00726db33392a19d972/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java)
+```java
+public void openNewFragment(INavigationFragment newFragment){
+   fragmentManager.beginTransaction()
+       .replace(R.id.content_frame, (Fragment) newFragment)
+       .commit();
+}
+```
+
+That's it, when a user clicks on a row the appropriate Contact Screen will open. 
+
+P.S. I also did some small changes to [`ContactFragment`](https://github.com/smukov/AvI/blob/5244bee64c5c102fbf9fa00726db33392a19d972/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactFragment.java) by adding the `setContact(Contact)` method and binding that information in the UI, you can see the additional code [here](https://github.com/smukov/AvI/blob/5244bee64c5c102fbf9fa00726db33392a19d972/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/ContactFragment.java). 
+
 ## Conclusion
 
 Since I already implemented the [Chat Screen](https://github.com/smukov/AvI/wiki/Android-Chat-Screen), which is also a `ListActivity`, I was able to apply a very similar solution in this case as well. I created this code in about 30 minutes.
@@ -131,3 +164,4 @@ Since I already implemented the [Chat Screen](https://github.com/smukov/AvI/wiki
 
 * [implemented basic Contacts page](https://github.com/smukov/AvI/commit/05bd632db186ad93875544dd47f960474b684276)
 * [changing screen title based on open fragment](https://github.com/smukov/AvI/commit/fdc1be9fb75d59e4c57754fbe708639b7d1a8a63)
+* [navigating from contacts list to the clicked contact](https://github.com/smukov/AvI/commit/5244bee64c5c102fbf9fa00726db33392a19d972)
