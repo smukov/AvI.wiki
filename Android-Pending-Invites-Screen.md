@@ -6,7 +6,7 @@ On this screen users will see all the invitations to connect that he received fr
 
 ## Implementing the basics
 
-The initial process for adding this screen is almost exact to the [My Contacts screen](https://github.com/smukov/AvI/wiki/Android-Contacts-Screen) implementation, so I won't be repeating it here. The change set with exact code changes can be found [here](https://github.com/smukov/AvI/commit/3fd869ae3ef9e0cd5d3bd4132216c93f3de71112).
+The initial process for adding this screen is almost exact to the [My Contacts](https://github.com/smukov/AvI/wiki/Android-Contacts-Screen) screen implementation, so I won't be repeating it here. The change set with exact code changes can be found [here](https://github.com/smukov/AvI/commit/3fd869ae3ef9e0cd5d3bd4132216c93f3de71112).
 
 ## Row Swipe Functionality
 
@@ -26,7 +26,7 @@ dependencies {
 
 #### Creating Layout Resources
 
-I created the two background resources for my row swipe events. These background layouts will appear when a user starts swiping the row:
+I created two background resources for my row swipe events. These background layouts will appear when a user starts swiping the row:
 
 [Source Code](https://github.com/smukov/AvI/blob/c4f975ec2fdd19e25add76bc5111a97c0f465cc8/Android/app/src/main/res/layout/row_swipe_left_layout.xml)
 ```xml
