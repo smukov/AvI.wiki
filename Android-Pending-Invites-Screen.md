@@ -47,59 +47,62 @@ I used the `android:layoutDirection="rtl"` to align the `TextView` on the right 
 Below you can see my implementation that closely followed the guide that is available on wdullaer's great [repo](https://github.com/wdullaer/SwipeActionAdapter). 
 
 ```java
-        adapter = new PendingInvitesAdapter(getActivity(), new ArrayList<Contact>());
-        swipeAdapter = new SwipeActionAdapter(adapter);
-        swipeAdapter.setListView(getListView());
-        setListAdapter(swipeAdapter);
+adapter = new PendingInvitesAdapter(getActivity(), new ArrayList<Contact>());
+//wire up the SwipeActionAdapter
+swipeAdapter = new SwipeActionAdapter(adapter);
+swipeAdapter.setListView(getListView());
+setListAdapter(swipeAdapter);
 
-        // Set backgrounds for the swipe directions
-        swipeAdapter.addBackground(DIRECTION_NORMAL_LEFT,R.layout.row_swipe_left_layout)
-                .addBackground(DIRECTION_NORMAL_RIGHT,R.layout.row_swipe_right_layout)
-                .setFixedBackgrounds(true);
+// Set backgrounds for the swipe directions
+swipeAdapter.addBackground(DIRECTION_NORMAL_LEFT,R.layout.row_swipe_left_layout)
+        .addBackground(DIRECTION_NORMAL_RIGHT,R.layout.row_swipe_right_layout)
+        .setFixedBackgrounds(true);
 
-        swipeAdapter.setSwipeActionListener(new SwipeActionAdapter.SwipeActionListener(){
-            @Override
-            public boolean hasActions(int position, SwipeDirection direction){
-                if(direction.isLeft()) return true; // Change this to false to disable left swipes
-                if(direction.isRight()) return true;
-                return false;
+swipeAdapter.setSwipeActionListener(new SwipeActionAdapter.SwipeActionListener(){
+    @Override
+    public boolean hasActions(int position, SwipeDirection direction){
+        if(direction.isLeft()) return true; // Change this to false to disable left swipes
+        if(direction.isRight()) return true;
+        return false;
+    }
+
+    @Override
+    public boolean shouldDismiss(int position, SwipeDirection direction){
+        // Always dismiss items
+        return true;//direction == DIRECTION_NORMAL_LEFT;
+    }
+
+    @Override
+    public void onSwipe(int[] positionList, SwipeDirection[] directionList){
+        for(int i=0;i<positionList.length;i++) {
+            SwipeDirection direction = directionList[i];
+            int position = positionList[i];
+            String action = "";
+
+            switch (direction) {
+                case DIRECTION_FAR_LEFT:
+                case DIRECTION_NORMAL_LEFT:
+                    action = "Dismissed";
+                    break;
+                case DIRECTION_FAR_RIGHT:
+                case DIRECTION_NORMAL_RIGHT:
+                    action = "Accepted";
+                    break;
             }
-
-            @Override
-            public boolean shouldDismiss(int position, SwipeDirection direction){
-                // Always dismiss items
-                return true;//direction == DIRECTION_NORMAL_LEFT;
-            }
-
-            @Override
-            public void onSwipe(int[] positionList, SwipeDirection[] directionList){
-                for(int i=0;i<positionList.length;i++) {
-                    SwipeDirection direction = directionList[i];
-                    int position = positionList[i];
-                    String action = "";
-
-                    switch (direction) {
-                        case DIRECTION_FAR_LEFT:
-                        case DIRECTION_NORMAL_LEFT:
-                            action = "Dismissed";
-                            break;
-                        case DIRECTION_FAR_RIGHT:
-                        case DIRECTION_NORMAL_RIGHT:
-                            action = "Accepted";
-                            break;
-                    }
-                    Toast.makeText(
-                            getActivity(),
-                            action + " invite from " + adapter.getItem(position).getFullName(),
-                            Toast.LENGTH_SHORT
-                    ).show();
-                    adapter.remove(position);
-                    adapter.notifyDataSetChanged();
-                    swipeAdapter.notifyDataSetChanged();
-                }
-            }
-        });
+            Toast.makeText(
+                    getActivity(),
+                    action + " invite from " + adapter.getItem(position).getFullName(),
+                    Toast.LENGTH_SHORT
+            ).show();
+            adapter.remove(position);
+            adapter.notifyDataSetChanged();
+            swipeAdapter.notifyDataSetChanged();
+        }
+    }
+});
 ```
+
+This code is added to [`PendingInvitesFragment`](https://github.com/smukov/AvI/blob/c4f975ec2fdd19e25add76bc5111a97c0f465cc8/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/PendingInvitesFragment.java) class, and all it does now (apart from setting up the swiping functionality) is removing the swiped rows and reporting a toast message about the action that was just executed.
 
 ## Conclusion
 
