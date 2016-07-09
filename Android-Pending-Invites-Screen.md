@@ -46,7 +46,7 @@ I created two background resources for my row swipe events. These background lay
 </LinearLayout>
 ```
 
-I used the `android:layoutDirection="rtl"` to align the `TextView` on the right side. This is a resource for my *Dismiss* action, and [here's](https://github.com/smukov/AvI/blob/c4f975ec2fdd19e25add76bc5111a97c0f465cc8/Android/app/src/main/res/layout/row_swipe_right_layout.xml) for the **Accept**.
+I used the `android:layoutDirection="rtl"` to align the `TextView` on the right side of the row. This is a resource for my *Dismiss* action, and [here's](https://github.com/smukov/AvI/blob/c4f975ec2fdd19e25add76bc5111a97c0f465cc8/Android/app/src/main/res/layout/row_swipe_right_layout.xml) for the **Accept**.
 
 #### Wiring up the `SwipeActionAdapter`
 
