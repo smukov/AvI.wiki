@@ -14,6 +14,7 @@
  * [Profile Screen](/smukov/AvI/wiki/Android_Profile-Screen)
  * [Chat Screen](/smukov/AvI/wiki/Android-Chat-Screen)
  * [Contacts Screen](/smukov/AvI/wiki/Android-Contacts-Screen)
+ * [Pending Invites Screen](/smukov/AvI/wiki/Android-Pending-Invites-Screen)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
