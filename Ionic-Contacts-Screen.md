@@ -37,7 +37,12 @@ Now that we have a model class for contact data, we can define any type of helpe
 
 ## `ContactsService`
 
+Objasni servise i injectable i zasto je to bitno. Objasni razliku izmedju ukljucivanje u svakoj komponenti i samo u bootstrapu, da jedno stvara uvek novu instancu, a drugo samo jednu koristi.
 
+http://www.joshmorony.com/an-in-depth-explanation-of-providers-in-ionic-2/
+http://jbavari.github.io/blog/2015/10/19/angular-2-injectables/
+
+Objasni kako si sve povezao u kodu. Lodovanje podataka iz servisa, prikazivanje u ngFor-u, i pravljenje interfejsa i onclick handler.
 
 ## Conclusion
 
