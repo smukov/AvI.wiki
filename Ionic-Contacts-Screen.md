@@ -1,6 +1,8 @@
 
 ## Conclusion
 
+Implementing Contacts Page, or a page with a `ListView`, in Ionic2 took approximately the same amount of effort when compared to Native Android implementation.
+
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-contacts-list.png|alt=Ionic Contacts List]]
 
 ## References
