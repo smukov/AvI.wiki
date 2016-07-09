@@ -1,3 +1,4 @@
 * [v7 breaking changes](https://github.com/driftyco/ionic/blob/2.0/CHANGELOG.md#angular-update-to-200-rc1)
 * [v8 breaking changes](https://github.com/driftyco/ionic/blob/2.0/CHANGELOG.md#steps-to-upgrade-to-beta-8)
 * [v9](https://github.com/driftyco/ionic/releases/tag/v2.0.0-beta.9)
+* [v10 breaking changes](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#steps-to-upgrade-to-beta-10) - [blog](http://blog.ionic.io/ionic-2-beta-10-is-live/)
