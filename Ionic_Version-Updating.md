@@ -1,3 +1,8 @@
+Milestones:
+* [Ionic2 Milestones](https://github.com/driftyco/ionic/milestones)
+
+
+Update notes:
 * [v7 breaking changes](https://github.com/driftyco/ionic/blob/2.0/CHANGELOG.md#angular-update-to-200-rc1)
 * [v8 breaking changes](https://github.com/driftyco/ionic/blob/2.0/CHANGELOG.md#steps-to-upgrade-to-beta-8)
 * [v9](https://github.com/driftyco/ionic/releases/tag/v2.0.0-beta.9)
