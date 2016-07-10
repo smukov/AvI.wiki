@@ -41,8 +41,8 @@ We are going to create a service prototype that we'll use throughout the app to 
 
 A service in Angular 2 is a class marked with `@Injectable` decorator. This class instance can then be automatically injected to any component in our app. There are two ways that this class can be used:
 
-1. as a single instance that is shared among multiple components, or
-2. a new instance can be created for each component that the service is injected to
+1. as a **single instance** that is shared among multiple components, or
+2. a **new instance** can be created for each component that the service is injected to
 
 #### Sharing a Single Service Instance
 
