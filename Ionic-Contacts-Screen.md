@@ -100,7 +100,7 @@ export class ContactsPage {
 
 Notice the `providers: [ContactsService]` part. You also don't need to add it globally to `ionicBootstrap` in your root component when you are using this approach.
 
-## Creating and Using `ContactsService`
+## Creating and using `ContactsService`
 
 We are going to create a service (provider) prototype that we'll use throughout the app to obtain and maintain contact information. 
 
