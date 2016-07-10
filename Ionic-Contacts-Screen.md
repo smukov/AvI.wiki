@@ -183,3 +183,4 @@ Implementing Contacts Page, or a page with a `ListView`, in Ionic2 took approxim
 * [Contats page foundation](https://github.com/smukov/AvI/commit/2f544fb73026786cfec32aad6428bdbfb57b62de)
 * [created Contacts Service and Contacts Model](https://github.com/smukov/AvI/commit/8b9bb565302e9c66aefb9dddd590880da7eae316)
 * [implemented navigation from list to contact page, and bindable profileHeader properties](https://github.com/smukov/AvI/commit/4af49f0335910e877b3c918af0ff6e28503c31dc)
+* [renamed the contact.service.js to follow the Ng2 convention](https://github.com/smukov/AvI/commit/6c57bb0107433d5a5cce2f393695ed03f5cd6c2a)
