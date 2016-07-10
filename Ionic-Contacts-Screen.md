@@ -37,6 +37,45 @@ Now that we have a model class for contact data, we can define any type of helpe
 
 ## `ContactsService`
 
+We are going to create a service prototype that we'll use throughout the app to obtain and maintain contact information. 
+
+A service in Angular 2 is a class marked with `@Injectable` decorator. This class instance can then be automatically injected to any component in our app. There are two ways that this class can be used:
+
+1. as a single instance that is shared among multiple components, or
+2. a new instance can be created for each component that the service is injected to
+
+To share a single service instance throughout multiple components, you need to import the service to the **app.js** file, and bootstrap it:
+
+[Source Code](https://github.com/smukov/AvI/blob/8b9bb565302e9c66aefb9dddd590880da7eae316/Ionic/app/app.js)
+```javascript
+import {ContactsService} from './services/contactsService';
+
+//code omitted for brevity
+
+ionicBootstrap(MyApp, [ContactsService], {
+}); 
+```
+
+Now, if you want to use this same instance, you just need import it in your component and inject it to constructor. Here's an example of how I did it in my **contactsPage.js** (some code is omitted for brevity):
+
+[Source Code](https://github.com/smukov/AvI/blob/4af49f0335910e877b3c918af0ff6e28503c31dc/Ionic/app/pages/contactsPage/contactsPage.js)
+```javascript
+import {ContactsService} from '../../services/contactsService';
+
+@Component({
+  templateUrl: 'build/pages/contactsPage/contactsPage.html'
+})
+export class ContactsPage {
+  static get parameters() {
+    return [[ContactsService]];
+  }
+
+  constructor(contactsService) {
+    this.contactsService = contactsService;
+  }
+}
+```
+
 Objasni servise i injectable i zasto je to bitno. Objasni razliku izmedju ukljucivanje u svakoj komponenti i samo u bootstrapu, da jedno stvara uvek novu instancu, a drugo samo jednu koristi.
 
 http://www.joshmorony.com/an-in-depth-explanation-of-providers-in-ionic-2/
