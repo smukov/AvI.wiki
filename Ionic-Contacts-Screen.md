@@ -44,7 +44,9 @@ A service in Angular 2 is a class marked with `@Injectable` decorator. This clas
 1. as a single instance that is shared among multiple components, or
 2. a new instance can be created for each component that the service is injected to
 
-To share a single service instance throughout multiple components, you need to import the service to the **app.js** file, and bootstrap it:
+#### Sharing a Single Service Instance
+
+To share a single service instance throughout multiple components, you need to import the service to the root component **app.js** file, and bootstrap it:
 
 [Source Code](https://github.com/smukov/AvI/blob/8b9bb565302e9c66aefb9dddd590880da7eae316/Ionic/app/app.js)
 ```javascript
@@ -56,7 +58,7 @@ ionicBootstrap(MyApp, [ContactsService], {
 }); 
 ```
 
-Now, if you want to use this same instance, you just need import it in your component and inject it to constructor. Here's an example of how I did it in my **contactsPage.js** (some code is omitted for brevity):
+Now, if you want to use this same instance, you just need import it in your component and inject it in constructor. Here's an example of how I did it in my **contactsPage.js** (some code is omitted for brevity):
 
 [Source Code](https://github.com/smukov/AvI/blob/4af49f0335910e877b3c918af0ff6e28503c31dc/Ionic/app/pages/contactsPage/contactsPage.js)
 ```javascript
@@ -75,6 +77,32 @@ export class ContactsPage {
   }
 }
 ```
+
+#### Creating a New Service Instance
+
+To create a new service instance when injecting it in a component, you need to declare the service as a provider in your `@Component` decorator:
+
+```javascript
+import {ContactsService} from '../../services/contactsService';
+
+@Component({
+  templateUrl: 'build/pages/contactsPage/contactsPage.html',
+  providers: [ContactsService]
+})
+export class ContactsPage {
+  static get parameters() {
+    return [[ContactsService]];
+  }
+
+  constructor(contactsService) {
+    this.contactsService = contactsService;
+  }
+}
+```
+
+Notice the `providers: [ContactsService]` part. You also don't need to add it globally to `ionicBootstrap` in your root component when you are using this approach.
+
+
 
 Objasni servise i injectable i zasto je to bitno. Objasni razliku izmedju ukljucivanje u svakoj komponenti i samo u bootstrapu, da jedno stvara uvek novu instancu, a drugo samo jednu koristi.
 
