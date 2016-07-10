@@ -41,7 +41,7 @@ You can see the official ionic2 documentation for `ion-item-sliding` [here](http
 
 ## Conclusion
 
-The code for this page is 90% similar the same as the [My Contacts](https://github.com/smukov/AvI/wiki/Ionic-Contacts-Screen) page implementation since the addition of sliding functionality required minimal effort. Because of this, the implementation of this page was extremely fast, faster and simpler than with Native Android. However, I did found one limitation that I didn't had with Native Android (p.s. keep in mind that I used a 3rd party library for this feature in [Android](https://github.com/smukov/AvI/wiki/Android-Pending-Invites-Screen)). I couldn't trigger the `accept` and `dismiss` functions with a swipe gesture only, and the user is still required to click on a button that appears below the row.
+The code for this page is 90% the same as the [My Contacts](https://github.com/smukov/AvI/wiki/Ionic-Contacts-Screen) page implementation since the addition of sliding functionality required minimal effort. Because of this, the implementation of this page was extremely fast, faster and simpler than with Native Android. However, I did found one limitation that I didn't had with Native Android (p.s. keep in mind that I used a 3rd party library for this feature in [Android](https://github.com/smukov/AvI/wiki/Android-Pending-Invites-Screen)). I couldn't trigger the `accept` and `dismiss` functions with a swipe gesture only, and the user is still required to click on a button that appears below the row.
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-pending-invites.png|alt=Pending Invites Screen]]
 
