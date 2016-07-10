@@ -31,6 +31,7 @@
  * [Chat Bubble](/smukov/AvI/wiki/Ionic-Chat-Bubble)
  * [Chat Screen](/smukov/AvI/wiki/Ionic-Chat-Screen)
  * [Contacts Screen](/smukov/AvI/wiki/Ionic-Contacts-Screen)
+ * [Pending Invites Screen](/smukov/AvI/wiki/Ionic-Pending-Invites-Screen)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
