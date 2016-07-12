@@ -11,11 +11,35 @@ We'll also set the default values for those options and make them apply once the
 
 ## Google Recommends
 
-When I started working on this feature in my Android app, I did a quick google search and found [this](https://developer.android.com/guide/topics/ui/settings.html) official google documentation. Apparently, there's already a supper easy way to implement the full *Settings* feature in native Android, including saving & loading of the settings and supporting multiple levels of settings (master-detail). For a full guide checkout this [link](https://developer.android.com/guide/topics/ui/settings.html). I'll try to take out the most important bits that I applied in my project.
+When I started working on this feature in my Android app, I did a quick google search and found [this](https://developer.android.com/guide/topics/ui/settings.html) official google documentation. Apparently, there's already a supper easy way to implement the full *Settings* feature in native Android, including saving & loading of the settings and supporting multiple levels of settings (master-detail). For a full guide checkout this [link](https://developer.android.com/guide/topics/ui/settings.html). I'll also try to take out the most important bits that I applied in my project.
+
+## Overview
+
+Instead of using `View` objects to build the user interface, settings are built using various subclasses of the `Preference` class that you declare in an XML file.
+
+A `Preference` object is the building block for a single setting. Each `Preference` appears as an item in a list and provides the appropriate UI for users to modify the setting. For example, a `CheckBoxPreference` creates a list item that shows a checkbox, and a `ListPreference` creates an item that opens a dialog with a list of choices.
+
+Each `Preference` you add has a corresponding key-value pair that the system uses to save the setting in a default `SharedPreferences` file for your app's settings. When the user changes a setting, the system updates the corresponding value in the `SharedPreferences` file for you. The only time you should directly interact with the associated `SharedPreferences` file is when you need to read the value in order to determine your app's behavior based on the user's setting.
+
+The value saved in `SharedPreferences` for each setting can be one of the following data types:
+
+* Boolean
+* Float
+* Int
+* Long
+* String
+* String Set
+
+A list of available `Preference` subclasses that can be used:
+
+* [CheckBoxPreference](https://developer.android.com/reference/android/preference/CheckBoxPreference.html) - This preference will store a `boolean` into the `SharedPreferences`.
+* [EditTextPreference](https://developer.android.com/reference/android/preference/EditTextPreference.html) - It is a subclass of `DialogPreference` and shows the `EditText` in a dialog. The saved value is a `string`.
+* [ListPreference](https://developer.android.com/reference/android/preference/ListPreference.html) -A `Preference` that displays a list of entries as a dialog. This preference will store a `string` into the `SharedPreferences`. 
+* [MultiSelectListPreference](https://developer.android.com/reference/android/preference/MultiSelectListPreference.html) - A `Preference` that displays a list of entries as a dialog. This preference will store a set of strings into the `SharedPreferences`.
+* [SwitchPreference]() - A `Preference` that provides a two-state toggleable option. This preference will store a `boolean` into the `SharedPreferences`.
+* [PreferenceCategory](https://developer.android.com/reference/android/preference/PreferenceCategory.html) - Used to group `Preference` objects and provide a disabled title above the group.
 
 
-
-https://developer.android.com/guide/topics/ui/settings.html
 https://developer.android.com/guide/topics/ui/settings.html#Fragment
 https://developer.android.com/guide/topics/ui/settings.html#Defaults
 https://developer.android.com/guide/topics/ui/settings.html#ReadingPrefs
