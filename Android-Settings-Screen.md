@@ -39,6 +39,43 @@ A list of available `Preference` subclasses that can be used:
 * [SwitchPreference]() - A `Preference` that provides a two-state toggleable option. This preference will store a `boolean` into the `SharedPreferences`.
 * [PreferenceCategory](https://developer.android.com/reference/android/preference/PreferenceCategory.html) - Used to group `Preference` objects and provide a disabled title above the group.
 
+## Defining Preferences in XML
+
+Each `Preference` subclass above can be declared with an XML element that matches the class name, such as `<CheckBoxPreference>`.
+
+You must save the XML file in the **res/xml/** directory. Although you can name the file anything you want, it's traditionally named `preferences.xml`. You usually need only one file, because branches in the hierarchy (that open their own list of settings) are declared using nested instances of PreferenceScreen. However, if you want to create a multi-pane layout for your settings, then you need separate XML files for each fragment.
+
+The root node for the XML file must be a element. Within this element is where you add each `Preference`. Each child you add within the `<PreferenceScreen>` element appears as a single item in the list of settings. 
+
+Below you can see a sample of my `preferences.xml` page that I used in my project:
+[Source Code](https://github.com/smukov/AvI/blob/63e299fa8ec14e5e4e37ae60371f0f44a626d794/Android/app/src/main/res/xml/preferences.xml)
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreference
+        android:key="pref_discoverable"
+        android:title="@string/pref_discoverable"
+        android:defaultValue="true" />
+    <SwitchPreference
+        android:key="pref_notification_messages"
+        android:title="@string/pref_notify_messages"
+        android:defaultValue="true" />
+    <SwitchPreference
+        android:key="pref_notification_invites"
+        android:title="@string/pref_notify_invites"
+        android:defaultValue="true" />
+</PreferenceScreen>
+```
+
+All items include at least these three attributes:
+
+* `android:key` - This attribute is required for preferences that persist a data value. It specifies the unique key (a string) the system uses when saving this setting's value in the `SharedPreferences`.
+* `android:title` - This provides a user-visible name for the setting.
+* `android:defaultValue` - This specifies the initial value that the system should set in the `SharedPreferences` file. You should supply a default value for all settings.
+
+## Preference Fragment
+
+
 
 https://developer.android.com/guide/topics/ui/settings.html#Fragment
 https://developer.android.com/guide/topics/ui/settings.html#Defaults
@@ -52,7 +89,7 @@ You must save the XML file in the res/xml/ directory. Although you can name the 
 
 Did I just implemented the full Settings page in 5 minutes?
 
-[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-settings.png|alt=Android Settings Screen]]
+[[https://github.com/smukov/AvI/blob/master/Other/Imgs/android-settings-2.png|alt=Android Settings Screen]]
 
 ## References
 
@@ -62,3 +99,4 @@ Did I just implemented the full Settings page in 5 minutes?
 ## Commits
 
 * [implemented Settings](https://github.com/smukov/AvI/commit/df0858541ba64bd5d83bbea2b374dc31918fbda1)
+* [changed checkboxes to switches in Settings](https://github.com/smukov/AvI/commit/63e299fa8ec14e5e4e37ae60371f0f44a626d794)
