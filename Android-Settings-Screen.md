@@ -75,7 +75,7 @@ All items include at least these three attributes:
 
 ## Preference Fragment
 
-To implement the Settings (Preferences) screen you can use `PreferenceActivity`, or the `PreferenceFragment`. Google recommends using a `Fragment` instead of the full `Activity`, so that's what we did as well. 
+To implement the Settings (Preferences) screen you can use `PreferenceActivity`, or the `PreferenceFragment`. Google recommends using a `Fragment` instead of the full `Activity`, so that's what we'll use as well. 
 
 The full implementation of the fragment can be as simple as the code below, however, follow the source code link to see additional code specific to this project:
 
