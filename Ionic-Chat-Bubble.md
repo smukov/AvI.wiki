@@ -6,7 +6,7 @@ I'm basing my implementation off of this great [post](https://forum.ionicframewo
 
 ## Getting Started with `chat-bubble` component
 
-I'll start the implementation by creating a new **app/pages/components/chatBubble** directory, and I'll add two files two it **chatBubble.js** and **chatBubble.scss**. As always, I'm going to import my `chatBubble` styles to **app.core.scss**:
+I'll start the implementation by creating a new **app/pages/components/chatBubble** directory, and I'll add two files to it **chatBubble.js** and **chatBubble.scss**. As always, I'm going to import my `chatBubble` styles to **app.core.scss**:
 
 ```
 @import "../pages/components/chatBubble/chatBubble";
