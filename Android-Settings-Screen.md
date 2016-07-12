@@ -75,15 +75,54 @@ All items include at least these three attributes:
 
 ## Preference Fragment
 
+To implement the Settings (Preferences) screen you can use `PreferenceActivity`, or the `PreferenceFragment`. Google recommends using a `Fragment` instead of the full `Activity`, so that's what we did as well. 
 
+The full implementation of the fragment can be as simple as the code below, however, follow the source code link to see additional code specific to this project:
 
-https://developer.android.com/guide/topics/ui/settings.html#Fragment
-https://developer.android.com/guide/topics/ui/settings.html#Defaults
-https://developer.android.com/guide/topics/ui/settings.html#ReadingPrefs
-https://developer.android.com/reference/android/preference/PreferenceFragment.html
+[Source Code](https://github.com/smukov/AvI/blob/df0858541ba64bd5d83bbea2b374dc31918fbda1/Android/app/src/main/java/com/thesis/smukov/anative/NavigationFragment/SettingsFragment.java)
+```java
+public class SettingsFragment extends PreferenceFragment {
 
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-You must save the XML file in the res/xml/ directory. Although you can name the file anything you want, it's traditionally named preferences.xml. 
+        // Load the preferences from an XML resource
+        addPreferencesFromResource(R.xml.preferences);
+    }
+}
+```
+
+## Setting Default Values
+
+The preferences you create probably define some important behaviors for your application, so it's necessary that you initialize the associated `SharedPreferences` file with default values for each `Preference` when the user first opens your application.
+
+The first thing you must do is specify a default value for each `Preference` object in your XML file using the `android:defaultValue` attribute. The value can be any data type that is appropriate for the corresponding `Preference` object. 
+
+Then, from the `onCreate()` method in your application's main activity — and in any other activity through which the user may enter your application for the first time — call `setDefaultValues()` (we did this in our [`NavigationActivity`](https://github.com/smukov/AvI/blob/df0858541ba64bd5d83bbea2b374dc31918fbda1/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java) class):
+
+```java
+PreferenceManager.setDefaultValues(this, R.xml.advanced_preferences, false);
+```
+
+Calling this during `onCreate()` ensures that your application is properly initialized with default settings, which your application might need to read in order to determine some behaviors (such as whether to download data while on a cellular network).
+
+This method takes three arguments:
+
+* Your application `Context`.
+* The resource ID for the preference XML file for which you want to set the default values.
+* A boolean indicating whether the default values should be set more than once. When `false`, the system sets the default values only if this method has never been called in the past. This makes it safe to call this method every time your activity starts without overriding the user's saved preferences by resetting them to the defaults.
+
+## Reading Preferences
+
+By default, all your app's preferences are saved to a file that's accessible from anywhere within your application by calling the static method `PreferenceManager.getDefaultSharedPreferences()`. This returns the `SharedPreferences` object containing all the key-value pairs that are associated with the Preference objects used in your `PreferenceActivity` or `PreferenceFragment`.
+
+For example, here's how you can read one of the preference values from any other activity in your application:
+
+```java
+SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
+String syncConnPref = sharedPref.getString(SettingsActivity.KEY_PREF_SYNC_CONN, "");
+```
 
 ## Conclusion
 
