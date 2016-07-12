@@ -95,14 +95,14 @@ public class SettingsFragment extends PreferenceFragment {
 
 ## Setting Default Values
 
-The preferences you create probably define some important behaviors for your application, so it's necessary that you initialize the associated `SharedPreferences` file with default values for each `Preference` when the user first opens your application.
+You can easily initialize the associated `SharedPreferences` file with default values for each `Preference` when the user first opens your application.
 
 The first thing you must do is specify a default value for each `Preference` object in your XML file using the `android:defaultValue` attribute. The value can be any data type that is appropriate for the corresponding `Preference` object. 
 
 Then, from the `onCreate()` method in your application's main activity — and in any other activity through which the user may enter your application for the first time — call `setDefaultValues()` (we did this in our [`NavigationActivity`](https://github.com/smukov/AvI/blob/df0858541ba64bd5d83bbea2b374dc31918fbda1/Android/app/src/main/java/com/thesis/smukov/anative/NavigationActivity.java) class):
 
 ```java
-PreferenceManager.setDefaultValues(this, R.xml.advanced_preferences, false);
+PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
 ```
 
 Calling this during `onCreate()` ensures that your application is properly initialized with default settings, which your application might need to read in order to determine some behaviors (such as whether to download data while on a cellular network).
