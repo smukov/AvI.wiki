@@ -1,6 +1,19 @@
+# Settings Screen
 
+The UI of our application is almost done, just a couple more screens to go. It is the perfect time to implement the Settings screen where we'll allow our users to setup the app according to their own preferences. 
+
+We won't have a lot of settings at this time, the list will probably grow as we continue the app development, but it is always important to make the first steps. In this page we'll add three different checkbox options:
+* Make me discoverable by others
+* Notifications for Messages
+* Notifications for Invites
+
+We'll also set the default values for those options and make them apply once the app is run for the first time.
 
 ## Google Recommends
+
+When I started working on this feature in my Android app, I did a quick google search and found [this](https://developer.android.com/guide/topics/ui/settings.html) official google documentation. Apparently, there's already a supper easy way to implement the full *Settings* feature in native Android, including saving & loading of the settings and supporting multiple levels of settings (master-detail). For a full guide checkout this [link](https://developer.android.com/guide/topics/ui/settings.html). I'll try to take out the most important bits that I applied in my project.
+
+
 
 https://developer.android.com/guide/topics/ui/settings.html
 https://developer.android.com/guide/topics/ui/settings.html#Fragment
