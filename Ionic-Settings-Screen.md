@@ -1,0 +1,8 @@
+
+
+http://stackoverflow.com/questions/37640077/ionic-2-cordova-and-typescript-app-preferences-plugin
+
+Had to install `ionic plugin add cordova-sqlite-storage`
+
+http://ionicframework.com/docs/v2/api/platform/storage/SqlStorage/
+http://ionicframework.com/docs/v2/native/sqlite/
