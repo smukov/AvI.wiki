@@ -6,3 +6,5 @@ Had to install `ionic plugin add cordova-sqlite-storage`
 
 http://ionicframework.com/docs/v2/api/platform/storage/SqlStorage/
 http://ionicframework.com/docs/v2/native/sqlite/
+
+Added one service into another.
