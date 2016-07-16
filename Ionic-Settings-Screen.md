@@ -8,3 +8,5 @@ http://ionicframework.com/docs/v2/api/platform/storage/SqlStorage/
 http://ionicframework.com/docs/v2/native/sqlite/
 
 Added one service into another.
+
+i can't call an static method or variable from an template
