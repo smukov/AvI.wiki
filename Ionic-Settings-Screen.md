@@ -1,4 +1,4 @@
-
+# Settings Screen and Application Preferences in Ionic2
 
 http://stackoverflow.com/questions/37640077/ionic-2-cordova-and-typescript-app-preferences-plugin
 
