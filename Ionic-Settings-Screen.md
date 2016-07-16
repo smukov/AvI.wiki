@@ -31,7 +31,7 @@ ionic plugin add cordova-sqlite-storage
 
 This command should download the required files to your project and update some existing files that should wire it all up with the rest of your project. Sounds great, at least in theory. 
 
-#### A MAJOR pitfall
+### A MAJOR pitfall
 
 I had lost approximately 4 hours of my life trying to figure out why my `SqlStorage` doesn't work when I run the application in an Android emulator. Everything was running great in a browser, however, in an emulator the application just wouldn't start using the database. 
 
