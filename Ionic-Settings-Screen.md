@@ -35,7 +35,7 @@ This command should download the required files to your project and update some 
 
 I had lost approximately 4 hours of my life trying to figure out why my `SqlStorage` doesn't work when I run the application in an Android emulator. Everything was running great in a browser, however, in an emulator the application just wouldn't start using the database. 
 
-Without going into details with what I did to try and make it work (it includes swearing at the code among other things), here's a single [commit](https://github.com/smukov/AvI/commit/11bba804b02da37ea8b82372e2975f414c5d2f73) that made the SqlStorage work in Android emulator. The is in this line in **Ionic/plugins/android.json** file:
+Without going into details with what I did to try and make it work (it includes swearing at the code among other things), here's a single [commit](https://github.com/smukov/AvI/commit/11bba804b02da37ea8b82372e2975f414c5d2f73) that made the SqlStorage work in Android emulator. The key is in this line in **Ionic/plugins/android.json** file:
 
 [Source Code](https://github.com/smukov/AvI/blob/11bba804b02da37ea8b82372e2975f414c5d2f73/Ionic/plugins/android.json)
 ```javascript
