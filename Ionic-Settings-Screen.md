@@ -1,6 +1,6 @@
 # Settings Screen and Application Preferences in Ionic2
 
-After I [implemented](https://github.com/smukov/AvI/wiki/Android-Settings-Screen) the Settings Screen and the required background logic in Android Native in a matter of minutes, I decided to do the same with Ionic2, and iIt took me 100 times longer to do it. Let's see why.
+After I [implemented](https://github.com/smukov/AvI/wiki/Android-Settings-Screen) the Settings Screen and the required background logic in Android Native in a matter of minutes, I decided to do the same with Ionic2, and it took me 100 times longer to do it. Let's see why.
 
 ## Laying out the foundation
 
