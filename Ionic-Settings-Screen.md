@@ -10,3 +10,5 @@ http://ionicframework.com/docs/v2/native/sqlite/
 Added one service into another.
 
 i can't call an static method or variable from an template
+
+Mention the alternative of using the JSON string and one Key - http://www.joshmorony.com/build-a-todo-app-from-scratch-with-ionic-2-video-tutorial/
