@@ -371,7 +371,7 @@ Compared to Native Android implementation this was a pure nightmare. As I mentio
 
 The main reason behind the large amount of time I spent here is that I missed a clear guidance (or best practice article) that I found in Android's official documentation. However, I do understand that Ionic 2 needs to handle the storage and presentation of the user preferences on three different platforms at once, while the Android is just for Android, so Ionic2 approach is naturally more complex.
 
-The second reason behind this large amount of time is the issue I had with cordova-sqlite-storage plugin that I decribed [above]().
+The second reason behind this large amount of time is the issue I had with cordova-sqlite-storage plugin that I decribed [above](https://github.com/smukov/AvI/wiki/Ionic-Settings-Screen#a-major-pitfall).
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-settings.png|alt=Ionic Settings Screen]]
 
