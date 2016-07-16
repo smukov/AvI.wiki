@@ -252,23 +252,126 @@ I didn't think of this approach when I initially implemented my solution. I saw 
 
 ## Wiring up the Data Providers
 
+Before we start using them in pages, we need to bootstrap our data providers (services) in our app. We are doing this in our root component in the **app.js** file: 
 
+[Source Code](https://github.com/smukov/AvI/blob/9c93d3b1431f500ff5d454e3f00fa97d9975506c/Ionic/app/app.js)
+```javascript
+
+//import the services
+import {StorageService} from './services/storage.service';
+import {PreferencesService} from './services/preferences.service';
+
+//code omitted for brevity
+
+//bootstrap them
+ionicBootstrap(MyApp, [StorageService, PreferencesService], {});
+```
+
+Now they are injectable throughout our application.
+
+Also, if you take a look at the [source code](https://github.com/smukov/AvI/blob/9c93d3b1431f500ff5d454e3f00fa97d9975506c/Ionic/app/app.js) of the `MyApp` root component, you'll notice that I'm also injecting the `PreferencesService` in the root component, and then initializing the preferences via the `preferencesService.initializePreferences()` method call in the `platform.ready().then(() => {..})` promise. This is because the SqlStorage needs to wait for the `Device Ready` event, and that is handled by the `platform.ready()`.
 
 ## Settings Screen Logic
 
-Now that we have our data providers ready, it's time to start using them in our Settings screen.
+Now that we have our data providers ready, it's time to start using them in our Settings screen. 
+
+The `SettingsPage` logic is implemented in the **app/pages/settingsPage/settingsPage.js** below:
+
+[Source Code](https://github.com/smukov/AvI/blob/fcc7d4eb8ef763074e455a10ab1228374c804558/Ionic/app/pages/settingsPage/settingsPage.js)
+```javascript
+import {Component} from '@angular/core';
+import {PreferencesService} from '../../services/preferences.service';
 
 
+@Component({
+  templateUrl: 'build/pages/settingsPage/settingsPage.html'
+})
+export class SettingsPage {
+  static get parameters() {
+    return [[PreferencesService]];
+  }
+
+  constructor(preferencesService) {
+    this.preferencesService = preferencesService;
+    this.preferences = {};
+
+    this.PREF_DISCOVERABLE = PreferencesService.PREF_DISCOVERABLE;
+    this.PREF_NOTIFY_MESSAGES = PreferencesService.PREF_NOTIFY_MESSAGES;
+    this.PREF_NOTIFY_INVITES = PreferencesService.PREF_NOTIFY_INVITES;
+  }
+
+  ionViewWillEnter(){
+    this.preferences[PreferencesService.PREF_DISCOVERABLE]
+      = this.preferencesService.getPreference(PreferencesService.PREF_DISCOVERABLE);
+    this.preferences[PreferencesService.PREF_NOTIFY_MESSAGES]
+      = this.preferencesService.getPreference(PreferencesService.PREF_NOTIFY_MESSAGES);
+    this.preferences[PreferencesService.PREF_NOTIFY_INVITES]
+      = this.preferencesService.getPreference(PreferencesService.PREF_NOTIFY_INVITES);
+  }
+
+  changePreference(event, key){
+    this.preferencesService.setPreference(key, event.checked);
+  }
+}
+```
+
+Nothing special there. We are injecting the `PreferencesService` instance into the `SettingsPage` component and then obtaining the required preferences in the `ionViewWillEnter` event. 
+
+We will use the `changePreference` method to update our preference storage with new data.
+
+The below piece of code, that you can also find in the constructor above, might seem redundant. However, I needed to define these component variables in order to be able to use them in component's template, since I can't call a static method or variable from a template.
+
+```javascript
+this.PREF_DISCOVERABLE = PreferencesService.PREF_DISCOVERABLE;
+this.PREF_NOTIFY_MESSAGES = PreferencesService.PREF_NOTIFY_MESSAGES;
+this.PREF_NOTIFY_INVITES = PreferencesService.PREF_NOTIFY_INVITES;
+```
 
 ## Settings Screen UI
 
-i can't call an static method or variable from an template
+Now finally for the UI of the Settings page. 
 
-Mention the alternative of using the JSON string and one Key - http://www.joshmorony.com/build-a-todo-app-from-scratch-with-ionic-2-video-tutorial/
+The UI definition (component's template) is stored in the **app/pages/settingsPage/settingsPage.html** file:
+
+[Source Code](https://github.com/smukov/AvI/blob/fcc7d4eb8ef763074e455a10ab1228374c804558/Ionic/app/pages/settingsPage/settingsPage.html)
+```html
+<!-- code omitted for brevity -->
+
+<ion-content padding class="settingsPage">
+  <ion-list>
+    <ion-item>
+      <ion-label>Make me discoverable by others</ion-label>
+      <ion-toggle secondary
+        [ngModel]='preferences[PREF_DISCOVERABLE]'
+        (ionChange)='changePreference($event, PREF_DISCOVERABLE)'></ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-label>Notifications for Messages</ion-label>
+      <ion-toggle secondary
+        [ngModel]='preferences[PREF_NOTIFY_MESSAGES]'
+        (ionChange)='changePreference($event, PREF_NOTIFY_MESSAGES)'></ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-label>Notifications for Invites</ion-label>
+      <ion-toggle secondary
+        [ngModel]='preferences[PREF_NOTIFY_INVITES]'
+        (ionChange)='changePreference($event, PREF_NOTIFY_INVITES)'></ion-toggle>
+    </ion-item>
+  </ion-list>
+</ion-content>
+```
+
+Again, nothing special about it. We are using the `ion-toggle` component and are binding the `ngModel` one-way from the model to the UI component. We'll handle the model update with the `ionChange` event that is calling the `changePreference` method that we defined in our `SettingsPage` component.
+
+You can also see how we are using the `PREF_*` variables, that we defined earlier in the component, to avoid typing strings into our template.
 
 ## Conclusion
 
-Compared to Native Android implementation this was a pure nightmare.
+Compared to Native Android implementation this was a pure nightmare. As I mentioned in the beginning, Android Native implementation took me literally 5 minutes, while the same thing in Ionic 2 took me 100 times longer. 
+
+The main reason behind the large amount of time I spent here is that I missed a clear guidance (or best practice article) that I found in Android's official documentation. However, I do understand that Ionic 2 needs to handle the storage and presentation of the user preferences on three different platforms at once, while the Android is just for Android, so Ionic2 approach is naturally more complex.
+
+The second reason behind this large amount of time is the issue I had with cordova-sqlite-storage plugin that I decribed [above]().
 
 [[https://github.com/smukov/AvI/blob/master/Other/Imgs/ionic-settings.png|alt=Ionic Settings Screen]]
 
