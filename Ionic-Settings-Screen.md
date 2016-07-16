@@ -49,6 +49,22 @@ I have no idea why this line didn't get added when I run the `plugin add` comman
 
 ## Creating the Data Providers (Services)
 
+Back to the implementation. I decided to create two data providers at this point. One I'll call `StorageService` and it'll be the only service through which my app will communicate with a database. The second one will be `PreferencesService` and it will be used to manipulate the user preference settings specifically. 
+
+First I'll create the `StorageService`.
+
+[Source Code](https://github.com/smukov/AvI/blob/9c93d3b1431f500ff5d454e3f00fa97d9975506c/Ionic/app/services/storage.service.js)
+```javascript
+import {Storage, SqlStorage} from 'ionic-angular';
+import {Injectable} from '@angular/core';
+
+@Injectable()
+export class StorageService {
+  constructor() {
+    this.storage = new Storage(SqlStorage);
+  }
+}
+```
 
 
 http://stackoverflow.com/questions/37640077/ionic-2-cordova-and-typescript-app-preferences-plugin
