@@ -51,7 +51,9 @@ I have no idea why this line didn't get added when I run the `plugin add` comman
 
 Back to the implementation. I decided to create two data providers at this point. One I'll call `StorageService` and it'll be the only service through which my app will communicate with a database. The second one will be `PreferencesService` and it will be used to manipulate the user preference settings specifically. 
 
-First I'll create the `StorageService`.
+#### `StorageService`
+
+First I'll create the `StorageService` in the **app/services/storage.service.js** file.
 
 [Source Code](https://github.com/smukov/AvI/blob/9c93d3b1431f500ff5d454e3f00fa97d9975506c/Ionic/app/services/storage.service.js)
 ```javascript
@@ -66,15 +68,199 @@ export class StorageService {
 }
 ```
 
+Nothing special about this class. It will be used as a singleton across my application, and will probably grow in time with additional helper methods to handle the data. For now, this is all I need, a single place to handle my connection with the database.
 
-http://stackoverflow.com/questions/37640077/ionic-2-cordova-and-typescript-app-preferences-plugin
+#### `PreferencesService`
 
-Had to install `ionic plugin add cordova-sqlite-storage`
+Next, I'll create a `PreferencesService` in the **app/services/preferences.service.js**:
 
-http://ionicframework.com/docs/v2/api/platform/storage/SqlStorage/
-http://ionicframework.com/docs/v2/native/sqlite/
+[Source Code](https://github.com/smukov/AvI/blob/fcc7d4eb8ef763074e455a10ab1228374c804558/Ionic/app/services/preferences.service.js)
+```javascript
+import {Storage, SqlStorage} from 'ionic-angular';
+import {Injectable} from '@angular/core';
+import {StorageService} from './storage.service';
 
-Added one service into another.
+@Injectable()
+export class PreferencesService {
+
+  static get PREF_INITIALIZED() { return 'preferencesInitialized';}
+  static get PREF_DISCOVERABLE() { return 'pref_discoverable';}
+  static get PREF_NOTIFY_MESSAGES() { return 'pref_notification_messages';}
+  static get PREF_NOTIFY_INVITES() { return 'pref_notification_invites';}
+
+  static get parameters() {
+     return [[StorageService]];
+  }
+
+  constructor(storageService) {
+    this._storageService = storageService;
+    this._preferences = {};
+  }
+
+  initializePreferences(){
+    console.log('initializePreferences');
+    this._storageService.storage.get(PreferencesService.PREF_INITIALIZED).then((result) => {
+      if(result == null || result == false){
+        console.log('initializePreferences with default values');
+        this._storageService.storage.set(PreferencesService.PREF_INITIALIZED, true);
+        this._storageService.storage.set(PreferencesService.PREF_DISCOVERABLE, true);
+        this._storageService.storage.set(PreferencesService.PREF_NOTIFY_MESSAGES, true);
+        this._storageService.storage.set(PreferencesService.PREF_NOTIFY_INVITES, true);
+
+        //initialize in memory preferences
+        this._preferences[PreferencesService.PREF_DISCOVERABLE] = true;
+        this._preferences[PreferencesService.PREF_NOTIFY_MESSAGES] = true;
+        this._preferences[PreferencesService.PREF_NOTIFY_INVITES] = true;
+      }else{
+        console.log('preferences obtained from storage');
+        let prefs =
+          [
+            PreferencesService.PREF_DISCOVERABLE,
+            PreferencesService.PREF_NOTIFY_MESSAGES,
+            PreferencesService.PREF_NOTIFY_INVITES
+          ];
+
+        let thisRef = this;
+        this._getAllPreferences(prefs).then(function(results){
+            //initialize in memory preferences
+            for(let i = 0; i < prefs.length; i++){
+              thisRef._preferences[prefs[i]] = results[i];
+            }
+          }, function (err) {
+            // If any of the preferences fail to read, err is the first error
+            console.log(err);
+          });
+      }
+    });
+  }
+
+  getPreference(key){
+    return this._preferences[key];
+  }
+
+  setPreference(key, value){
+    this._preferences[key] = value;//update pref in memory
+    this._storageService.storage.set(key, value);//update pref in db
+  }
+
+  _getAllPreferences(prefs){
+    return Promise.all(prefs.map((key) => {
+      return this._storageService.storage.get(key);
+    }));
+  }
+
+  _getPreference(key){
+    return this._storageService.storage.get(key);
+  }
+}
+```
+
+The idea behind this service is that it should handle all user preferences data. Application shouldn't use any other way to retrieve or persist this data, it should always call this service, which will also be a singleton. 
+
+```javascript
+static get parameters() {
+  return [[StorageService]];
+}
+```
+
+The above code will inject the `StorageService` instance into the constructor of the `PreferencesService`. The `StorageService` instance will actually be used to query and persist the user preferences in the local database.
+
+The `PreferencesService` also defines a couple of global static properties. These are the keys for our specific preference setting:
+
+```javascript
+  static get PREF_INITIALIZED() { return 'preferencesInitialized';}
+  static get PREF_DISCOVERABLE() { return 'pref_discoverable';}
+  static get PREF_NOTIFY_MESSAGES() { return 'pref_notification_messages';}
+  static get PREF_NOTIFY_INVITES() { return 'pref_notification_invites';}
+```
+
+We can use these properties throughout the app with `PreferencesService.PREF_DISCOVERABLE` syntax.
+
+In order to achieve better performance, we are going to store all user preference settings in memory inside the `this._preferences` variable. When the application asks for a specific setting, it will do that through the `getPreference(key)` function, which will return a value from the in memory object.
+
+In order to keep the in memory object in sync with the database, we are going to update both the object and the database during a single call to `setPreference(key,value)` function:
+
+```javascript
+setPreference(key, value){
+  this._preferences[key] = value;//update pref in memory
+  this._storageService.storage.set(key, value);//update pref in db
+}
+```
+
+When the application is started it will call the `initializePreferences()` function. This function will look for the `PreferencesService.PREF_INITIALIZED` key in the database. If there is no such key in the database, that means that the application is started for the first time, so we need to initialize the preferences to default values. 
+
+However, if a value is retrieved, we need to read the user preferences from the storage. We are doing this with following code:
+
+```javascript
+  let prefs =
+    [
+      PreferencesService.PREF_DISCOVERABLE,
+      PreferencesService.PREF_NOTIFY_MESSAGES,
+      PreferencesService.PREF_NOTIFY_INVITES
+    ];
+
+  let thisRef = this;
+  this._getAllPreferences(prefs).then(function(results){
+    //initialize in memory preferences
+    for(let i = 0; i < prefs.length; i++){
+     thisRef._preferences[prefs[i]] = results[i];
+    }
+  }, function (err) {
+  // If any of the preferences fail to read, err is the first error
+  console.log(err);
+  });
+```
+
+The above code is calling the `_getAllPreferences(prefs)` function by providing the `prefs` array with all the keys by which preferences are stored. When the database returns all the values back, the code is iterating through the results and is updating the in memory `_preferences` object that the application can then read. 
+
+```javascript
+  _getAllPreferences(prefs){
+    return Promise.all(prefs.map((key) => {
+      return this._storageService.storage.get(key);
+    }));
+  }
+```
+
+The `_getAllPreferences(prefs)` function requires a short explanation. Basically, when we are calling the `storage.get(key)` function, we are getting a `Promise` back from the `SqlStorage` engine as the data is being retrieved asynchronously so that it doesn't freeze our UI thread. 
+
+Since we are retrieving multiple values from the storage at once, we need to handle multiple promises, and we want to handle them together once they all return some data. To do this, we are using the `Promise.all(..)` method.
+
+The `Promise.all(iterable)` method returns a promise that resolves when all of the promises in the `iterable` argument have resolved, or rejects with the reason of the first passed promise that rejects.
+
+The `prefs.map(..)` will call the inline function once for each preference key in the `prefs` array, and every inline function that is called will return a promise, that will be handled at the same time as one single promise by `Promise.all(..)` method.
+
+#### A better approach to store User Preferences  
+
+A better and faster way to handle the storing of user preferences is by using a JSON object to group all the information together and store them under a single key. 
+
+Our above preferences could all be stored under a single key like this:
+
+```javascript
+let preferences = 
+  {
+    discoverable: true,
+    notify_messages: true,
+    notify_invites: true
+  };
+
+this._storageService.storage.set('preferences', JSON.stringify(preferences));
+```
+
+Then, when retrieved from the storage, they could be parsed back using the `JSON.parse(..)` method. 
+
+I didn't think of this approach when I initially implemented my solution. I saw it later on in Josh Morony's blog [post](http://www.joshmorony.com/build-a-todo-app-from-scratch-with-ionic-2-video-tutorial/).
+
+## Wiring up the Data Providers
+
+
+
+## Settings Screen Logic
+
+Now that we have our data providers ready, it's time to start using them in our Settings screen.
+
+
+
+## Settings Screen UI
 
 i can't call an static method or variable from an template
 
@@ -91,6 +277,7 @@ Compared to Native Android implementation this was a pure nightmare.
 * http://ionicframework.com/docs/v2/api/platform/storage/SqlStorage/
 * http://ionicframework.com/docs/v2/native/sqlite/
 * http://www.joshmorony.com/build-a-todo-app-from-scratch-with-ionic-2-video-tutorial/
+* https://www.promisejs.org/patterns/
 
 ## Commits
 
