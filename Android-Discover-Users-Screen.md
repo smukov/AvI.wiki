@@ -171,9 +171,170 @@ The root component for this layout will be a `CoordinatorLayout` because of its 
 
 However, the key part of this layout is the `ViewPager` that we added. This is where our list of fragments will be rendered, and this is what will handle the swipe events.
 
+## Create a Slider Adapter
+
+Before we implement the Slider Activity, let's add one more crucial piece of the puzzle, the `FragmentStatePagerAdapter` that we'll call `DiscoverUsersPagerAdapter`:
+
+[Source Code](https://github.com/smukov/AvI/blob/de70fe0900450450f8775d15612ded9063123490/Android/app/src/main/java/com/thesis/smukov/anative/DiscoverUsers/DiscoverUsersPagerAdapter.java)
+```java
+public class DiscoverUsersPagerAdapter  extends FragmentStatePagerAdapter {
+
+    private final List<Contact> lstContacts;
+    private int itemToDelete = -1;
+
+    public DiscoverUsersPagerAdapter(FragmentManager fm, List<Contact> contacts) {
+        super(fm);
+        lstContacts = contacts;
+    }
+
+    @Override
+    public Fragment getItem(int position) {
+        if (lstContacts != null) {
+
+            if(lstContacts.size() == 0 || position >= lstContacts.size()){
+                return new NoMoreUsersFragment();
+            }
+            else {
+                DiscoverUserFragment duf = new DiscoverUserFragment();
+
+                Bundle bundle = new Bundle();
+                bundle.putString("contact", new Gson().toJson(lstContacts.get(position)));
+                duf.setArguments(bundle);
+
+                return duf;
+            }
+
+        } else {
+            return new NoMoreUsersFragment();
+        }
+    }
+
+    @Override
+    public int getCount() {
+        //take into account the last "No More Users.." page
+        if (lstContacts != null) {
+            return lstContacts.size() + 1;
+        } else {
+            return 1;
+        }
+    }
+
+    public void setItemToDelete(int position){
+        this.itemToDelete = position;
+    }
+
+    public int getItemToDelete(){
+        return this.itemToDelete;
+    }
+
+    public void add(Contact contact) {
+        lstContacts.add(contact);
+    }
+
+    public void add(List<Contact> contacts) {
+        lstContacts.addAll(contacts);
+    }
+
+    public void remove(int position){
+        if(lstContacts.size() != 0 && position < lstContacts.size()) {
+            lstContacts.remove(position);
+        }
+    }
+
+}
+```
+
+The idea with this adapter is similar to `ListAdapters` that we covered before. This adapter will hold the data that will bind to `ViewPager`. 
+
+`ViewPager` will call the `getItem(position)` method to get the appropriate view to render. If there is no contacts in the adapter, the `getItem(position)` will return the `NoMoreUsersFragment` with the appropriate message. However, if there is a contact at the requested position, a `DiscoverUserFragment` will be instantiated, and we'll provide the contact data to the fragment by using the `setArguments(bundle)` method.
+
+Also, we'll use the `getItemToDelete()` and `setItemToDelete(..)` methods for a little hack that we'll have to do use in our slider activity.
+
 ## Create a Slider Activity
 
-## Create a Slider Adapter
+Finally, the last piece of the puzzle, the actual slider activity that we called `DiscoverUsersSliderActivity`. You can see the full source code for this class [here](https://github.com/smukov/AvI/blob/de70fe0900450450f8775d15612ded9063123490/Android/app/src/main/java/com/thesis/smukov/anative/DiscoverUsersSliderActivity.java), as I won't be pasting it here since its too large. I'll only past smaller, interesting bits that I'll try to explain as best as I can.
+ 
+```java
+fabAccept = (FloatingActionButton) findViewById(R.id.fab_accept);
+fabAccept.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        if(pager.getCurrentItem() < pagerAdapter.getCount()-1){
+            removeContact(pager.getCurrentItem());
+            //TODO: update db
+        }
+    }
+});
+fabDismiss = (FloatingActionButton) findViewById(R.id.fab_dismiss);
+fabDismiss.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        if(pager.getCurrentItem() < pagerAdapter.getCount()-1){
+            removeContact(pager.getCurrentItem());
+            //TODO: update db
+        }
+    }
+});
+```
+
+```java
+pager = (ViewPager) findViewById(R.id.pager);
+pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+    @Override
+    public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+        if(position == pagerAdapter.getCount()-1){
+            fabAccept.hide();
+            fabDismiss.hide();
+        }else{
+            fabAccept.show();
+            fabDismiss.show();
+        }
+    }
+
+    @Override
+    public void onPageSelected(int position) {
+
+    }
+
+    @Override
+    public void onPageScrollStateChanged(int state) {
+        switch(state)
+        {
+            case ViewPager.SCROLL_STATE_DRAGGING:
+
+                break;
+
+            case ViewPager.SCROLL_STATE_IDLE:
+                //this happens when the smooth scroll ends
+                //check if there is any pending item to be deleted
+                int pendingDeletePosition = pagerAdapter.getItemToDelete();
+                if(pendingDeletePosition != -1){
+                    pagerAdapter.setItemToDelete(-1);
+
+                    //We need to do this so that ViewPager would delete all its its views.
+                    pager.setAdapter(null);
+
+                    //now remove the item from the adapter, reassign it, and scroll to next item
+                    pagerAdapter.remove(pendingDeletePosition);
+                    pager.setAdapter(pagerAdapter);
+                    pager.setCurrentItem(pendingDeletePosition);
+                }
+
+                break;
+
+            case ViewPager.SCROLL_STATE_SETTLING:
+                break;
+        }
+    }
+});
+```
+
+```java
+public void removeContact(int position) {
+ pagerAdapter.setItemToDelete(position);
+ pager.setCurrentItem(position+1);
+}
+```
 
 ## Conclusion
 
