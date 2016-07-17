@@ -277,6 +277,19 @@ fabDismiss.setOnClickListener(new View.OnClickListener() {
 });
 ```
 
+The above code gets the references to our two FABs and sets the `onClickListener` on them. The listeners are the same at the moment, but they'll change in time once we implement different actions that need to be handled depending if the user is dismissing the contact, or sending a contact request. 
+
+The two `onClickListeners` are calling the `removeContact(..)` method in order to remove the current contact (fragment) from the `ViewPager`.
+
+```java
+public void removeContact(int position) {
+ pagerAdapter.setItemToDelete(position);
+ pager.setCurrentItem(position+1);
+}
+```
+
+The `removeContact(..)` method above is setting the position of the item to be deleted in the `pagerAdapter`, and we'll soon see why. The `pager.setCurrentItem(..)` call will tell the `ViewPager` to slide automatically to the requested item, which will trigger some `OnPageChange` events that we are handling with the code below.
+
 ```java
 pager = (ViewPager) findViewById(R.id.pager);
 pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
@@ -327,13 +340,6 @@ pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
         }
     }
 });
-```
-
-```java
-public void removeContact(int position) {
- pagerAdapter.setItemToDelete(position);
- pager.setCurrentItem(position+1);
-}
 ```
 
 ## Conclusion
