@@ -15,6 +15,7 @@
  * [Chat Screen](/smukov/AvI/wiki/Android-Chat-Screen)
  * [Contacts Screen](/smukov/AvI/wiki/Android-Contacts-Screen)
  * [Pending Invites Screen](/smukov/AvI/wiki/Android-Pending-Invites-Screen)
+ * [Add Library Dependency](/smukov/AvI/wiki/Android-Add-Library-Dependency)
  * [Settings Screen](/smukov/AvI/wiki/Android-Settings-Screen)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
