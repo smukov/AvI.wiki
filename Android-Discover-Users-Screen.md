@@ -350,7 +350,7 @@ The `onPageScrollStateChanged` handles a couple of different page scroll states.
 
 First, we need to set the adapter on our `ViewPager` to `null`, so that `ViewPager` would delete all its views. Then we need to actually remove the contact from our `pagerAdapter` so it doesn't appear again. Next, we assign again the same `pagerAdapter` instance back to our `ViewPager`, and finally, we are scrolling back to the next item that should be displayed.
 
-It took me a while to figure out these steps and, a disclaimer, this isn't a common approach that is recommended anywhere in the official documentation, this is just something that works for me. Simply removing the item from the `FragmentStatePagerAdapter` wouldn't be handled correctly by the `ViewPager` for some reason.
+It took me a while to figure out these steps and, a disclaimer, this isn't a common approach that is recommended anywhere in the official documentation, this is just something that works for me. Simply removing the item from the `FragmentStatePagerAdapter` wouldn't be handled correctly by the `ViewPager` for some reason. By using the approach above I get the ability to remove items dynamically, and keep the smooth sliding animation to the next item in a queue.
 
 ## Conclusion
 
