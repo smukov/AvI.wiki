@@ -15,8 +15,9 @@
  * [Chat Screen](/smukov/AvI/wiki/Android-Chat-Screen)
  * [Contacts Screen](/smukov/AvI/wiki/Android-Contacts-Screen)
  * [Pending Invites Screen](/smukov/AvI/wiki/Android-Pending-Invites-Screen)
- * [Add Library Dependency](/smukov/AvI/wiki/Android-Add-Library-Dependency)
  * [Settings Screen](/smukov/AvI/wiki/Android-Settings-Screen)
+ * [Add Library Dependency](/smukov/AvI/wiki/Android-Add-Library-Dependency)
+ * [Discover Users Screen](/smukov/AvI/wiki/Android-Discover-Users-Screen)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -35,6 +36,7 @@
  * [Contacts Screen](/smukov/AvI/wiki/Ionic-Contacts-Screen)
  * [Pending Invites Screen](/smukov/AvI/wiki/Ionic-Pending-Invites-Screen)
  * [Settings Screen](/smukov/AvI/wiki/Ionic-Settings-Screen)
+ * [Discover Users Screen](/smukov/AvI/wiki/Ionic-Discover-Users-Screen)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
