@@ -37,7 +37,7 @@ In addition to this layout I also created another simple layout that will be dis
 </LinearLayout>
 ```
 
-## Create the Fragment
+## Create the Fragments
 
 Now, let's create the fragments that will use the layouts that we just defined above. Instances of these fragments will be created and added to `ViewPager` to represent an individual user to which a contact request can be sent. However, let's first define a simple layout for our `No More Users Nearby` message:
 
@@ -119,11 +119,61 @@ The `Contact` data is sent to fragment via `setArguments(bundle)` (we'll cover t
 
 Now let's move to the layout and activity that will host the `ViewPager`.
 
+#### `ViewPager`
+
 A [`ViewPager`](https://developer.android.com/reference/android/support/v4/view/ViewPager.html) is a layout manager that allows the user to flip left and right through pages of data. `ViewPager` is most often used in conjunction with `Fragment`, which is a convenient way to supply and manage the lifecycle of each page. There are standard adapters implemented for using fragments with the `ViewPager`, which cover the most common use cases. 
 
+We'll start by creating a basic activity. To do this we first right-click on our root package folder, and then go to **New > Activity > Basic Activity**. We give a name to our activity `DiscoverUsersSliderActivity` and set the `NavigationActivity` as its *Hierarchical Parent*. After we click on **Finish** button, the activity class and layout will be created. 
 
+Let's see the code for the layout in **activity_discover_users_slider.xml**:
+
+[Source Code](https://github.com/smukov/AvI/blob/de70fe0900450450f8775d15612ded9063123490/Android/app/src/main/res/layout/activity_discover_users_slider.xml)
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    >
+
+    <android.support.design.widget.FloatingActionButton
+        android:id="@+id/fab_accept"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/fab_margin"
+        android:src="@drawable/ic_done_black_24dp"
+        android:tint="@color/colorBackground"/>
+
+    <android.support.design.widget.FloatingActionButton
+        android:id="@+id/fab_dismiss"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="85dp"
+        android:layout_marginEnd="@dimen/fab_margin"
+        android:src="@drawable/ic_close_black_24dp"
+        android:tint="@color/colorBackground"/>
+
+    <android.support.v4.view.ViewPager
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp"/>
+
+</android.support.design.widget.CoordinatorLayout>
+```
+
+The root component for this layout will be a `CoordinatorLayout` because of its ability to show Floating Action Buttons (FABs). We'll add the two FABs - one for sending a contact request, and the other for dismissing the contact suggestion - one under the other. We are using the `android:layout_marginBottom` to position the second FAB above the first one.
+
+However, the key part of this layout is the `ViewPager` that we added. This is where our list of fragments will be rendered, and this is what will handle the swipe events.
 
 ## Create a Slider Activity
+
+## Create a Slider Adapter
 
 ## Conclusion
 
