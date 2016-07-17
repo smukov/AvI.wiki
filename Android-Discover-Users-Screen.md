@@ -324,7 +324,7 @@ pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
                 if(pendingDeletePosition != -1){
                     pagerAdapter.setItemToDelete(-1);
 
-                    //We need to do this so that ViewPager would delete all its its views.
+                    //We need to do this so that ViewPager would delete all its views.
                     pager.setAdapter(null);
 
                     //now remove the item from the adapter, reassign it, and scroll to next item
@@ -341,6 +341,16 @@ pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
     }
 });
 ```
+
+The above events will get triggered by the users slide inputs, but, more importantly, by the `pager.setCurrentItem(..)` call in our `removeContact(..)` method.
+
+The `onPageScrolled` event is simply checking if we are watching at the `No More Users Nearby` message, in which case we want to hide the two FABs.
+
+The `onPageScrollStateChanged` handles a couple of different page scroll states. The state that we are interested in is the `ViewPager.SCROLL_STATE_IDLE` that happens when the smooth scroll ends. Here we are checking if there's an item set to be deleted in our `pagerAdapter`. This item will be set by the `removeContact(..)` method. If there is an item to be deleted, we need to go through a few steps to handle this removal appropriately.
+
+First, we need to set the adapter on our `ViewPager` to `null`, so that `ViewPager` would delete all its views. Then we need to actually remove the contact from our `pagerAdapter` so it doesn't appear again. Next, we assign again the same `pagerAdapter` instance back to our `ViewPager`, and finally, we are scrolling back to the next item that should be displayed.
+
+It took me a while to figure out these steps and, a disclaimer, this isn't a common approach that is recommended anywhere in the official documentation, this is just something that works for me. Simply removing the item from the `FragmentStatePagerAdapter` wouldn't be handled correctly by the `ViewPager` for some reason.
 
 ## Conclusion
 
