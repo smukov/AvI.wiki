@@ -6,6 +6,13 @@ I envisioned my app as a social app that will connect nearby users that have sim
 
 Less problem with removal of slides than with Android Native approach. I'd say that this was easier than Android Native implementation of the same screen. 
 
+## References
+
+* http://idangero.us/swiper/api/#.V46RHLh96Ul
+* http://ionicframework.com/docs/v2/api/components/slides/Slide/
+* http://ionicframework.com/docs/v2/api/components/slides/Slides/
+* https://github.com/driftyco/ionic/issues/7089
+
 ## Commits 
 
 * [discoverUsersPage foundation](https://github.com/smukov/AvI/commit/207fd8d684e0481e1352d21b898d2dfea8025195)
