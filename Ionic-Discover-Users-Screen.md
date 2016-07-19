@@ -14,7 +14,9 @@ putting the fabs above the slides
 
 ## wiring the fabs
 
-## Animation explain in different page
+## Animation explain in different page 
+
+(or better not, just explain what you did, and show the link to full article)
 
 ## Conclusion
 
