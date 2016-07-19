@@ -37,6 +37,7 @@
  * [Pending Invites Screen](/smukov/AvI/wiki/Ionic-Pending-Invites-Screen)
  * [Settings Screen](/smukov/AvI/wiki/Ionic-Settings-Screen)
  * [Discover Users Screen](/smukov/AvI/wiki/Ionic-Discover-Users-Screen)
+ * [Animations](/smukov/AvI/wiki/Ionic-Animations)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
