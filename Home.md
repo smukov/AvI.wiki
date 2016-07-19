@@ -40,6 +40,7 @@ This is a work in progress and is not intended to be a blog (at least not yet). 
  * [Contacts Screen](https://github.com/smukov/AvI/wiki/Ionic-Contacts-Screen)
  * [Pending Invites Screen](https://github.com/smukov/AvI/wiki/Ionic-Pending-Invites-Screen)
  * [Settings Screen](https://github.com/smukov/AvI/wiki/Ionic-Settings-Screen)
+ * [Animations](https://github.com/smukov/AvI/wiki/Ionic-Animations)
 * Ionic Other
  * [Version Updating](https://github.com/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](https://github.com/smukov/AvI/wiki/Ionic_Cordova)
