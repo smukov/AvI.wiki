@@ -2,6 +2,13 @@
 
 I envisioned my app as a social app that will connect nearby users that have similar interests and goals. To achieve this functionality I need to offer my users a way to discover such users in their vicinity, and send them a contact request so they can start communicating. For this I decided to implement a Discover Users screen that will show the list of nearby users. The user will be able to swipe through this list and send the contact requests to other users. Let's see how I implemented the UI for this screen.
 
+## Foundation same as always
+
+## ion-slides
+
+
+## Animation explain in different page
+
 ## Conclusion
 
 Less problem with removal of slides than with Android Native approach. I'd say that this was easier than Android Native implementation of the same screen. 
