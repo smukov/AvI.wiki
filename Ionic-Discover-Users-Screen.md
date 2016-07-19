@@ -2,10 +2,17 @@
 
 I envisioned my app as a social app that will connect nearby users that have similar interests and goals. To achieve this functionality I need to offer my users a way to discover such users in their vicinity, and send them a contact request so they can start communicating. For this I decided to implement a Discover Users screen that will show the list of nearby users. The user will be able to swipe through this list and send the contact requests to other users. Let's see how I implemented the UI for this screen.
 
-## Foundation same as always
+## Laying out the foundation
+
+I won't go again through the steps of adding new pages to the app, and the process of laying out the foundation for our Discover Users screen. Instead, you can checkout [this](https://github.com/smukov/AvI/commit/207fd8d684e0481e1352d21b898d2dfea8025195) commit and see the code for yourself.
 
 ## ion-slides
 
+// prevents the slide content from being centered in the middle
+
+putting the fabs above the slides
+
+## wiring the fabs
 
 ## Animation explain in different page
 
