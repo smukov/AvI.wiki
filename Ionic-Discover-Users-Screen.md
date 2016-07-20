@@ -193,7 +193,7 @@ The `_slideAndRemove(..)` function takes the slide to remove index, checks to ma
   }
 ```
 
-The above event is the key for successful removal of the users (slides) from our slider. Basically, we don't want to remove the slide before the transition animation has been completed, so that the user has the smoothest experience. 
+The above event handler is the key for successful removal of the users (slides) from our slider. Basically, we don't want to remove the slide before the transition animation has been completed, so that the user has the smoothest experience. 
 
 The first `IF` statement removes a user from the model, and also removes the actual slide from the slider. We are then calling the `slider.update()` method, which should be called any time we are adding or removing slides in the slider. The removal of slides won't be triggered during the normal user swipe, because the `itemToDelete` will be `-1`, which is the behavior that we want, so the users can get a second chance to review the users nearby.
 
