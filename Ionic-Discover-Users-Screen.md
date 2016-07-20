@@ -86,12 +86,61 @@ There's a few interesting things in this code snippet. The first one is the `mar
 
 The second thing to note is also a style setting, it's the `z-index: 100`. We needed to add this value so that our FABs would be visible above the slides.
 
-The last thing is the `@fabState="btnState"` attribute. This is the 
+The last thing is the `@fabState="btnState"` attribute. This is a syntax for attaching the [Angular 2 animations](https://angular.io/docs/ts/latest/guide/animations.html). Angular 2 animations are super easy to add and super cool at the same time. We are using it here to animate the show/hide transition for our FAB buttons, depending if the user is on the last slide or not. The syntax above basically says to watch the `btnState` property on the component, and trigger the `fabState` animation if it changes. 
+
+#### Angular 2 Animations
+
+In order to use Angular 2 animations in the component, we need to do a few things. First, we need to import the required components in the **discoverUsersPage.js**. You can see the full source code [here](https://github.com/smukov/AvI/blob/2e0e9d79d7669024f5d3fd19d0aba0d424e6476d/Ionic/app/pages/discoverUsersPage/discoverUsersPage.js), but I'm going to go over the important bits for the animations:
+
+```javascript
+import{
+  Input,
+  trigger,
+  state,
+  style,
+  transition,
+  animate} from '@angular/core';
+```
+
+Next, we need to define our animation, and its behavior. We are doing this inside the `@Component` decorator:
+
+```javascript
+@Component({
+  templateUrl: 'build/pages/discoverUsersPage/discoverUsersPage.html',
+  animations: [
+    trigger('fabState',[
+      state('inactive', style({
+        transform: 'scale(0)'
+      })),
+      state('active',   style({
+        transform: 'scale(1)'
+      })),
+      transition('inactive <=> active', animate('150ms ease-out'))
+    ])
+  ]
+})
+```
+
+In the `animations` array above we are defining triggers for the animations. The `fabState` is the name of the trigger, and, as you saw in the code snippet above, that's the name of the attribute that we are using to bind the animation to our FABs, we just prefix that name with `@` (e.g. - `@fabState`).
+
+The `state` part defines the multiple states that the animation is triggered for. For example, in our code we are attaching our animation like so: `@fabState="btnState"`. That means that we are listening for the change on the `btnState` property that is defined in our component. If the `btnState` is equals to `inactive`, our first state will be triggered and with it the style change, which says: `transform: 'scale(0)'`. On the other hand, if the `btnState==='inactive'`, a new style transformation will be applied: `transform: 'scale(1)'`. 
+
+The last, `transition` part, defines from which state the animation can transition to the next, and also the duration and the animation style of that transition. 
+
+Our above animation simply states that if the `btnState` is `active`, the scale of the button will be `1` (or 100%), and the moment that the `btnState` changes to `inactive`, the scale will gradually lower to `0` (or 0%), during the `150ms` period, easing out at the end. The same principle is applied when transitioning from `inactive => active`. 
+
+Because both of our states are transitioning between each other, and have the same timing, we can use one `transition` definition with the `<=>` direction. However, if we wanted to make one transition longer than the other one, we could have also defined them like this:
+
+```javascript
+transition('inactive => active', animate('150ms ease-out')),
+transition('active => active', animate('300ms ease-in')),
+```
+
+There's lot more flexibility that you can add to Angular 2 animations. I suggest to read [this article](https://angular.io/docs/ts/latest/guide/animations.html) for additional insights.
+
+## The component's logic
 
 
-## Animation explain in different page 
-
-(or better not, just explain what you did, and show the link to full article)
 
 ## Conclusion
 
@@ -103,6 +152,7 @@ Less problem with removal of slides than with Android Native approach. I'd say t
 * http://ionicframework.com/docs/v2/api/components/slides/Slide/
 * http://ionicframework.com/docs/v2/api/components/slides/Slides/
 * https://github.com/driftyco/ionic/issues/7089
+* https://angular.io/docs/ts/latest/guide/animations.html
 
 ## Commits 
 
