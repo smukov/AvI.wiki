@@ -123,7 +123,7 @@ Next, we need to define our animation, and its behavior. We are doing this insid
 
 In the `animations` array above we are defining triggers for the animations. The `fabState` is the name of the trigger, and, as you saw in the code snippet above, that's the name of the attribute that we are using to bind the animation to our FABs, we just prefix that name with `@` (e.g. - `@fabState`).
 
-The `state` part defines the multiple states that the animation is triggered for. For example, in our code we are attaching our animation like so: `@fabState="btnState"`. That means that we are listening for the change on the `btnState` property that is defined in our component. If the `btnState` is equals to `inactive`, our first state will be triggered and with it the style change, which says: `transform: 'scale(0)'`. On the other hand, if the `btnState==='inactive'`, a new style transformation will be applied: `transform: 'scale(1)'`. 
+The `state` part defines the multiple states that the animation is triggered for. For example, in our code we are attaching our animation like so: `@fabState="btnState"`. That means that we are listening for the change on the `btnState` property that is defined in our [component](https://github.com/smukov/AvI/blob/2e0e9d79d7669024f5d3fd19d0aba0d424e6476d/Ionic/app/pages/discoverUsersPage/discoverUsersPage.js). If the `btnState` is equals to `inactive`, our first state will be triggered and with it the style change, which says: `transform: 'scale(0)'`. On the other hand, if the `btnState==='inactive'`, a new style transformation will be applied: `transform: 'scale(1)'`. 
 
 The last, `transition` part, defines from which state the animation can transition to the next, and also the duration and the animation style of that transition. 
 
@@ -140,11 +140,70 @@ There's lot more flexibility that you can add to Angular 2 animations. I suggest
 
 ## The component's logic
 
+The full code of the component can be seen [here](https://github.com/smukov/AvI/blob/2e0e9d79d7669024f5d3fd19d0aba0d424e6476d/Ionic/app/pages/discoverUsersPage/discoverUsersPage.js). Instead of pasting it fully, I'll just go over the important bits.
 
+```javascript
+  onBtnDismissClicked(){
+    let currentIndex = this.slider.getActiveIndex();
+    //TODO: update db
+    this._slideAndRemove(currentIndex)
+  }
+
+  onBtnAcceptClicked(){
+    let currentIndex = this.slider.getActiveIndex();
+    //TODO: update db
+    this._slideAndRemove(currentIndex)
+  }
+```
+
+These are the two FAB click event handlers. At the moment they are doing the same thing, but they'll change over time. Basically, they are obtaining the index of the current slide being shown in the `slider`, and are forwarding it to the `_slideAndRemove(..)` function.
+
+```javascript
+  _slideAndRemove(currentIndex){
+    //don't remove the last "No More Users Nearby" slide
+    if(this.slider.length() === 1 || currentIndex + 1 === this.slider.length())
+      return;
+
+    this.itemToDelete = currentIndex;
+    this.slider.slideTo(currentIndex+1, 500);
+  }
+
+```
+
+The `_slideAndRemove(..)` function takes the slide to remove index, checks to make sure that's not the last slide (we are not removing the last slide with our *"No More Users Nearby"* message), and sets it up for removal by assigning it to `itemToDelete` property. Then, it is calling the `slideTo` function on the `slider`, which makes the slider go to the next slide (the `500` part is the transition length in milliseconds). Finally, this transition makes the slider emit an event `onSlideChanged`.
+
+```javascript
+  onSlideChanged(){
+    let pendingDeletePosition = this.itemToDelete;
+    if(pendingDeletePosition !== -1){
+      this.itemToDelete = -1;
+      this.users.splice(pendingDeletePosition, 1);
+      //slider's slider is a swiper
+      this.slider.slider.removeSlide(pendingDeletePosition);
+      this.slider.slider.update();
+    }
+
+    if(this.slider.length() === 1 || this.slider.getActiveIndex() + 1 === this.slider.length()){
+      console.log('inactive');
+      this.btnState= 'inactive';
+    }else{
+      console.log('active');
+      this.btnState= 'active';
+    }
+  }
+```
+
+The above event is the key for successful removal of the users (slides) from our slider. Basically, we don't want to remove the slide before the transition animation has been completed, so that the user has the smoothest experience. 
+
+The first `IF` statement removes a user from the model, and also removes the actual slide from the slider. We are then calling the `slider.update()` method, which should be called any time we are adding or removing slides in the slider. The removal of slides won't be triggered during the normal user swipe, because the `itemToDelete` will be `-1`, which is the behavior that we want, so the users can get a second chance to review the users nearby.
+
+The second `IF` statement changes the `btnState` based on the slide that is currently visible, and that change will trigger our `fabState` animation that we described before.
 
 ## Conclusion
 
-Less problem with removal of slides than with Android Native approach. I'd say that this was easier than Android Native implementation of the same screen. 
+That's the gist of the "Discover Users" page implementation. For more details, and access to full source code, you can use the link to specific commits below, or the links I attached throughout the article.
+
+I had less problems with removal of slides in this Ionic2 implementation, than with Android Native approach. I'd say that this was easier than Android Native implementation of the same screen. 
 
 ## References
 
