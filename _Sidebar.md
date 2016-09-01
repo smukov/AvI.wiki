@@ -18,6 +18,7 @@
  * [Settings Screen](/smukov/AvI/wiki/Android-Settings-Screen)
  * [Add Library Dependency](/smukov/AvI/wiki/Android-Add-Library-Dependency)
  * [Discover Users Screen](/smukov/AvI/wiki/Android-Discover-Users-Screen)
+ * [Splash Screen](/smukov/AvI/wiki/Android-Splash-Screen)
  * [Auth0](/smukov/AvI/wiki/Android-Auth0)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
