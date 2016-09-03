@@ -20,6 +20,7 @@
  * [Discover Users Screen](/smukov/AvI/wiki/Android-Discover-Users-Screen)
  * [Splash Screen](/smukov/AvI/wiki/Android-Splash-Screen)
  * [Auth0](/smukov/AvI/wiki/Android-Auth0)
+ * [Storing Data](/smukov/AvI/wiki/Android_Storing-Data)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
