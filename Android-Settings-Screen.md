@@ -139,3 +139,4 @@ Did I just implemented the full Settings page in 5 minutes?
 
 * [implemented Settings](https://github.com/smukov/AvI/commit/df0858541ba64bd5d83bbea2b374dc31918fbda1)
 * [changed checkboxes to switches in Settings](https://github.com/smukov/AvI/commit/63e299fa8ec14e5e4e37ae60371f0f44a626d794)
+* [created preference categories](https://github.com/smukov/AvI/commit/3ffc07f7adbb9aaff9f498222dcf547af2f308e6)
