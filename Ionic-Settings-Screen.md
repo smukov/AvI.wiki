@@ -388,3 +388,4 @@ The second reason behind this large amount of time is the issue I had with cordo
 * [created two services (storage and preferences) and made one inject into another](https://github.com/smukov/AvI/commit/9c93d3b1431f500ff5d454e3f00fa97d9975506c)
 * [implemented PreferencesService and Settings Screen](https://github.com/smukov/AvI/commit/fcc7d4eb8ef763074e455a10ab1228374c804558)
 * [cordova-sqlite-storage finally started working on emulator](https://github.com/smukov/AvI/commit/11bba804b02da37ea8b82372e2975f414c5d2f73)
+* [added section headers in settings](https://github.com/smukov/AvI/commit/ae736bf8e618e999f81194647cb9348be2e0ca01)
