@@ -21,6 +21,7 @@
  * [Splash Screen](/smukov/AvI/wiki/Android-Splash-Screen)
  * [Auth0](/smukov/AvI/wiki/Android-Auth0)
  * [Authentication Logic](/smukov/AvI/wiki/Android_Authentication-Logic)
+ * [Profile Screen Logic](/smukov/AvI/wiki/Android_Profile-Screen-Logic)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -43,6 +44,7 @@
  * [Animations](/smukov/AvI/wiki/Ionic-Animations)
  * [Auth0](/smukov/AvI/wiki/Ionic-Auth0)
  * [Storing User Data](/smukov/AvI/wiki/Ionic_Storing-User-Data)
+ * [Profile Screen Logic](/smukov/AvI/wiki/Ionic_Profile-Screen-Logic)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
