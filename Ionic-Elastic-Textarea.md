@@ -12,7 +12,7 @@ I'd also like to mention Bastian, who helped to push me in the right direction w
 
 Below you can see the full implementation of my `elastic-textarea` component. I added it to **app/pages/components/elasticTextarea.js** in my project. Checkout the code and then we'll go through interesting bits.
 
-[Source Code](https://github.com/smukov/AvI/blob/d45845a242b03d16d42d6ae221360a678da184ae/Ionic/app/pages/components/elasticTextarea.js)
+[Source Code](https://github.com/smukov/AvI/blob/220a58943c9bc31de3a689618ee84820dde311a8/Ionic/app/pages/components/elasticTextarea.js)
 ```javascript
 import {Component, ViewChild} from '@angular/core';
 
