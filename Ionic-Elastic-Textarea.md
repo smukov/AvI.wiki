@@ -50,6 +50,10 @@ export class ElasticTextarea {
     this.content = "";
     this.txtArea.style.height = this.lineHeight + "px";
   }
+
+  setFocus(){
+    this.ionTxtArea.setFocus()
+  }
 }
 ```
 
@@ -98,3 +102,4 @@ It was fun creating this custom component, but it was also a disappointment that
 * https://github.com/smukov/AvI/commit/3da81aab07c123efa1709bf5c156fc349e1a820c
 * https://github.com/smukov/AvI/commit/28aea168aa0cec2b15f182ad23726134dc73b84c
 * https://github.com/smukov/AvI/commit/d45845a242b03d16d42d6ae221360a678da184ae
+* [improved chat page, input doesn't lose focus and keyboard stays app on send](https://github.com/smukov/AvI/commit/220a58943c9bc31de3a689618ee84820dde311a8)
