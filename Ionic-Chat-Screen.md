@@ -86,7 +86,7 @@ We are just adjusting the `ion-label` margins because `chat-bubbles` are wrapped
 
 Let's see the code and then we'll cover the interesting bits.
 
-[Source Code](https://github.com/smukov/AvI/blob/d45845a242b03d16d42d6ae221360a678da184ae/Ionic/app/pages/chatPage/chatPage.js)
+[Source Code](https://github.com/smukov/AvI/blob/220a58943c9bc31de3a689618ee84820dde311a8/Ionic/app/pages/chatPage/chatPage.js)
 ```javascript
 import {Component, ViewChild} from '@angular/core';
 import {NavController, NavParams} from 'ionic-angular';
@@ -139,6 +139,8 @@ export class ChatPage {
   }
 
   sendMessage(){
+    this.txtChat.setFocus();
+
     this.messages.push({
       img: 'build/img/hugh.png',
       position: 'right',
@@ -205,3 +207,4 @@ After all was said and done, I would give a small advantage to Android Native in
 * https://github.com/smukov/AvI/commit/741f64e092adf148b511afeb1b64417eed967c5e
 * https://github.com/smukov/AvI/commit/28aea168aa0cec2b15f182ad23726134dc73b84c
 * https://github.com/smukov/AvI/commit/d45845a242b03d16d42d6ae221360a678da184ae
+* [improved chat page, input doesn't lose focus and keyboard stays app on send](https://github.com/smukov/AvI/commit/220a58943c9bc31de3a689618ee84820dde311a8)
