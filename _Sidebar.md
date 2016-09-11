@@ -22,6 +22,7 @@
  * [Auth0](/smukov/AvI/wiki/Android-Auth0)
  * [Authentication Logic](/smukov/AvI/wiki/Android_Authentication-Logic)
  * [Profile Screen Logic](/smukov/AvI/wiki/Android_Profile-Screen-Logic)
+ * [Send Feedback](/smukov/AvI/wiki/Android_Send-Feedback)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -45,6 +46,7 @@
  * [Auth0](/smukov/AvI/wiki/Ionic-Auth0)
  * [Storing User Data](/smukov/AvI/wiki/Ionic_Storing-User-Data)
  * [Profile Screen Logic](/smukov/AvI/wiki/Ionic_Profile-Screen-Logic)
+ * [Send Feedback](/smukov/AvI/wiki/Ionic_Send-Feedback)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
