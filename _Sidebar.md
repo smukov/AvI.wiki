@@ -47,6 +47,7 @@
  * [Storing User Data](/smukov/AvI/wiki/Ionic_Storing-User-Data)
  * [Profile Screen Logic](/smukov/AvI/wiki/Ionic_Profile-Screen-Logic)
  * [Send Feedback](/smukov/AvI/wiki/Ionic_Send-Feedback)
+ * [Update to Ionic RC0](/smukov/AvI/wiki/Ionic_Update-to-Ionic-RC0)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
