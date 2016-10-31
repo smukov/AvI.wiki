@@ -24,6 +24,7 @@
  * [Profile Screen Logic](/smukov/AvI/wiki/Android_Profile-Screen-Logic)
  * [Send Feedback](/smukov/AvI/wiki/Android_Send-Feedback)
  * [Authenticated to Firebase via Auth0](/smukov/AvI/wiki/Android_Authenticated-to-Firebase-via-Auth0)
+ * [Saving User Info to Firebase](/smukov/AvI/wiki/Android_Saving-User-Info-to-Firebase)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -51,6 +52,7 @@
  * [Update to Ionic RC0](/smukov/AvI/wiki/Ionic_Update-to-Ionic-RC0)
  * [Reimplemented Auth0 with Ionic RC0](/smukov/AvI/wiki/Ionic_Reimplemented_Auth0_withh_Ionic_RC0)
  * [Authenticated to Firebase via Auth0](/smukov/AvI/wiki/Ionic_Authenticated-to-Firebase-via-Auth0)
+ * [Saving User Info to Firebase](/smukov/AvI/wiki/Ionic_Saving-User-Info-to-Firebase)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
