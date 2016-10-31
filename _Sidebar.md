@@ -44,6 +44,7 @@
  * [Pending Invites Screen](/smukov/AvI/wiki/Ionic-Pending-Invites-Screen)
  * [Settings Screen](/smukov/AvI/wiki/Ionic-Settings-Screen)
  * [Discover Users Screen](/smukov/AvI/wiki/Ionic-Discover-Users-Screen)
+ * [Splash Screen](/smukov/AvI/wiki/Ionic-Splash-Screen)
  * [Animations](/smukov/AvI/wiki/Ionic-Animations)
  * [Auth0](/smukov/AvI/wiki/Ionic-Auth0)
  * [Storing User Data](/smukov/AvI/wiki/Ionic_Storing-User-Data)
