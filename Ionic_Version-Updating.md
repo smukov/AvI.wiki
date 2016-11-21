@@ -9,3 +9,4 @@ Update notes:
 * [v10 breaking changes](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#steps-to-upgrade-to-beta-10) - [blog](http://blog.ionic.io/ionic-2-beta-10-is-live/)
 * [v11 breaking changes](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#steps-to-upgrade-to-beta-11)
 * [2.0.0-rc.0 breaking changes](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#steps-to-upgrade-to-rc0)
+* [2.0.0-rc.1](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#200-rc1-2016-10-13)
