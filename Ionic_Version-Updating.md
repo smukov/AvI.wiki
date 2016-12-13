@@ -11,3 +11,4 @@ Update notes:
 * [2.0.0-rc.0 breaking changes](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#steps-to-upgrade-to-rc0)
 * [2.0.0-rc.1](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#200-rc1-2016-10-13)
 * [2.0.0-rc.2](https://github.com/driftyco/ionic/blob/master/CHANGELOG.md#200-rc2-2016-11-03)
+* [2.0.0-rc.3](http://blog.ionic.io/rc3-error-reporting-final-oh-my/)
