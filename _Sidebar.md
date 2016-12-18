@@ -26,6 +26,7 @@
  * [Authenticated to Firebase via Auth0](/smukov/AvI/wiki/Android_Authenticated-to-Firebase-via-Auth0)
  * [Saving User Info to Firebase](/smukov/AvI/wiki/Android_Saving-User-Info-to-Firebase)
  * [Storing User Connection Info to Firebase](/smukov/AvI/wiki/Android_Storing-User-Connection-Info-to-Firebase)
+ * [Calculating Distance Between Users](/smukov/AvI/wiki/Android_Calculating-Distance-Between-Users)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -56,6 +57,7 @@
  * [Authenticated to Firebase via Auth0](/smukov/AvI/wiki/Ionic_Authenticated-to-Firebase-via-Auth0)
  * [Saving User Info to Firebase](/smukov/AvI/wiki/Ionic_Saving-User-Info-to-Firebase)
  * [Storing User Connection Info to Firebase](/smukov/AvI/wiki/Ionic_Storing-User-Connection-Info-to-Firebase)
+ * [Calculating Distance Between Users](/smukov/AvI/wiki/Ionic_Calculating-Distance-Between-Users)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
