@@ -11,6 +11,8 @@ I fixed it by adding the below code to **plugins/android.json** file:
 }
 ```
 
+I found this info in **plugins\cordova-plugin-geolocation\plugin.xml** file.
+
 This means that my `plugin add` CLI code is still broken and is not properly updating `android.json` file. At least it added the permissions to `AndroidManifest.xml` and copied over to Android project the required code for the plugin.
 
 ## Commits
