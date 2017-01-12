@@ -27,6 +27,7 @@
  * [Saving User Info to Firebase](/smukov/AvI/wiki/Android_Saving-User-Info-to-Firebase)
  * [Storing User Connection Info to Firebase](/smukov/AvI/wiki/Android_Storing-User-Connection-Info-to-Firebase)
  * [Calculating Distance Between Users](/smukov/AvI/wiki/Android_Calculating-Distance-Between-Users)
+ * [Chat Logic](/smukov/AvI/wiki/Android_Chat-Logic)
 * Android Other
 * [Ionic](/smukov/AvI/wiki/Ionic)
  * [Getting Started](/smukov/AvI/wiki/Ionic_Getting-Started)
@@ -58,6 +59,7 @@
  * [Saving User Info to Firebase](/smukov/AvI/wiki/Ionic_Saving-User-Info-to-Firebase)
  * [Storing User Connection Info to Firebase](/smukov/AvI/wiki/Ionic_Storing-User-Connection-Info-to-Firebase)
  * [Calculating Distance Between Users](/smukov/AvI/wiki/Ionic_Calculating-Distance-Between-Users)
+ * [Chat Logic](/smukov/AvI/wiki/Ionic_Chat-Logic)
 * Ionic Other
  * [Version Updating](/smukov/AvI/wiki/Ionic_Version-Updating)
  * [Cordova](/smukov/AvI/wiki/Ionic_Cordova)
