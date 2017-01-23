@@ -220,3 +220,4 @@ I had less problems with removal of slides in this Ionic2 implementation, than w
 * [got the FABs above the slides](https://github.com/smukov/AvI/commit/278ab2f962cfe33746053abcbb6e2026526ef2e7)
 * [wired the FAB buttons](https://github.com/smukov/AvI/commit/f30b641d98fd03c63dcb2d0314e0bd5393e438b2)
 * [FABs show/hide animations and slide alignments](https://github.com/smukov/AvI/commit/2e0e9d79d7669024f5d3fd19d0aba0d424e6476d)
+* [fixed: Discover Users sliding up/down](https://github.com/smukov/AvI/commit/e65f0111eec923bc7ffab382d0c6fbcd319aa91c)
